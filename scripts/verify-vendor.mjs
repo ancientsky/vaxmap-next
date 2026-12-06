@@ -14,9 +14,10 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const EXPECTED = [
   ['vendor/leaflet/leaflet.js', 'leaflet/dist/leaflet.js', '20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo='],
   ['vendor/leaflet/leaflet.css', 'leaflet/dist/leaflet.css', 'p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY='],
-  // markercluster 沒有官方公布的雜湊值：以 npm ci 取得的 1.5.3 tarball（package-lock 的 sha512 已驗證）內檔案計算
-  ['vendor/markercluster/leaflet.markercluster.js', 'leaflet.markercluster/dist/leaflet.markercluster.js', 'Hk4dIpcqOSb0hZjgyvFOP+cEmDXUKKNE/tT542ZbNQg='],
-  ['vendor/markercluster/MarkerCluster.css', 'leaflet.markercluster/dist/MarkerCluster.css', 'YU3qCpj/P06tdPBJGPax0bm6Q1wltfwjsho5TR4+TYc='],
+  // markercluster 沒有官方公布的雜湊值：以 npm ci 取得的 2.0.0 tarball（package-lock 的 sha512 已驗證）內檔案計算。
+  // 2.0 起 dist/leaflet.markercluster.js 是 ES module，以 <script> 載入要用 -global 版（設定 L.MarkerClusterGroup）；
+  // 動畫改用 Web Animations API，不再有 MarkerCluster.css
+  ['vendor/markercluster/leaflet.markercluster.js', 'leaflet.markercluster/dist/leaflet.markercluster-global.js', 'XcKBwQKjQMNorrgO+r5wI6d3fHEF7DF1dVIlPIEZjV4='],
 ];
 
 export function sha256(file) {

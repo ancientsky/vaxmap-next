@@ -269,8 +269,8 @@ N분마다(예: 5–15분, 데이터 갱신 빈도에 따라 결정) 데이터�
 
 ## 보안
 
-**서드파티 라이브러리**(2026-09-21 점검): Leaflet 1.9.4와 leaflet.markercluster 1.5.3은 모두 npm의 최신 안정 버전입니다
-(Leaflet 2.0은 아직 alpha이고, 순수 ESM으로 바뀌면서 전역 `L`이 제거되었으며, markercluster가 아직 호환되지 않으므로 당분간 업그레이드를 권장하지 않습니다).
+**서드파티 라이브러리**(2026-12-06 점검): Leaflet 1.9.4와 leaflet.markercluster 2.0.0은 모두 npm의 최신 안정 버전입니다
+(markercluster 2.0은 Leaflet 1.9와 2.0을 모두 지원합니다. Leaflet 2.0은 아직 beta이고 ES module로 바뀌면서 팩토리 함수가 제거되므로, 정식 버전이 나온 뒤 업그레이드합니다).
 `public/vendor/` 안의 파일은 npm 패키지와 바이트 단위로 동일하며, `npm run verify-vendor`가 sha256으로 검증하고 `npm test`에도 이 검사가 포함되어 있습니다.
 `npm audit` 결과는 0건입니다. Leaflet에는 아직 수정 버전이 없는 CVE-2025-69993 보고가 있습니다(`bindPopup()`이 전달받은 문자열을 HTML로 렌더링하는 문제로,
 유지 관리자는 문서에 기재된 기존 동작으로 판단했습니다). 이 사이트는 popup／tooltip을 **사용하지 않으며**, 모든 데이터 문자열을 `textContent` 또는 속성으로 기록하므로 영향을 받지 않습니다.

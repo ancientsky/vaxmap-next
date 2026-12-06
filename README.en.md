@@ -269,8 +269,8 @@ no other code needs to change at all.
 
 ## Security
 
-**Third-party libraries** (checked 2026-09-21): Leaflet 1.9.4 and leaflet.markercluster 1.5.3 are both the latest stable versions on npm
-(Leaflet 2.0 is still in alpha, is pure ESM, removes the global `L`, and markercluster is not yet compatible, so upgrading is not recommended for now).
+**Third-party libraries** (checked 2026-12-06): Leaflet 1.9.4 and leaflet.markercluster 2.0.0 are both the latest stable versions on npm
+(markercluster 2.0 supports both Leaflet 1.9 and 2.0; Leaflet 2.0 is still in beta, switches to ES modules and removes the factory functions, so we will upgrade once it is stable).
 The files in `public/vendor/` are byte-for-byte identical to the npm packages; `npm run verify-vendor` verifies this with sha256, and `npm test` includes the check as well.
 `npm audit` reports 0 issues. Leaflet has one advisory with no patched version yet, CVE-2025-69993 (`bindPopup()` renders the string passed to it as HTML,
 which the maintainers consider documented existing behavior); this site **does not use** popups / tooltips, and all data strings are written via `textContent` or attributes, so it is not affected.

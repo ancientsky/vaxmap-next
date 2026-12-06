@@ -90,7 +90,7 @@ function icons() {
 
 const statusText = (s) => t(`status.${s}.text`);
 
-function clusterIcon(cluster) {
+function clusterCounts(cluster) {
   const children = cluster.getAllChildMarkers();
   const n = children.length;
   let ok = 0, no = 0;
@@ -98,7 +98,17 @@ function clusterIcon(cluster) {
     if (m._vxStatus === 'ok') ok++;
     else if (m._vxStatus === 'nostock') no++;
   }
-  const closed = n - ok - no;
+  return { n, ok, no, closed: n - ok - no };
+}
+
+// 群集的說明文字：滑鼠提示（title）與螢幕報讀器名稱（markercluster 的 clusterLabel，預設為英文「N markers」）共用
+function clusterTitle(cluster) {
+  const { n, ok, no, closed } = clusterCounts(cluster);
+  return tn('map.clusterTitle', n, { ok, no, closed });
+}
+
+function clusterIcon(cluster) {
+  const { n, ok, no } = clusterCounts(cluster);
   const size = n < 10 ? 38 : n < 100 ? 44 : n < 1000 ? 52 : 58;
   const a = (ok / n) * 100;
   const b = a + (no / n) * 100;
@@ -114,7 +124,7 @@ function clusterIcon(cluster) {
   num.textContent = n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n);
   ring.appendChild(num);
   root.appendChild(ring);
-  root.title = tn('map.clusterTitle', n, { ok, no, closed });
+  root.title = clusterTitle(cluster);
   const hit = Math.max(HIT, size);
   if (hit > size) ring.style.inset = `${(hit - size) / 2}px`;
   return L.divIcon({ html: root, className: 'cl', iconSize: [hit, hit] });
@@ -219,7 +229,7 @@ export function createMap(el, handlers = {}) {
   syncBasemap();
 
   // ---------- 院所標記 ----------
-  const cluster = L.markerClusterGroup({
+  const cluster = new L.MarkerClusterGroup({
     chunkedLoading: true,
     chunkInterval: 120,
     chunkDelay: 16,
@@ -229,6 +239,7 @@ export function createMap(el, handlers = {}) {
     maxClusterRadius: (z) => (z >= 15 ? 40 : 60),
     disableClusteringAtZoom: 17,
     iconCreateFunction: clusterIcon,
+    clusterLabel: clusterTitle,
   });
   map.addLayer(cluster);
 
