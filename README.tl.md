@@ -269,8 +269,8 @@ at hindi na kailangang galawin ang natitirang code.
 
 ## Seguridad
 
-**Mga third-party library** (sinuri noong 2026-09-21): ang Leaflet 1.9.4 at leaflet.markercluster 1.5.3 ay parehong pinakabagong stable na bersyon sa npm
-(ang Leaflet 2.0 ay alpha pa rin, naging pure ESM, at inalis ang global na `L`; hindi pa ito compatible sa markercluster, kaya hindi muna inirerekomendang mag-upgrade).
+**Mga third-party library** (sinuri noong 2026-12-06): ang Leaflet 1.9.4 at leaflet.markercluster 2.0.0 ay parehong pinakabagong stable na bersyon sa npm
+(sinusuportahan ng markercluster 2.0 ang Leaflet 1.9 at 2.0; ang Leaflet 2.0 ay beta pa rin, naging ES module at inalis ang mga factory function, kaya mag-a-upgrade kapag stable na ito).
 Ang mga file sa `public/vendor/` ay byte-for-byte na kapareho ng mga npm package; bine-verify ito ng `npm run verify-vendor` gamit ang sha256, at kasama rin ito sa `npm test`.
 Ang `npm audit` ay 0 ang nakita. May isang CVE na walang patch pa, ang CVE-2025-69993 (ang `bindPopup()` ay nire-render bilang HTML ang ipinasang string,
 na itinuturing ng maintainer na dokumentadong umiiral na behavior); **hindi gumagamit** ang site na ito ng popup／tooltip, at lahat ng data string ay isinusulat gamit ang `textContent` o attribute, kaya hindi ito apektado.

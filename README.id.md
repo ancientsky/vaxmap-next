@@ -270,8 +270,8 @@ sedangkan kode lainnya sama sekali tidak perlu diubah.
 
 ## Keamanan
 
-**Pustaka pihak ketiga** (diperiksa 2026-09-21): Leaflet 1.9.4 dan leaflet.markercluster 1.5.3 keduanya merupakan versi stabil terbaru di npm
-(Leaflet 2.0 masih alpha, dan berubah menjadi ESM murni serta menghapus `L` global; markercluster belum kompatibel, sehingga upgrade belum disarankan).
+**Pustaka pihak ketiga** (diperiksa 2026-12-06): Leaflet 1.9.4 dan leaflet.markercluster 2.0.0 keduanya merupakan versi stabil terbaru di npm
+(markercluster 2.0 mendukung Leaflet 1.9 dan 2.0; Leaflet 2.0 masih beta, berubah menjadi ES module dan menghapus fungsi factory, sehingga upgrade menunggu versi stabilnya).
 Berkas di dalam `public/vendor/` identik byte demi byte dengan paket npm; `npm run verify-vendor` memverifikasinya dengan sha256, dan `npm test` juga menyertakan pemeriksaan ini.
 `npm audit` menunjukkan 0 temuan. Leaflet memiliki satu advisori CVE-2025-69993 yang belum ada versi perbaikannya (`bindPopup()` merender string masukan sebagai HTML,
 dan pengelola menetapkannya sebagai perilaku yang memang terdokumentasi); situs ini **tidak menggunakan** popup／tooltip, dan semua string data ditulis melalui `textContent` atau atribut, sehingga tidak terdampak.

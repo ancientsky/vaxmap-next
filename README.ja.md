@@ -272,8 +272,8 @@ CORS を開放するか、同一ドメインに配置する必要があります
 
 ## セキュリティ
 
-**サードパーティライブラリ**（2026-09-21 に確認）：Leaflet 1.9.4 と leaflet.markercluster 1.5.3 は、どちらも npm 上の最新の安定版です
-（Leaflet 2.0 はまだ alpha で、純粋な ESM になりグローバルの `L` が削除されており、markercluster が未対応のため、現時点ではアップグレードを推奨しません）。
+**サードパーティライブラリ**（2026-12-06 に確認）：Leaflet 1.9.4 と leaflet.markercluster 2.0.0 は、どちらも npm 上の最新の安定版です
+（markercluster 2.0 は Leaflet 1.9 と 2.0 の両方に対応しています。Leaflet 2.0 はまだ beta で、ES module になりファクトリ関数が削除されるため、正式版のリリース後にアップグレードします）。
 `public/vendor/` 内のファイルは npm パッケージとバイト単位で同一であり、`npm run verify-vendor` が sha256 で検証します。`npm test` にもこの検査が含まれています。
 `npm audit` の結果は 0 件です。Leaflet には、修正版がまだない報告済みの CVE-2025-69993 があります（`bindPopup()` が渡された文字列を HTML としてレンダリングする件で、
 メンテナーはドキュメントに記載された既存の挙動と判断しています）。本サイトは popup／tooltip を**使用しておらず**、すべてのデータ文字列を `textContent` または属性として書き込んでいるため、影響を受けません。

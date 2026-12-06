@@ -271,8 +271,8 @@ phần mã còn lại hoàn toàn không cần thay đổi.
 
 ## An toàn thông tin
 
-**Thư viện bên thứ ba** (kiểm tra ngày 2026-09-21): Leaflet 1.9.4 và leaflet.markercluster 1.5.3 đều là phiên bản ổn định mới nhất trên npm
-(Leaflet 2.0 vẫn ở giai đoạn alpha, chuyển sang ESM thuần và bỏ biến toàn cục `L`, markercluster chưa tương thích, tạm thời không khuyến nghị nâng cấp).
+**Thư viện bên thứ ba** (kiểm tra ngày 2026-12-06): Leaflet 1.9.4 và leaflet.markercluster 2.0.0 đều là phiên bản ổn định mới nhất trên npm
+(markercluster 2.0 hỗ trợ cả Leaflet 1.9 và 2.0; Leaflet 2.0 vẫn ở giai đoạn beta, chuyển sang ES module và bỏ các hàm factory, sẽ nâng cấp khi có bản chính thức).
 Các tệp trong `public/vendor/` giống hệt từng bit với gói npm, `npm run verify-vendor` xác minh bằng sha256, `npm test` cũng bao gồm kiểm tra này.
 `npm audit` cho kết quả 0 mục. Leaflet có một CVE chưa có bản vá là CVE-2025-69993 (`bindPopup()` sẽ render chuỗi truyền vào như HTML,
 người bảo trì xác định đây là hành vi sẵn có đã được ghi trong tài liệu); website này **không dùng** popup／tooltip, mọi chuỗi dữ liệu đều được ghi bằng `textContent` hoặc thuộc tính, nên không bị ảnh hưởng.

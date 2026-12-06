@@ -269,8 +269,8 @@ CORS 或部署在同網域），效果等同於上述排程匯出。
 
 ## 資安
 
-**第三方函式庫**（2026-09-21 檢查）：Leaflet 1.9.4 與 leaflet.markercluster 1.5.3 都是 npm 上最新的穩定版
-（Leaflet 2.0 仍在 alpha，且改為純 ESM、移除全域 `L`，markercluster 尚不相容，暫不建議升級）。
+**第三方函式庫**（2026-12-06 檢查）：Leaflet 1.9.4 與 leaflet.markercluster 2.0.0 都是 npm 上最新的穩定版
+（markercluster 2.0 同時支援 Leaflet 1.9 與 2.0；Leaflet 2.0 仍在 beta，改為 ES module 並移除工廠函式，待正式版再升級）。
 `public/vendor/` 內的檔案與 npm 套件逐位元組相同，`npm run verify-vendor` 會以 sha256 驗證，`npm test` 也包含這項檢查。
 `npm audit` 為 0 項。Leaflet 有一則尚無修補版本的通報 CVE-2025-69993（`bindPopup()` 會把傳入字串當 HTML 渲染，
 維護者認定為文件記載的既有行為）；本站**沒有使用** popup／tooltip，所有資料字串都以 `textContent` 或屬性寫入，不受影響。
