@@ -6,6 +6,7 @@ import { el } from './ui.js';
 import { normalizeInfo, parseInfoHash, buildInfoHash, findSection, noBreakHyphen } from './info-parse.js';
 import { sectionCard, tocItems, extLink, fmtDate, svgIcon } from './info-render.js';
 import { navHref } from './nav.js';
+import { vaccinesHubUrl } from './links.js';
 
 const $ = (id) => document.getElementById(id);
 const dom = {
@@ -20,6 +21,7 @@ const dom = {
   footSource: $('footer-source'),
   footSynced: $('footer-synced'),
   footHotline: $('footer-hotline'),
+  footNewSite: $('footer-newsite'),
 };
 
 const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -147,6 +149,9 @@ function render() {
   ], { class: 'ilink' }));
   dom.footSynced.textContent = meta.fetchedAt ? t('info.synced', { time: formatTaipeiL(meta.fetchedAt.toISOString()) }) : '';
   dom.footHotline.replaceChildren(...tParts('detail.hotline', { tel: el('a', { href: 'tel:1922', class: 'ilink', text: '1922' }) }));
+  // 反向連結：新官網的疫苗專區（依介面語言的路徑；新官網沒有的語言連英文版，見 links.js）
+  dom.footNewSite.replaceChildren(el('a', { href: vaccinesHubUrl(getLang()), class: 'ilink', target: '_blank', rel: 'noopener noreferrer' },
+    t('links.newSite'), el('span', { class: 'sr-only', text: t('info.newWindow') })));
 
   observeSections();
 }

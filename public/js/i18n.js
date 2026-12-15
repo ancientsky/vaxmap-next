@@ -26,7 +26,13 @@ function warnOnce(msg) {
   console.warn(`[i18n] ${msg}`);
 }
 
+// 嵌入模式（app.js 以 initI18n({ storage: false }) 關閉）：不讀也不寫 localStorage 的語言偏好。
+// iframe 的儲存空間在多數瀏覽器以宿主分區，但仍可能與直接造訪本站時共用；宿主決定的語言不該變成民眾的個人偏好，
+// 民眾過去的偏好也不該蓋過宿主在網址指定的語言（宿主頁是英文，地圖卻跳出日文）。
+let storageOn = true;
+
 function storage(op, val) {
+  if (!storageOn) return null;
   try {
     if (op === 'get') return window.localStorage.getItem(STORE_KEY);
     window.localStorage.setItem(STORE_KEY, val);
@@ -64,11 +70,12 @@ function loadCatalog(l) {
   return pending.get(l);
 }
 
-/** 語系偵測：網址 #lang= → localStorage → navigator.languages → zh-Hant */
+/** 語系偵測：網址 #lang= → localStorage → navigator.languages → zh-Hant（嵌入模式只看網址，沒有就是 zh-Hant） */
 export function detectLang() {
   let fromHash = null;
   try { fromHash = decodeState(location.hash).lang; } catch { /* ignore */ }
   if (fromHash) return fromHash;
+  if (!storageOn) return DEFAULT_LANG;
   const stored = matchLang(storage('get'));
   if (stored) return stored;
   let nav = null;
@@ -88,7 +95,8 @@ async function activate(l) {
 }
 
 /** 啟動時呼叫一次；不會丟出例外（載入失敗時退回繁中，再失敗則只剩 HTML 內的繁中原文） */
-export async function initI18n() {
+export async function initI18n({ storage: useStorage = true } = {}) {
+  storageOn = useStorage;
   const want = detectLang();
   // 目標語系檔與繁中底稿同時下載（loadCatalog 會共用進行中的請求），不必等繁中載完才開始
   if (want !== DEFAULT_LANG) loadCatalog(want).catch(() => { /* 由 activate() 處理 */ });

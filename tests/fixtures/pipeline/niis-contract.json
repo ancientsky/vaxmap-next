@@ -1,0 +1,6 @@
+{ "exportedAt": "2026-12-14T08:00:00+08:00", "records": [
+  { "code": "0102020011", "products": ["flu", "pcv20", "antiviral"] },
+  { "code": "0117030010", "products": ["pcv20", "antiviral"], "apptUrl": "javascript:alert(1)" },
+  { "code": "0433050018B", "products": ["flu", "antiviral"], "apptTel": "04-22290001" },
+  { "code": "3501010094", "products": ["antiviral"] },
+  { "code": "bad", "products": ["flu"] } ] }

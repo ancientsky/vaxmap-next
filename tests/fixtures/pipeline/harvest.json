@@ -1,0 +1,245 @@
+{
+ "meta": {
+  "generatedAt": "2026-12-14T02:00:00.000Z",
+  "source": "https://vaxmap.cdc.gov.tw",
+  "count": 6
+ },
+ "vaccines": [
+  {
+   "id": "flu",
+   "group": "flu",
+   "name": "流感疫苗",
+   "short": "流感疫苗"
+  },
+  {
+   "id": "mod_adult",
+   "group": "covid",
+   "name": "Moderna LP.8.1(滿12歲以上)",
+   "short": "莫德納 12歲以上"
+  },
+  {
+   "id": "mod_child",
+   "group": "covid",
+   "name": "Moderna LP.8.1(滿6個月未滿12歲)",
+   "short": "莫德納 6個月–11歲"
+  },
+  {
+   "id": "novavax",
+   "group": "covid",
+   "name": "Novavax JN.1(≧12歲)",
+   "short": "Novavax 12歲以上"
+  },
+  {
+   "id": "pcv20",
+   "group": "pcv",
+   "name": "20價結合型肺炎鏈球菌疫苗",
+   "short": "肺鏈 PCV20"
+  },
+  {
+   "id": "pcv21",
+   "group": "pcv",
+   "name": "21價結合型肺炎鏈球菌疫苗",
+   "short": "肺鏈 PCV21"
+  },
+  {
+   "id": "antiviral",
+   "group": "antiviral",
+   "name": "抗病毒藥劑",
+   "short": "流感抗病毒藥劑"
+  }
+ ],
+ "groups": [
+  {
+   "id": "flu",
+   "name": "流感疫苗"
+  },
+  {
+   "id": "covid",
+   "name": "COVID-19 疫苗"
+  },
+  {
+   "id": "pcv",
+   "name": "肺炎鏈球菌疫苗"
+  },
+  {
+   "id": "antiviral",
+   "name": "流感抗病毒藥劑"
+  }
+ ],
+ "hospitals": [
+  {
+   "id": 2050,
+   "code": "0102020011",
+   "name": "高雄市立聯合醫院",
+   "city": "高雄市",
+   "dist": "鼓山區",
+   "addr": "高雄市鼓山區中華一路976號",
+   "tel": "07-5552565",
+   "lat": 22.654924,
+   "lng": 120.291698,
+   "hours": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    1,
+    0
+   ],
+   "stock": {
+    "pcv20": 1,
+    "mod_adult": 1,
+    "mod_child": 1,
+    "antiviral": 1
+   },
+   "nameEn": "Kaohsiung Municipal United Hospital",
+   "addrEn": "No. 976, Zhonghua 1st Rd., Gushan District, Kaohsiung City",
+   "cityEn": "Kaohsiung City",
+   "distEn": "Gushan District"
+  },
+  {
+   "id": 2055,
+   "code": "0117030010",
+   "name": "衛生福利部臺中醫院",
+   "city": "臺中市",
+   "dist": "西區",
+   "addr": "臺中市西區三民路一段199號",
+   "tel": "04-22294411",
+   "lat": 24.140225,
+   "lng": 120.675711,
+   "hours": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    1,
+    0
+   ],
+   "stock": {
+    "pcv20": 1,
+    "antiviral": 1
+   },
+   "nameEn": "Taichung Hospital, Ministry of Health and Welfare",
+   "addrEn": "No. 199, Sec. 1, Sanmin Rd., West District, Taichung City",
+   "cityEn": "Taichung City",
+   "distEn": "West District"
+  },
+  {
+   "id": 2066,
+   "code": "0136010010",
+   "name": "衛生福利部豐原醫院",
+   "city": "臺中市",
+   "dist": "豐原區",
+   "addr": "臺中市豐原區安康路100號",
+   "tel": "04-25271180",
+   "lat": 24.242706,
+   "lng": 120.725292,
+   "hours": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "stock": {
+    "pcv20": 1,
+    "mod_adult": 1,
+    "antiviral": 1
+   },
+   "nameEn": "Fengyuan Hospital, Ministry of Health and Welfare",
+   "addrEn": "No. 100, Ankang Rd., Fengyuan District, Taichung City",
+   "cityEn": "Taichung City",
+   "distEn": "Fengyuan District"
+  },
+  {
+   "id": 2988,
+   "code": "3501010094",
+   "name": "劉內兒科診所",
+   "city": "臺北市",
+   "dist": "松山區",
+   "addr": "臺北市松山區民生東路5段148號",
+   "tel": "02-27603922",
+   "lat": 25.058494,
+   "lng": 121.562151,
+   "hours": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    0
+   ],
+   "stock": {
+    "antiviral": 1
+   },
+   "nameEn": "Liu Internal Medicine and Pediatric Clinic",
+   "addrEn": "No. 148, Sec. 5, Minsheng E. Rd., Songshan District, Taipei City",
+   "cityEn": "Taipei City",
+   "distEn": "Songshan District"
+  },
+  {
+   "id": 31163,
+   "code": "0101090517b",
+   "name": "臺北市立聯合醫院陽明院區",
+   "city": "臺北市",
+   "dist": "士林區",
+   "addr": "台北市士林區雨聲街105號",
+   "tel": "02-2835-3456#5131或5132",
+   "lat": 25.105194,
+   "lng": 121.531566,
+   "hours": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "stock": {
+    "pcv20": 1,
+    "pcv21": 1,
+    "mod_adult": 1,
+    "antiviral": 1
+   },
+   "nameEn": "Taipei City Hospital Yangming Branch",
+   "addrEn": "No. 105, Yusheng St., Shilin District, Taipei City",
+   "cityEn": "Taipei City",
+   "distEn": "Shilin District"
+  },
+  {
+   "id": 31213,
+   "code": "0101090517a",
+   "name": "臺北市立聯合醫院松德院區",
+   "city": "臺北市",
+   "dist": "信義區",
+   "addr": "臺北市信義區松德路309號",
+   "tel": "02-27263141",
+   "lat": 25.030493,
+   "lng": 121.574884,
+   "hours": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "stock": {
+    "pcv20": 1,
+    "pcv21": 1,
+    "mod_adult": 1,
+    "antiviral": 1
+   },
+   "nameEn": "Taipei City Hospital Songde Branch",
+   "addrEn": "No. 309, Songde Rd., Xinyi District, Taipei City",
+   "cityEn": "Taipei City",
+   "distEn": "Xinyi District"
+  }
+ ]
+}

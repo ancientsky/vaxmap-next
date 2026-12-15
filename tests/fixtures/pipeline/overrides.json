@@ -1,0 +1,6 @@
+{ "allowedHosts": ["gov.tw", "org.tw"],
+  "overrides": [
+    { "code": "0102020011", "apptUrl": "https://www.kmuh.gov.tw/appt", "note": "預約請先電洽", "name": "不該被套用的名稱", "updatedAt": "2026-12-14T09:00:00+08:00", "by": "高雄市政府衛生局" },
+    { "code": "0117030010", "apptUrl": "http://insecure.gov.tw/appt", "updatedAt": "2026-12-14T09:00:00+08:00", "by": "臺中市政府衛生局" },
+    { "code": "3501010094", "apptUrl": "https://evil.example.com/appt", "updatedAt": "2026-12-14T09:00:00+08:00", "by": "臺北市政府衛生局" },
+    { "code": "0136010010", "note": "沒有 updatedAt 的修正" } ] }

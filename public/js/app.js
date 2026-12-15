@@ -7,12 +7,27 @@ import { loadData } from './data-source.js';
 import { createMap } from './map.js';
 import { el, card, detail, skeletonCards, fmtNum, vShort } from './ui.js';
 import {
+  parseEmbed, embedHash, fullVersionUrl, parentTargetOrigin, isAllowedOrigin, buildStateMessage, parseSetMessage,
+} from './embed.js';
+import { vaccinesHubUrl, fundedInfoLinks, reportUrl } from './links.js';
+import {
   initI18n, getLang, setLang, onLangChange, t, tn, tParts, tGroup, tCity, placeLabel,
   formatDistanceL, formatTaipeiL, cityAliases, learnPlaceNames, tDist, getLocale,
 } from './i18n.js';
 
 const PAGE = 50;
 const $ = (id) => document.getElementById(id);
+
+// ---------------- 嵌入模式（docs/EMBEDDING.md） ----------------
+// 只在載入時讀一次：嵌入與否是宿主決定的版面，之後 hash 改變不切換。html.is-embed 已由 embed-boot.js 先加上（避免版面位移），這裡再確保一次。
+const EMBED = parseEmbed(location.search, location.hash);
+// embed=1 若寫在 hash，寫回網址時要保留（重新整理 iframe 仍是嵌入版）；寫在 query 的不必處理，query 本來就不會被改寫
+const EMBED_IN_HASH = EMBED && parseEmbed('', location.hash);
+if (EMBED) document.documentElement.classList.add('is-embed');
+// 被框住時才與宿主交換訊息；送出的對象只限白名單內的 document.referrer origin（不在白名單就完全不送）。
+// 只比較 window.parent 是否為自己，不讀取或操作 parent／top 的任何屬性（跨來源也讀不到），通訊一律走 postMessage。
+const FRAMED = window.parent !== window;
+const PARENT_ORIGIN = FRAMED ? parentTargetOrigin(document.referrer) : null;
 
 const dom = {
   banner: $('banner'), bannerClose: $('banner-close'), bannerMore: $('banner-more'),
@@ -33,7 +48,10 @@ const dom = {
   announcer: $('announcer'), mapStatus: $('map-status'), legend: $('legend'),
   basemapSwitch: $('basemap-switch'),
   langSelect: $('lang-select'),
+  embedFull: $('embed-full'), embedTime: $('embed-time'),
 };
+// 資料載入前就先讓「開完整版」帶上網址原本的狀態（載入後由 updateEmbedBar 隨狀態更新）
+if (EMBED) dom.embedFull.href = fullVersionUrl(location, location.hash);
 
 const mqMobile = window.matchMedia('(max-width: 899.98px)');
 const isMobile = () => mqMobile.matches;
@@ -77,8 +95,9 @@ function safeStorage(op, key, val) {
 
 // ---------------- 公告 ----------------
 const BANNER_KEY = 'vaxmap.banner.v1';
-// 公告預設顯示（寫在 HTML 裡），避免載入後才插入造成版面位移（CLS）；只有關閉過的人才隱藏
-if (safeStorage('get', BANNER_KEY) === 'dismissed') dom.banner.hidden = true;
+// 公告預設顯示（寫在 HTML 裡），避免載入後才插入造成版面位移（CLS）；只有關閉過的人才隱藏。
+// 嵌入模式的公告由 CSS 隱藏，也不讀 localStorage（嵌入時不碰任何儲存的偏好）
+if (!EMBED && safeStorage('get', BANNER_KEY) === 'dismissed') dom.banner.hidden = true;
 dom.bannerClose.addEventListener('click', () => {
   dom.banner.hidden = true;
   safeStorage('set', BANNER_KEY, 'dismissed');
@@ -172,7 +191,7 @@ function ensureMap() {
       if (s === 'failed') setMapStatus({ key: 'map.tileFailed' }, 0);
       if (s === 'ok') setMapStatus(null, 0);
     },
-  });
+  }, { embed: EMBED });
   // 指定院所或縣市的視野要等資料才知道，交給 init()
   const { view, id, city } = decodeState(location.hash);
   if (view) mapApi.setView(view);
@@ -190,6 +209,11 @@ function init() {
   // 由網址還原
   const initial = decodeState(location.hash);
   applyFilterState(initial);
+  // 資料載入前就收到宿主的 vaxmap:set：以宿主指定的縣市為準
+  if (pendingHostCity != null) {
+    if (pendingHostCity === '' || distsByCity.has(pendingHostCity)) { state.city = pendingHostCity; state.dist = ''; }
+    pendingHostCity = null;
+  }
   syncControls();
   // 分享連結帶有次要條件時保持收合（由標籤列顯示條件）；否則沿用本分頁上次的開合狀態
   if (secondaryCount() === 0 && sessionGet(PANEL_KEY) === '1') setPanel(true, { remember: false });
@@ -212,6 +236,8 @@ function init() {
   renderList();
   lastHash = location.hash.replace(/^#/, '');
   writeHash();
+  updateEmbedBar();
+  postState();
 
   // 每分鐘檢查日期/時段是否改變
   setInterval(() => {
@@ -227,6 +253,7 @@ function renderSnapshot() {
   const stale = Number.isFinite(ageH) && ageH > 36 ? tn('snapshot.stale', Math.floor(ageH / 24) || 1) : '';
   dom.snapshot.textContent = t('snapshot.label', { time: snap, stale });
   dom.snapshotMap.textContent = t('snapshot.short', { time: snap, stale });
+  if (EMBED) dom.embedTime.textContent = dom.snapshotMap.textContent;
 }
 
 // ---------------- 篩選 UI ----------------
@@ -624,6 +651,7 @@ function renderList() {
   } else if (sorted.length > 3) {
     footer.push(el('p', { text: tn('list.total', sorted.length) }));
   }
+  footer.push(listInfo());
   dom.footer.replaceChildren(...footer);
   fitPeek();
 }
@@ -635,6 +663,20 @@ function fitPeek() {
   if (Math.abs(dom.sheet.offsetHeight - h) < 2) return;
   dom.sheet.style.height = `${h}px`;
   dom.stage.style.setProperty('--sheet-h', `${h}px`);
+}
+
+/** 清單最後：免責說明（嵌入時公告列被隱藏，這句一定要留在畫面上）與站外連結 */
+function listInfo() {
+  const links = [];
+  // 嵌入時宿主就是新官網，不再連回去
+  if (!EMBED) {
+    links.push(el('a', { href: vaccinesHubUrl(getLang()), target: '_blank', rel: 'noopener noreferrer' },
+      t('links.newSite'), el('span', { class: 'sr-only', text: t('detail.newTab') })));
+  }
+  links.push(el('a', { href: 'tel:1922' }, t('links.hotline')));
+  return el('div', { class: 'list-info' },
+    el('p', { text: t('detail.caveat') }),
+    el('p', { class: 'list-info__links' }, links));
 }
 
 function renderNotice() {
@@ -663,10 +705,18 @@ function emptyState() {
   else if (state.city) actions.push(btn(t('empty.anyCity'), () => { state.city = ''; onFiltersChanged(); }));
   if (state.groups.length) actions.push(btn(t('empty.anyGroup'), () => { state.groups = []; state.products = []; onFiltersChanged(); }));
   if (actions.length > 1) actions.push(el('button', { type: 'button', class: 'btn btn--primary', onclick: clearAll }, t('empty.clearAll')));
+  // 查無結果時也給下一步：新官網的公費對象與接種時程（依所選疫苗）
+  const funded = fundedInfoLinks(state.groups, getLang()).map(({ group, href }) => {
+    const meta = group && groupsMeta.find((g) => g.id === group);
+    const label = meta && state.groups.length > 1 ? t('empty.fundedFor', { group: tGroup(group, 'name', meta.name) }) : t('empty.funded');
+    return el('a', { href, target: '_blank', rel: 'noopener noreferrer' },
+      label, el('span', { class: 'sr-only', text: t('detail.newTab') }));
+  });
   return el('div', { class: 'empty' },
     el('h3', { text: t('empty.title') }),
     el('p', { text: t('empty.hint') }),
-    el('div', { class: 'empty__actions' }, actions));
+    el('div', { class: 'empty__actions' }, actions),
+    el('p', { class: 'empty__funded' }, funded));
 }
 
 function highlightCard(id) {
@@ -770,7 +820,9 @@ function renderDetail(h) {
   const st = deriveStatus(h, vaccineIds, ctx);
   const item = m || { h, status: st.status, openNow: st.openNow, products: st.products };
   const distLabel = userLoc ? formatDistanceL(haversineKm(userLoc.lat, userLoc.lng, h.lat, h.lng)) : '';
-  dom.detail.replaceChildren(...detail(item, { catalog, ctx, selectedIds: vaccineIds, distanceLabel: distLabel }));
+  dom.detail.replaceChildren(...detail(item, {
+    catalog, ctx, selectedIds: vaccineIds, distanceLabel: distLabel, reportHref: reportUrl(h.code, getLang()),
+  }));
 }
 
 function closeDetail({ fromHistory = false } = {}) {
@@ -812,7 +864,8 @@ function writeHash({ push = false } = {}) {
 }
 function writeHashNow(push) {
   // 定位後不再把地圖視野寫入網址：視野中心會接近使用者位置，分享連結可能洩漏住處
-  const s = encodeState({ ...state, view: userLoc ? null : mapApi.getView() });
+  const enc = encodeState({ ...state, view: userLoc ? null : mapApi.getView() });
+  const s = EMBED_IN_HASH ? embedHash(enc) : enc;
   if (s === lastHash) return;
   lastHash = s;
   const url = `${location.pathname}${location.search}${s ? `#${s}` : ''}`;
@@ -820,6 +873,52 @@ function writeHashNow(push) {
     if (push) history.pushState({ vx: 1 }, '', url);
     else history.replaceState(history.state, '', url);
   } catch { /* 部分環境（file://）不允許 */ }
+  updateEmbedBar();
+  postState();
+}
+
+// ---------------- 嵌入：底部列、與宿主的訊息 ----------------
+/** 底部列「疫苗及流感藥劑地圖 ↗」：完整版、同樣的篩選與視野，不含 embed（定位後不含視野，理由同 writeHashNow） */
+function updateEmbedBar() {
+  if (!EMBED) return;
+  dom.embedFull.href = fullVersionUrl(location, lastHash || '');
+}
+
+/** 回報目前篩選給宿主（相同內容不重送）。只送到白名單內的 referrer origin，內容不含座標與搜尋字串 */
+let lastPosted = '';
+function postState() {
+  if (!PARENT_ORIGIN || !ready) return;
+  const msg = buildStateMessage(state);
+  const key = JSON.stringify(msg);
+  if (key === lastPosted) return;
+  lastPosted = key;
+  try { window.parent.postMessage(msg, PARENT_ORIGIN); } catch { /* 宿主已離開 */ }
+}
+
+/** 宿主以 vaxmap:set 切換縣市（不重新載入）：只收父視窗、白名單 origin、已知縣市，其餘一律忽略 */
+let pendingHostCity = null;
+window.addEventListener('message', (e) => {
+  if (!FRAMED || e.source !== window.parent || !isAllowedOrigin(e.origin)) return;
+  const msg = parseSetMessage(e.data, ready ? new Set(distsByCity.keys()) : CITY_ORDER);
+  if (!msg) return;
+  if (!ready) { pendingHostCity = msg.city; return; }
+  if (msg.city === state.city && !state.dist) return;
+  state.city = msg.city;
+  state.dist = '';
+  buildDistOptions();
+  onFiltersChanged({ fit: true });
+  if (!msg.city) mapApi.fitTaiwan(sheetInset());
+});
+
+// 嵌入時所有站外連結一律開新分頁：iframe 內換頁會把宿主的面板變成別的網站，sandbox 也可能擋下頂層導覽。
+// 個別連結已各自設定 target，這裡是最後一道防線（例如日後新增的連結忘了加）。
+if (EMBED) {
+  document.addEventListener('click', (e) => {
+    const a = e.target instanceof Element ? e.target.closest('a[href]') : null;
+    if (!a || a.target === '_blank' || !/^https?:/i.test(a.href)) return;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+  }, true);
 }
 
 function onHistoryNav() {
@@ -1058,7 +1157,7 @@ function onLanguageChanged(lang) {
 onLangChange(onLanguageChanged);
 
 // ---------------- 開始 ----------------
-initI18n().then((lang) => {
+initI18n({ storage: !EMBED }).then((lang) => {
   state.lang = lang === DEFAULT_LANG ? null : lang;
   dom.langSelect.value = lang;
   bannerMoreText();

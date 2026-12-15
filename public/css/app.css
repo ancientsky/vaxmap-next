@@ -1126,6 +1126,58 @@ html:not(:lang(zh)) .chip__label { overflow-wrap: anywhere; hyphens: auto; }
   .actions { grid-template-columns: 1fr; }
 }
 
+/* ---------------- 嵌入模式（html.is-embed，見 docs/EMBEDDING.md） ---------------- */
+/* 宿主（新官網）已有自己的標題與導覽：隱藏本站頁首與公告，地圖與清單才有足夠高度；底部固定一列開完整版 */
+.embed-bar { display: none; }
+.is-embed .app-header, .is-embed .banner { display: none; }
+.is-embed .embed-bar {
+  flex: none;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0 12px;
+  padding: 0 12px;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  font-size: .875rem;
+  position: relative; z-index: 800;
+}
+.embed-bar__link {
+  display: inline-flex; align-items: center;
+  min-height: var(--tap);
+  color: var(--brand); font-weight: 700;
+  text-decoration: underline; text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+.embed-bar__time { color: var(--muted); font-size: .8125rem; }
+/* 資料時間已在底部列，地圖左下的快照字樣不再重複 */
+.is-embed .map-snapshot { display: none; }
+
+/* 手勢提示（只在嵌入模式由 map.js 加入）：純視覺、不攔截指標事件 */
+.map-gesture-hint {
+  position: absolute; inset: 0; z-index: 600;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+  background: rgba(10, 20, 18, .5);
+  color: #fff;
+  font-size: 1.0625rem; font-weight: 700; line-height: 1.4;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .2s var(--ease);
+}
+.map-gesture-hint.is-shown { opacity: 1; }
+
+/* 清單底部：免責說明與站外連結（新官網、1922） */
+.list-info { margin-top: 12px; font-size: .8125rem; color: var(--muted); text-align: center; }
+.list-info p + p { margin-top: 6px; }
+.list-info a { color: var(--brand); font-weight: 700; }
+.list-info__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 16px; }
+.list-info__links a { display: inline-flex; align-items: center; min-height: var(--tap); }
+.empty__funded { margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; }
+.empty__funded a { color: var(--brand); font-weight: 700; display: inline-flex; align-items: center; min-height: var(--tap); }
+.detail__report { margin-top: 6px; font-size: .8125rem; }
+.detail__report a { color: var(--brand); display: inline-flex; align-items: center; min-height: var(--tap); }
+
 /* ---------------- Motion ---------------- */
 
 @media (prefers-reduced-motion: reduce) {

@@ -9,6 +9,8 @@
   <meta name="theme-color" content="#0b5d57">
   <meta name="description" content="查詢附近今天可接種流感、新冠、肺炎鏈球菌疫苗及領取流感抗病毒藥劑的院所（概念原型）。">
   <title>疫苗及流感藥劑地圖（非官方概念原型）</title>
+  <!-- 嵌入模式（#embed=1 或 ?embed=1）在第一次繪製前就套上 html.is-embed，避免頁首與公告先出現再消失（版面位移） -->
+  <script src="js/embed-boot.js"></script>
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="css/app.css">
   <!-- 預先抓取 ES module 相依檔，避免 app.js → i18n.js → logic.js 逐層發現的請求瀑布 -->
@@ -19,6 +21,9 @@
   <link rel="modulepreload" href="js/map.js">
   <link rel="modulepreload" href="js/ui.js">
   <link rel="modulepreload" href="js/nav.js">
+  <link rel="modulepreload" href="js/config.js">
+  <link rel="modulepreload" href="js/embed.js">
+  <link rel="modulepreload" href="js/links.js">
 </head>
 <body>
   <a class="skip-link" href="#search-input" data-i18n="skip.search">跳到搜尋</a>
@@ -201,6 +206,12 @@
       </section>
     </div>
   </main>
+
+  <!-- 嵌入模式才顯示：開完整版（新分頁，同樣的篩選、不含 embed）＋資料時間。href 由 app.js 隨狀態更新 -->
+  <div class="embed-bar" id="embed-bar">
+    <a class="embed-bar__link" id="embed-full" href="./index.html" target="_blank" rel="noopener noreferrer"><span data-i18n="brand.title">疫苗及流感藥劑地圖</span><span aria-hidden="true"> ↗</span><span class="sr-only" data-i18n="detail.newTab">（開啟新分頁）</span></a>
+    <span class="embed-bar__time" id="embed-time"></span>
+  </div>
 
   <p class="sr-only" id="announcer" aria-live="polite" aria-atomic="true"></p>
 

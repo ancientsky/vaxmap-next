@@ -7,3 +7,12 @@ tests/screenshots/
 *.pem
 *.key
 npm-debug.log*
+
+# 由 scripts/build-summary.mjs 從 hospitals.json 產生（部署時重產、data 分支另有一份），不進版控以免每次快照多 1.6 MB 的衍生檔
+public/data/summary.json
+public/data/sites/
+
+# 資料管線的下載檔、輸出與狀態（docs/PIPELINE.md）；data/pipeline/overrides.json 刻意不忽略——衛生局修正經 PR 審核留下紀錄
+data/pipeline/sources/
+data/pipeline/out/
+data/pipeline/state/

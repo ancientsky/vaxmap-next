@@ -22,6 +22,27 @@ try {
 }
 const { chromium } = playwright;
 
+// 無障礙樹快照：Playwright 1.56 有 page.accessibility.snapshot()，較新版已移除（本環境為 1.63）。
+// 沒有時改用 Chrome DevTools Protocol 的完整 AX 樹，組成同樣的 { role, name, children } 結構（略過 ignored 節點、保留其子節點），
+// 讓下面的「互動元素都要有名稱」檢查在兩種版本上都能跑。
+async function axSnapshot(page) {
+  if (page.accessibility?.snapshot) return page.accessibility.snapshot({ interestingOnly: true });
+  const cdp = await page.context().newCDPSession(page);
+  try {
+    const { nodes } = await cdp.send('Accessibility.getFullAXTree');
+    const byId = new Map(nodes.map((n) => [n.nodeId, n]));
+    const build = (n) => {
+      const kids = (n.childIds || []).map((id) => byId.get(id)).filter(Boolean).flatMap(build);
+      if (n.ignored) return kids;
+      return [{ role: n.role?.value || '', name: n.name?.value || '', children: kids }];
+    };
+    const root = nodes.find((n) => !n.parentId) || nodes[0];
+    return build(root)[0] || { role: 'RootWebArea', name: '', children: build(root) };
+  } finally {
+    await cdp.detach().catch(() => {});
+  }
+}
+
 function getFreePort() {
   return new Promise((resolve, reject) => {
     const srv = net.createServer();
@@ -146,7 +167,7 @@ async function infoPass(browser, baseUrl) {
   if (s.marksUnnamed) report('info-marks', `${s.marksUnnamed} 個 ✓／– 符號缺少 role=img＋aria-label`); else console.log('  ok - eligibility marks are named images');
   if (s.extNoHint) report('info-links', `${s.extNoHint} 個另開視窗的連結沒有「另開視窗」提示`); else console.log('  ok - every new-window link announces it');
 
-  const snap = await page.accessibility.snapshot({ interestingOnly: true });
+  const snap = await axSnapshot(page);
   const unnamed = [];
   (function walk(n) { if (!n) return; if (['button', 'link', 'textbox', 'combobox'].includes(n.role) && !(n.name || '').trim()) unnamed.push(n.role); (n.children || []).forEach(walk); })(snap);
   if (unnamed.length) report('accessible-name', `[info] ${unnamed.length} 個互動元素缺少名稱`); else console.log('  ok - every link/button/select has an accessible name');
@@ -271,7 +292,7 @@ async function main() {
     else console.log('  ok - exactly one h1');
 
     // Accessible names for every button/link/input via the accessibility tree.
-    const snapshot = await page.accessibility.snapshot({ interestingOnly: true });
+    const snapshot = await axSnapshot(page);
     const unnamed = [];
     function walk(node) {
       if (!node) return;
@@ -525,7 +546,7 @@ async function main() {
     const elang = await epage.evaluate(() => document.documentElement.lang);
     if (elang !== 'en') report('lang', `英文介面的 html[lang] 應為 en（實際 ${elang}）`);
     else console.log('  ok - html[lang]="en" after switching');
-    const esnap = await epage.accessibility.snapshot({ interestingOnly: true });
+    const esnap = await axSnapshot(epage);
     const eunnamed = [];
     (function walkE(n) {
       if (!n) return;
