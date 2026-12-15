@@ -14,9 +14,9 @@
   // 品項目錄；hospitals[].stock 的 key 對應這裡的 id
   "vaccines": [
     { "id": "flu",        "group": "flu",       "name": "流感疫苗",                      "short": "流感疫苗" },
-    { "id": "mod_adult",  "group": "covid",     "name": "Moderna LP.8.1(滿12歲以上)",     "short": "莫德納 12歲以上" },
-    { "id": "mod_child",  "group": "covid",     "name": "Moderna LP.8.1(滿6個月未滿12歲)", "short": "莫德納 6個月–11歲" },
-    { "id": "novavax",    "group": "covid",     "name": "Novavax JN.1(≧12歲)",           "short": "Novavax 12歲以上" },
+    { "id": "mod_adult",  "group": "covid",     "name": "Moderna(滿12歲以上)",     "short": "莫德納 12歲以上" },
+    { "id": "mod_child",  "group": "covid",     "name": "Moderna(滿6個月未滿12歲)", "short": "莫德納 6個月–11歲" },
+    { "id": "novavax",    "group": "covid",     "name": "Novavax(≧12歲)",           "short": "Novavax 12歲以上" },
     { "id": "pcv20",      "group": "pcv",       "name": "20價結合型肺炎鏈球菌疫苗",        "short": "肺鏈 PCV20" },
     { "id": "pcv21",      "group": "pcv",       "name": "21價結合型肺炎鏈球菌疫苗",        "short": "肺鏈 PCV21" },
     { "id": "antiviral",  "group": "antiviral", "name": "抗病毒藥劑",                     "short": "流感抗病毒藥劑" }
