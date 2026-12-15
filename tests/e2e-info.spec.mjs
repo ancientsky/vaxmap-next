@@ -12,6 +12,8 @@ import path from 'node:path';
 import fs from 'node:fs';
 import net from 'node:net';
 import { fileURLToPath } from 'node:url';
+// 頁尾的反向連結指向新官網（原型階段在 GitHub Pages，正式時為 gov.tw；網址集中在 config.js）
+import { NEW_SITE_BASE } from '../public/js/config.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SCREEN_DIR = path.join(ROOT, 'tests/screenshots');
@@ -209,7 +211,7 @@ async function main() {
 
       // 所有外部連結：https + 政府網域 + noopener
       const links = await page.$$eval('a[href]', (as) => as.map((a) => ({ href: a.getAttribute('href'), target: a.getAttribute('target'), rel: a.getAttribute('rel') })));
-      const bad = links.filter((l) => /^https?:/i.test(l.href) && (!/^https:\/\/(([a-z0-9-]+\.)*(gov\.tw|gov\.taipei)|www\.youtube\.com|youtu\.be)\//i.test(l.href) || l.target !== '_blank' || l.rel !== 'noopener noreferrer'));
+      const bad = links.filter((l) => /^https?:/i.test(l.href) && ((!/^https:\/\/(([a-z0-9-]+\.)*(gov\.tw|gov\.taipei)|www\.youtube\.com|youtu\.be)\//i.test(l.href) && !l.href.startsWith(`${NEW_SITE_BASE}/`)) || l.target !== '_blank' || l.rel !== 'noopener noreferrer'));
       ok(`${vpName}: every external link is https on a gov domain with target=_blank rel=noopener noreferrer`, bad.length === 0, JSON.stringify(bad.slice(0, 3)));
 
       // chip 捲動與焦點
@@ -393,13 +395,13 @@ async function main() {
       await page.goto(`${base}info.html${lang === 'en' ? '#lang=en' : ''}`, { waitUntil: 'load' });
       await ready(page);
       await page.waitForTimeout(300);
-      const h = await page.evaluate(() => {
+      const h = await page.evaluate((newSite) => {
         const root = document.querySelector('main');
         const hrefs = [...document.querySelectorAll('a[href]')].map((a) => a.getAttribute('href'));
         const onAttrs = [...document.querySelectorAll('*')].flatMap((n) => [...n.attributes].filter((a) => /^on/i.test(a.name)).map((a) => `${n.tagName}.${a.name}`));
         return {
           danger: hrefs.filter((x) => /^\s*(javascript|data|vbscript):/i.test(x) || /^\/\//.test(x) || /^http:/i.test(x) || /evil/i.test(x) || /@/.test(x)),
-          ext: hrefs.filter((x) => /^https?:/i.test(x) && !/^https:\/\/(([a-z0-9-]+\.)*(gov\.tw|gov\.taipei)|www\.youtube\.com|youtu\.be)\//i.test(x)),
+          ext: hrefs.filter((x) => /^https?:/i.test(x) && !/^https:\/\/(([a-z0-9-]+\.)*(gov\.tw|gov\.taipei)|www\.youtube\.com|youtu\.be)\//i.test(x) && !x.startsWith(`${newSite}/`)),
           tags: root.querySelectorAll('script, img, iframe, svg[onload], object, embed, b').length,
           onAttrs,
           titleText: document.getElementById('info-title').textContent,
@@ -411,7 +413,7 @@ async function main() {
           plainLinks: [...document.querySelectorAll('#coins .lrow__a.is-plain .lrow__t')].map((e) => e.textContent),
           fakeVideo: document.querySelectorAll('#coins .lrow--video').length,
         };
-      });
+      }, NEW_SITE_BASE);
       ok(`hostile ${lang}: no javascript:/data:/http:/protocol-relative/off-domain hrefs`, h.danger.length === 0 && h.ext.length === 0, JSON.stringify([h.danger, h.ext]));
       ok(`hostile ${lang}: no injected elements (script/img/iframe/b) in main`, h.tags === 0, `${h.tags}`);
       ok(`hostile ${lang}: no on* attributes anywhere`, h.onAttrs.length === 0, h.onAttrs.join());
