@@ -53,7 +53,11 @@ jobs:
           else
             echo "沒有 data 分支，沿用 main 裡的快照"
           fi
-          node --test tests/data.test.mjs
+          # 一律從「最後採用的」hospitals.json 重新產生 summary.json 與 sites/*.json（不直接採用 data 分支上的版本）：
+          # 三者保證同一個 generatedAt，且經過本次部署的程式與縣市主檔（data/counties.json）處理；
+          # 沒有 data 分支、或 keep-live-data 沿用 repo 快照時也一樣有這兩種檔。這兩種檔不進版控（.gitignore）。
+          node scripts/build-summary.mjs
+          node --test tests/data.test.mjs tests/summary.test.mjs
 
       - name: 檢查接種資訊檔
         run: |

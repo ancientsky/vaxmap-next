@@ -80,3 +80,52 @@
   - `nostock`：今日有看診但所選品項皆無庫存
   - `closed`：今日休診
 - `distance`：使用者定位或地圖中心到院所的距離
+
+## summary.json 與 sites/{縣市代碼}.json（給新官網與 LINE 疾管家的小檔）
+
+由 `scripts/build-summary.mjs` 從 `hospitals.json` 產生（純函式 `buildSummary(data)`，將來的 `merge.mjs` 可直接呼叫），
+與 `hospitals.json` 同一個 `generatedAt`。整包 `hospitals.json` 約 2 MB，消費者只要「某縣市的院所」與全國計數時讀這兩種檔即可。
+
+- **消費者**：新官網疫苗頁（取代它自己在建置時切檔的 `scripts/lib/vaxmap.mjs`，兩邊輸出必須相同）、LINE 疾管家。
+- **發布位置**：Pages 的 `/data/summary.json`、`/data/sites/{5 碼}.json`；data 分支同一路徑（與 `hospitals.json` 同一次推送）。
+  兩處都是「部署／推送時由同一支腳本重新產生」，不進 main 版控（`.gitignore`），所以不會讓 repo 每次快照多 1.6 MB 的衍生檔。
+- **縣市主檔**：`data/counties.json`（22 縣市：5 碼代碼、`name`＝本資料的 `city`（臺字）、`nameEn`、`aliases`）。
+  **正本在新官網 `content/master/counties.json`**，這裡是複本；要改請先改正本再整份複製。
+- **不包 `data`**：檔案是原始 JSON（與 `hospitals.json` 一樣頂層就是內容）。新官網自己的 `v1/` 公開介面才加 `{ data: … }` 外層，
+  讀這兩個檔時取頂層欄位後再包即可。
+
+### summary.json
+
+```json
+{ "generatedAt": "2026-12-14T21:42:19.978Z", "count": 5145, "dropped": 1, "maxAgeHours": 36,
+  "groups": { "flu": ["flu"], "covid": ["mod_adult","mod_child","novavax"], "pcv": ["pcv20","pcv21"], "antiviral": ["antiviral"] },
+  "offer":   { "flu": 3847, "covid": 0, "pcv": 2397, "antiviral": 4300 },
+  "inStock": { "flu": 3847, "covid": 0, "pcv": 2397, "antiviral": 4300 },
+  "byCounty": { "63000": { "name": "臺北市", "nameEn": "Taipei City", "count": 0, "offer": {…}, "inStock": {…},
+                           "center": [25.05, 121.54], "path": "/data/sites/63000.json" } } }
+```
+
+| 欄位 | 說明 |
+|---|---|
+| `generatedAt` | 等於 `hospitals.json` 的 `meta.generatedAt`；消費者以它判斷資料新舊（建議超過 `maxAgeHours` 小時就收起清單） |
+| `count` | 收進縣市檔的院所數；`count + dropped` = `hospitals.json` 的筆數 |
+| `dropped` | 不合格而沒收進來的列數。目前只有「`stock` 沒有任何品項」（該院所不提供任何疫苗／藥劑）會被丟，與新官網原型的規則相同 |
+| `groups` | 群組 → 品項 id，與 `vaccines[].group` 一致 |
+| `offer`／`inStock` | 各群組「有提供」「有庫存」（群組內任一品項為 1 即算）的院所數；各縣市加總 = 全國 |
+| `byCounty` | 以 5 碼縣市代碼為 key，**22 縣市都有項目**。`center`＝該縣市院所座標平均（小數 3 位），沒有院所為 `null`；`path`＝縣市檔路徑，沒有院所為 `null`（不出檔） |
+
+### sites/{5 碼}.json
+
+```json
+{ "code": "64000", "name": "高雄市", "nameEn": "Kaohsiung City", "generatedAt": "…", "count": 612,
+  "sites": [ { "id": 4701, "code": "0101090517a", "name": "…", "nameEn": "…", "dist": "苓雅區", "distEn": "Lingya District",
+               "addr": "…", "tel": "…", "lat": 22.6, "lng": 120.3, "hours": [3,3,3,3,3,1,0], "stock": { "flu": 1 },
+               "apptTel": "…", "apptUrl": "https://…" } ] }
+```
+
+- 欄位：`id, code, name, nameEn?, dist, distEn?, addr, tel, lat, lng, hours[7], stock, apptTel?, apptUrl?`，意義同 `hospitals.json`；
+  不含 `city／cityEn／addrEn／note`（檔案本身就是一個縣市；英文縣市在檔頭 `nameEn`）。依 `id` 排序、minified。
+- `code` 是醫事機構代碼：10 碼，分院區另加 1 個英文字母（共 11 碼，如 `0101090517a`），**原樣保留**，不可截成 10 碼。
+- 英文欄位沿用 `hospitals.json` 的 `nameEn／distEn`（由 `scripts/romanize.mjs` 在 normalize 時產生），這裡不再轉寫。
+- 過濾（與新官網原型的驗證相同）：欄位型別與長度、座標在臺澎金馬外框內、縣市在主檔內、品項在白名單內、`apptUrl` 只收 https、
+  `apptTel` 與 `tel` 相同時省略。不合格的列丟棄並計入 `dropped`，不影響其他列。
