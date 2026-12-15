@@ -328,8 +328,8 @@ async function runAllowedHost(browser, port) {
   // 詳細資料的站外連結都開新分頁
   const ext = await frame.evaluate(() => [...document.querySelectorAll('#detail a[href^="http"]')].map((a) => ({ href: a.href, target: a.target, rel: a.rel })));
   ok('detail external links open in a new tab (noopener noreferrer)', ext.length > 0 && ext.every((a) => a.target === '_blank' && /noopener/.test(a.rel) && /noreferrer/.test(a.rel)), JSON.stringify(ext));
-  // 「資訊有誤？」：新官網回報頁上線前 REPORT_FORM_PATH = null，不顯示連結（避免 404）；設定後只帶院所代碼（tests/embed.test.mjs）
-  ok('detail hides「資訊有誤？」until the report form path is configured', !(await frame.locator('#detail .detail__report').count()));
+  const report = ext.find((a) => a.href.includes('/vaccines/sites/report/'));
+  ok('detail has「資訊有誤？」link carrying only the clinic code', report && /^\?code=[0-9A-Za-z]{10,11}$/.test(new URL(report.href).search), JSON.stringify(report));
 
   ok('no console errors (allowlisted host)', errors.length === 0, errors.slice(0, 3).join(' || '));
   await context.close();

@@ -177,8 +177,9 @@ test('fundedInfoLinks：繁中連各疫苗頁的公費段落；外文與未選�
 
 test('reportUrl：只帶院所代碼（含分院區字母）；不合格代碼不產生連結；表單路徑未設定時不顯示', () => {
   const base = 'https://ancientsky.github.io/new_cdc_prototype';
-  // 新官網回報頁尚未上線：預設 REPORT_FORM_PATH = null ⇒ 一律不產生連結
-  assert.equal(reportUrl('0101090517', 'zh-Hant'), null);
+  // 預設路徑＝新官網回報頁；表單路徑設為 null ⇒ 一律不產生連結
+  assert.equal(reportUrl('0101090517', 'zh-Hant'), `${base}/vaccines/sites/report/?code=0101090517`);
+  assert.equal(reportUrl('0101090517', 'zh-Hant', null), null);
   const P = '/vaccines/sites/report/';
   const reportUrlP = (c, l) => reportUrl(c, l, P);
   assert.equal(reportUrlP('0101090517', 'zh-Hant'), `${base}/vaccines/sites/report/?code=0101090517`);
