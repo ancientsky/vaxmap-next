@@ -1,0 +1,18 @@
+{
+  "_doc": [
+    "健保署開放資料集清單：scripts/sources/nhi-download.mjs 依此下載，adapter 依 id 找檔（<目錄>/<id>.csv 或 .json）。",
+    "id 與 rid（資料資源編號）來源：data.gov.tw 各資料集頁面（2026-12 以網路搜尋結果確認標題與 rid；本機無法連 data.gov.tw）。",
+    "verified=true 表示標題、rid 已由公開頁面確認；欄位名稱一律「待以實際檔驗證」——以 nhi-check.yml 在 GitHub Actions 下載真實檔後確認。",
+    "下載網址不寫死：nhi-download.mjs 先問 data.gov.tw 資料集 API 取得最新下載網址，失敗才用 downloadUrl 或環境變數 NHI_URL_<id>。"
+  ],
+  "openapi": "https://info.nhi.gov.tw/IODE0000/openapi.json",
+  "datasets": [
+    { "id": "39280", "kind": "institutions", "title": "健保特約醫事機構-醫學中心", "rid": "A21030000I-D21001-003", "verified": true },
+    { "id": "39281", "kind": "institutions", "title": "健保特約醫事機構-區域醫院", "rid": "A21030000I-D21002-005", "verified": true },
+    { "id": "39282", "kind": "institutions", "title": "健保特約醫事機構-地區醫院", "rid": "A21030000I-D21003-003", "verified": true },
+    { "id": "39283", "kind": "institutions", "title": "健保特約醫事機構-診所", "rid": "A21030000I-D21004-009", "verified": true },
+    { "id": "39284", "kind": "institutions", "title": "健保特約醫事機構-藥局", "rid": "A21030000I-D21005-001", "verified": true },
+    { "id": "39291", "kind": "hours", "title": "全民健康保險特約院所固定服務時段", "rid": "A21030000I-D21006", "verified": false, "note": "rid 只確認到 D21006，尾碼待確認" },
+    { "id": "39334", "kind": "holiday-hours", "title": "全民健康保險特約院所特定假期服務時段", "rid": "A21030000I-D21007-003", "verified": true }
+  ]
+}

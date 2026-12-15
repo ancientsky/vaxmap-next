@@ -1,0 +1,3 @@
+{ "exportedAt": "2026-12-14T10:15:00+08:00", "records": [
+  { "code": "0102020011", "stock": { "flu": 25, "pcv20": 0 } },
+  { "code": "0433050018B", "stock": { "flu": 3, "antiviral": 0 } } ] }

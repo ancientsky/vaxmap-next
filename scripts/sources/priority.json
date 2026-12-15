@@ -1,0 +1,24 @@
+{
+  "_doc": [
+    "欄位來源優先順序：scripts/merge.mjs 對每個欄位依序找第一個「有這筆院所、且這個欄位有值」的來源。",
+    "要換正本只改這裡、不改程式；例如署內庫存匯出就緒後，stock 已經排在 harvest 前面，設好 STOCK_EXPORT 就自動生效。",
+    "membership：決定「哪些院所出現在地圖上」（合約院所名單）。依序取第一個可用的來源的完整名單。",
+    "coords：geocode 只在快取裡有該地址時才有值；地址沒變時 harvest 的座標仍有效。",
+    "excludeClosed：健保署標示歇業／終止合約（日期已到）或開業狀況非 0 的院所不發布，並寫進異動紀錄的「歇業」。",
+    "過渡期（2026-12）：名稱／地址／電話／時段取健保署；合約、品項、庫存、預約資訊仍取 harvest。"
+  ],
+  "membership": ["niis-contract", "harvest"],
+  "fields": {
+    "name": ["nhi-institutions", "harvest"],
+    "addr": ["nhi-institutions", "harvest"],
+    "tel": ["nhi-institutions", "harvest"],
+    "hours": ["nhi-hours", "harvest"],
+    "coords": ["geocode", "harvest"],
+    "products": ["niis-contract", "harvest"],
+    "stock": ["stock", "harvest"],
+    "apptTel": ["overrides", "niis-contract", "harvest"],
+    "apptUrl": ["overrides", "niis-contract", "harvest"],
+    "note": ["overrides", "niis-contract", "harvest"]
+  },
+  "excludeClosed": true
+}
