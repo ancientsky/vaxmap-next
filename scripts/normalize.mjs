@@ -6,19 +6,11 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { sanitizeDataset, cleanHttpsUrl, LIMITS } from './sanitize.mjs';
 import { romanizeHospital } from './romanize.mjs';
+import { VACCINES, buildProductMap, unmappedKnownKinds, inferProduct } from './products.mjs';
 
 const RAW_DIR = 'data/raw';
 const OUT = 'public/data/hospitals.json';
 
-const VACCINES = [
-  { id: 'flu', srcId: '流感疫苗', group: 'flu', name: '流感疫苗', short: '流感疫苗' },
-  { id: 'mod_adult', srcId: 'Moderna_Adult_LP81', group: 'covid', name: 'Moderna LP.8.1(滿12歲以上)', short: '莫德納 12歲以上' },
-  { id: 'mod_child', srcId: 'Moderna_Child_LP81', group: 'covid', name: 'Moderna LP.8.1(滿6個月未滿12歲)', short: '莫德納 6個月–11歲' },
-  { id: 'novavax', srcId: 'COVID-19疫苗(Novavax)', group: 'covid', name: 'Novavax JN.1(≧12歲)', short: 'Novavax 12歲以上' },
-  { id: 'pcv20', srcId: '20價結合型肺炎鏈球菌疫苗', group: 'pcv', name: '20價結合型肺炎鏈球菌疫苗', short: '肺鏈 PCV20' },
-  { id: 'pcv21', srcId: '21價結合型肺炎鏈球菌疫苗', group: 'pcv', name: '21價結合型肺炎鏈球菌疫苗', short: '肺鏈 PCV21' },
-  { id: 'antiviral', srcId: '抗病毒藥劑', group: 'antiviral', name: '抗病毒藥劑', short: '流感抗病毒藥劑' },
-];
 const GROUPS = [
   { id: 'flu', name: '流感疫苗' },
   { id: 'covid', name: 'COVID-19 疫苗' },
@@ -37,7 +29,17 @@ const raw = JSON.parse(rawPath.endsWith('.gz') ? zlib.gunzipSync(buf, { maxOutpu
 if (!raw || !Array.isArray(raw.hospitals)) { console.error('原始檔格式不正確：hospitals 不是陣列'); process.exit(1); }
 if (raw.hospitals.length > LIMITS.maxHospitals) { console.error(`原始檔院所數 ${raw.hospitals.length} 超過上限 ${LIMITS.maxHospitals}`); process.exit(1); }
 
-const bySrc = new Map(VACCINES.map(v => [v.srcId, v.id]));
+// 現站代碼 → 本站 id：固定表優先，換季的新代碼由品項目錄推斷（scripts/products.mjs）
+const products = buildProductMap(raw.catalog);
+const bySrc = products.map;
+for (const p of products.inferred) console.log(`品項對應（依目錄推斷）：${p.srcId} → ${p.id}（${p.name}）`);
+const blocking = unmappedKnownKinds(products.unmapped);
+if (blocking.length) {
+  // 本站認得的類別（新冠、肺鏈、流感）卻對應不到：照舊發布會讓整個群組變成 0 家（2026-12 新冠 XFG 的教訓），所以擋下、沿用上一版
+  console.error(`品項目錄有 ${blocking.length} 個本站認得類別的品項對應不到，不寫入 ${OUT}（data 分支維持上一版）。請在 scripts/products.mjs 補對照：`);
+  for (const u of blocking) console.error(`  - ${u.srcId}（類別 ${u.kind}，名稱 ${u.name}）`);
+  process.exit(1);
+}
 const str = s => (typeof s === 'string' ? s : ''); // 來源欄位型別不可信：非字串一律視為空字串
 const digits = s => str(s).replace(/\D/g, '');
 const warn = [];
@@ -66,7 +68,8 @@ for (const h of raw.hospitals) {
   let apptTel, apptUrl;
   for (const v of Array.isArray(h.VaccData) ? h.VaccData : []) {
     if (!v || typeof v !== 'object') continue;
-    const id = bySrc.get(v.VaccineId);
+    // 院所資料的品項通常都在目錄裡；不在時用該筆自己的類別與名稱推斷（同一套規則）
+    const id = bySrc.get(v.VaccineId) ?? inferProduct(v);
     if (!id) { warn.push(`未知品項: ${v.VaccineId}`); continue; }
     // 型別與範圍由 sanitize.mjs 檢查（非整數會被捨棄）；此處只把缺值視為 0、負數視為 0
     // 只發布「有／無」：1 = 有庫存、0 = 無庫存，原始數量不放進公開檔案

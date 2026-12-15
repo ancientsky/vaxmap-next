@@ -8,6 +8,8 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { taipeiParts, todayIndex } from '../public/js/logic.js';
+// 現站代碼 → 本站 id：與 normalize.mjs 共用 scripts/products.mjs（固定表＋依品項目錄推斷）
+import { buildProductMap } from '../scripts/products.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA_PATH = path.join(ROOT, 'public/data/hospitals.json');
@@ -211,15 +213,6 @@ test('diagnostics: summary counts per group and % open today (printed)', () => {
  * Cross-check against the raw harvest
  * ------------------------------------------------------------------ */
 
-const VACC_SRC_MAP = {
-  '流感疫苗': 'flu',
-  'Moderna_Adult_LP81': 'mod_adult',
-  'Moderna_Child_LP81': 'mod_child',
-  'COVID-19疫苗(Novavax)': 'novavax',
-  '20價結合型肺炎鏈球菌疫苗': 'pcv20',
-  '21價結合型肺炎鏈球菌疫苗': 'pcv21',
-  '抗病毒藥劑': 'antiviral',
-};
 
 function findRawFile() {
   if (!fs.existsSync(RAW_DIR)) return null;
@@ -241,6 +234,7 @@ if (rawFile) {
   const raw = JSON.parse(rawFile.endsWith('.gz') ? zlib.gunzipSync(buf) : buf);
   const rawById = new Map(raw.hospitals.map((h) => [h.Id, h]));
 
+  const productMap = buildProductMap(raw.catalog).map;
   test('cross-check: same number of facilities as raw harvest', () => {
     // normalize.mjs 會依醫事機構代碼去除來源的重複筆數
     assert.equal(hospitals.length, new Set(raw.hospitals.map((h) => h.HospitalId)).size);
@@ -282,6 +276,7 @@ if (rawFile) {
 
       // stock: each VaccData entry's VaccInventory (absent/0 pruned -> missing key means 0)
       const expectedStock = {};
+      const VACC_SRC_MAP = Object.fromEntries(productMap);
       for (const v of r.VaccData || []) {
         if (!v) continue;
         const id = VACC_SRC_MAP[v.VaccineId];
