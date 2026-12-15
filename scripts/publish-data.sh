@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 在「連得到疾管署現站的機器」（國內）上執行：
-#   1. 擷取最新院所資料 → 檢查（hospitals.json）
-#   2. 以 scripts/push-data-branch.sh 把 hospitals.json 疊到 GitHub 的 data 分支（其他檔案原樣保留）→ 觸發部署
+#   1. 擷取最新院所資料 → 檢查（hospitals.json），並產生 summary.json 與 sites/*.json（scripts/build-summary.mjs）
+#   2. 以 scripts/push-data-branch.sh 把 hospitals.json、summary.json、sites/*.json 疊到 GitHub 的 data 分支（其他檔案原樣保留）→ 觸發部署
 # 接種資訊專區（data 分支的 info/*.json）不在這裡處理：www.cdc.gov.tw 境外連得到，所以改由 GitHub Actions
 # 的 .github/workflows/info-update.yml 每天擷取、翻譯並寫入 data 分支（見 docs/INFO_PIPELINE.md）。
 # data 分支永遠只有一個提交；兩個寫入者同時推送時由 push-data-branch.sh 的 --force-with-lease 與重試保證不互相覆蓋。
@@ -25,6 +25,7 @@ mkdir -p "$out"
 cleanup() {
   # 還原工作目錄：擷取產生的檔案不留在這個資料夾
   git checkout -q -- public/data/hospitals.json 2>/dev/null || true
+  rm -rf public/data/summary.json public/data/sites
   git clean -fdq data/raw 2>/dev/null || true
   rm -rf "$tmp"
 }
@@ -34,16 +35,23 @@ trap cleanup EXIT
 [[ -d node_modules/pinyin-pro ]] || npm ci --no-audit --no-fund --loglevel=error
 
 echo "== $(date '+%F %T') 院所資料"
-if ! { node scripts/harvest.mjs && node scripts/normalize.mjs && node --test tests/data.test.mjs >/dev/null; }; then
+if ! { node scripts/harvest.mjs && node scripts/normalize.mjs && node scripts/build-summary.mjs && node --test tests/data.test.mjs tests/summary.test.mjs >/dev/null; }; then
   echo "✗ 院所資料擷取或檢查未通過，本次不更新（data 分支維持上一版）"
   exit 1
 fi
 cp public/data/hospitals.json "$out/hospitals.json"
+# summary.json 與 sites/*.json 與 hospitals.json 同一次推送（同一個 generatedAt）：直接讀 data 分支的消費者
+# （新官網建置、LINE 疾管家）不會看到「院所是新的、摘要是舊的」。部署（deploy.yml）仍會從採用的 hospitals.json 重新產生一次，
+# 兩邊用同一支 scripts/build-summary.mjs，結果相同；這裡先推是為了不必等部署、也不依賴 Pages。
+mkdir -p "$out/sites"
+cp public/data/summary.json "$out/summary.json"
+cp public/data/sites/*.json "$out/sites/"
+sites=(); for f in "$out"/sites/*.json; do sites+=("sites/$(basename "$f")"); done
 
 stamp="$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).meta.generatedAt)' "$out/hospitals.json")"
 count="$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).hospitals.length)' "$out/hospitals.json")"
 
-result="$(bash scripts/push-data-branch.sh -C "$out" -m "data: 院所 ${stamp}（${count} 家）" hospitals.json | tail -n 1)"
+result="$(bash scripts/push-data-branch.sh -C "$out" -m "data: 院所 ${stamp}（${count} 家）" hospitals.json summary.json "${sites[@]}" | tail -n 1)"
 echo "data 分支：院所 ${stamp}（${count} 家）— ${result%% *}"
 
 if [[ "${SKIP_DEPLOY_TRIGGER:-}" == "1" ]]; then
