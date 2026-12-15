@@ -173,7 +173,7 @@ export function telHref(tel) {
 }
 
 /** 院所詳細資料 */
-export function detail(item, { catalog, ctx, selectedIds, distanceLabel }) {
+export function detail(item, { catalog, ctx, selectedIds, distanceLabel, reportHref = null }) {
   const { h, status } = item;
   const today = h.hours?.[ctx.day] || 0;
   const pills = sessionPills(today, ctx.period);
@@ -261,5 +261,9 @@ export function detail(item, { catalog, ctx, selectedIds, distanceLabel }) {
     el('p', { class: 'caveat', text: t('detail.caveat') }),
     el('p', { class: 'hotline' }, tParts('detail.hotline', { tel: el('a', { href: 'tel:1922', text: '1922' }) })),
     h.code ? el('p', { class: 'detail__code', text: t('detail.code', { code: h.code }) }) : null,
+    // 「資訊有誤？」→ 新官網回報表單（網址只帶院所代碼，見 links.js reportUrl）
+    reportHref ? el('p', { class: 'detail__report' },
+      el('a', { href: reportHref, target: '_blank', rel: 'noopener noreferrer' },
+        t('detail.report'), el('span', { class: 'sr-only', text: t('detail.newTab') }))) : null,
   ].filter(Boolean);
 }

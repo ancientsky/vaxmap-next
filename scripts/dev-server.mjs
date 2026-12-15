@@ -30,6 +30,10 @@ const MIME = {
   '.webmanifest': 'application/manifest+json',
 };
 
+// 誰可以用 iframe 嵌入本站（嵌入模式，docs/EMBEDDING.md）。frame-ancestors 只能由 HTTP 標頭設定（meta CSP 會被忽略），
+// 開發伺服器比照正式環境送出：新官網原型＋本機（方便在本機同時跑新官網測試面板）。正式環境的值見 docs/EMBEDDING.md，絕不可用 *。
+const FRAME_ANCESTORS = "frame-ancestors 'self' https://ancientsky.github.io http://localhost:* http://127.0.0.1:*";
+
 const inRoot = (p) => p === ROOT || p.startsWith(ROOT + path.sep);
 
 function send(res, code, text = '', headers = {}) {
@@ -73,6 +77,7 @@ async function handle(req, res) {
     'Content-Length': st.size,
     'Cache-Control': 'no-cache',
     'X-Content-Type-Options': 'nosniff',
+    ...(path.extname(file).toLowerCase() === '.html' ? { 'Content-Security-Policy': FRAME_ANCESTORS } : {}),
   });
   if (req.method === 'HEAD') return res.end();
   const stream = fs.createReadStream(file);

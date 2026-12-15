@@ -38,7 +38,10 @@ export const basemapKind = (lang) => (lang === 'zh-Hant' || lang === 'ja' ? 'zh'
 
 // 使用者選擇的底圖，依地名文字（zh／latin）分開記住：{"zh":"osm","latin":"nlsc"}
 export const BASEMAP_PREF_KEY = 'vaxmap.basemap';
+// 嵌入模式不讀也不寫底圖偏好（createMap 的 options.embed）：與語言偏好同理，宿主框出來的地圖不該留下或沿用個人設定
+let prefsOn = true;
 function readBasemapPref() {
+  if (!prefsOn) return {};
   try {
     const o = JSON.parse(window.localStorage.getItem(BASEMAP_PREF_KEY) || 'null');
     const out = {};
@@ -51,6 +54,7 @@ function readBasemapPref() {
   } catch { return {}; } // 無痕模式、停用儲存空間、內容損毀時視為沒有偏好
 }
 function writeBasemapPref(kind, id) {
+  if (!prefsOn) return;
   try {
     const o = readBasemapPref();
     o[kind] = id;
@@ -130,7 +134,8 @@ function clusterIcon(cluster) {
   return L.divIcon({ html: root, className: 'cl', iconSize: [hit, hit] });
 }
 
-export function createMap(el, handlers = {}) {
+export function createMap(el, handlers = {}, { embed = false } = {}) {
+  prefsOn = !embed;
   const map = L.map(el, {
     zoomControl: false,
     preferCanvas: false,
@@ -499,6 +504,7 @@ export function createMap(el, handlers = {}) {
   }
 
   map.on('moveend', () => handlers.onMoveEnd?.());
+  const gestures = embed ? bindEmbedGestures(map, el) : null;
 
   /** 切換語系後：底圖地名語言、縮放按鈕、圖釘（休診符號與 aria-label）、群集提示文字 */
   function relabel() {
@@ -516,6 +522,7 @@ export function createMap(el, handlers = {}) {
       if (e) e.setAttribute('aria-label', t('map.markerLabel', { name: m.options.title, status: statusText(m._vxStatus) }));
     }
     cluster.refreshClusters();
+    gestures?.relabel();
   }
 
   return {
@@ -536,6 +543,70 @@ export function createMap(el, handlers = {}) {
     setView: (v) => map.setView([v.lat, v.lng], v.z, { animate: false }),
     invalidate: () => map.invalidateSize({ pan: false }),
     panIntoView,
+  };
+}
+
+// ---------- 嵌入模式的手勢 ----------
+// 地圖被框在別人的頁面裡時，滾輪與單指拖曳若直接被地圖吃掉，民眾就捲不動宿主頁面（最常見的「卡在地圖裡」抱怨）。
+// 做法與 Google 地圖嵌入版相同：電腦要按住 Ctrl／⌘ 才用滾輪縮放、觸控裝置要兩指才移動地圖，否則顯示提示並讓事件照常捲動頁面。
+// 自己寫（約 60 行）而不引入 Leaflet.GestureHandling：避免多一個要釘雜湊、追安全更新的相依套件，也能直接用本站的語系檔。
+const isMac = () => /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent || '');
+
+function bindEmbedGestures(map, el) {
+  const wrap = el.parentElement || el;
+  const hint = document.createElement('div');
+  hint.className = 'map-gesture-hint';
+  hint.setAttribute('aria-hidden', 'true'); // 純視覺提示；鍵盤與螢幕閱讀器使用者不受手勢限制影響
+  const text = document.createElement('span');
+  text.className = 'map-gesture-hint__text';
+  hint.appendChild(text);
+  wrap.appendChild(hint);
+  let hintKey = null;
+  let timer = 0;
+  function show(key) {
+    hintKey = key;
+    text.textContent = t(key);
+    hint.classList.add('is-shown');
+    clearTimeout(timer);
+    timer = setTimeout(hide, 1500);
+  }
+  function hide() {
+    clearTimeout(timer);
+    hint.classList.remove('is-shown');
+  }
+  const onMap = (e) => e.target instanceof Node && el.contains(e.target);
+
+  // 滾輪：在祖先元素的捕獲階段攔下（比 Leaflet 綁在地圖容器上的監聽器早），只阻止傳遞、不 preventDefault，頁面照常捲動
+  wrap.addEventListener('wheel', (e) => {
+    if (!onMap(e)) return;
+    if (e.ctrlKey || e.metaKey) { hide(); return; } // 觸控板雙指縮放也會帶 ctrlKey，正好一起支援
+    e.stopPropagation();
+    show(isMac() ? 'gesture.wheelMac' : 'gesture.wheel');
+  }, { capture: true, passive: true });
+
+  // 觸控：主要指標為觸控（手機、平板）時關閉單指拖曳。關閉後 Leaflet 會拿掉 leaflet-touch-drag，
+  // 容器的 touch-action 變成 pan-x pan-y：單指交給瀏覽器捲動，兩指仍由 Leaflet 的 touchZoom 縮放並平移地圖。
+  const coarse = window.matchMedia?.('(pointer: coarse)').matches;
+  if (coarse) map.dragging.disable();
+  let startX = 0, startY = 0;
+  wrap.addEventListener('touchstart', (e) => {
+    if (!onMap(e)) return;
+    if (coarse && map.dragging.enabled()) map.dragging.disable(); // 剛用過滑鼠的平板
+    if (e.touches.length >= 2) hide();
+    else { startX = e.touches[0].clientX; startY = e.touches[0].clientY; }
+  }, { capture: true, passive: true });
+  wrap.addEventListener('touchmove', (e) => {
+    if (!onMap(e) || e.touches.length !== 1 || map.dragging.enabled()) return;
+    const dx = e.touches[0].clientX - startX, dy = e.touches[0].clientY - startY;
+    if (dx * dx + dy * dy > 100) show('gesture.touch');
+  }, { capture: true, passive: true });
+  // 接了滑鼠的平板：滑鼠拖曳照常可用（在 Leaflet 處理同一個 pointerdown 之前開啟）
+  wrap.addEventListener('pointerdown', (e) => {
+    if (coarse && e.pointerType === 'mouse' && onMap(e) && !map.dragging.enabled()) map.dragging.enable();
+  }, { capture: true });
+
+  return {
+    relabel() { if (hintKey && hint.classList.contains('is-shown')) text.textContent = t(hintKey); },
   };
 }
 
