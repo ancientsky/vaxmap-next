@@ -32,6 +32,9 @@ export const NEW_SITE_VACCINE_SLUGS = Object.freeze({ flu: 'influenza', covid: '
 
 /**
  * 院所資訊錯誤回報表單（新官網）。只帶醫事機構代碼（?code=），不帶任何個資或使用者位置；
- * 錯誤類型與說明由民眾在表單上填，表單再轉給轄區衛生局。路徑須與新官網表單頁一致。
+ * 錯誤類型與說明由民眾在表單上填。路徑須與新官網表單頁一致。
+ * 目前為 null（不顯示連結）：新官網的回報頁還沒做，回報要送到哪裡、由誰處理（衛生局、1922 或疾管署組室）尚待決定；
+ * 先放連結會讓民眾點到 404。新官網頁面上線後改成 '/vaccines/sites/report/'（或實際路徑）即可。
+ * @type {string|null}
  */
-export const REPORT_FORM_PATH = '/vaccines/sites/report/';
+export const REPORT_FORM_PATH = null;

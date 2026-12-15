@@ -175,18 +175,22 @@ test('fundedInfoLinks：繁中連各疫苗頁的公費段落；外文與未選�
   assert.deepEqual(fundedInfoLinks(['flu', 'flu'], 'zh-Hant').length, 1);
 });
 
-test('reportUrl：只帶院所代碼（含分院區字母）；不合格代碼不產生連結', () => {
+test('reportUrl：只帶院所代碼（含分院區字母）；不合格代碼不產生連結；表單路徑未設定時不顯示', () => {
   const base = 'https://ancientsky.github.io/new_cdc_prototype';
-  assert.equal(reportUrl('0101090517', 'zh-Hant'), `${base}/vaccines/sites/report/?code=0101090517`);
-  assert.equal(reportUrl('0101090517a', 'en'), `${base}/en/vaccines/sites/report/?code=0101090517a`);
+  // 新官網回報頁尚未上線：預設 REPORT_FORM_PATH = null ⇒ 一律不產生連結
+  assert.equal(reportUrl('0101090517', 'zh-Hant'), null);
+  const P = '/vaccines/sites/report/';
+  const reportUrlP = (c, l) => reportUrl(c, l, P);
+  assert.equal(reportUrlP('0101090517', 'zh-Hant'), `${base}/vaccines/sites/report/?code=0101090517`);
+  assert.equal(reportUrlP('0101090517a', 'en'), `${base}/en/vaccines/sites/report/?code=0101090517a`);
   for (const bad of ['', '123', '0101090517ab', '01010905&x=1', '0101090517/', '<svg>', null, undefined, 101090517]) {
-    assert.equal(reportUrl(bad, 'zh-Hant'), null, String(bad));
+    assert.equal(reportUrlP(bad, 'zh-Hant'), null, String(bad));
   }
-  const u = new URL(reportUrl('0101090517a', 'zh-Hant'));
+  const u = new URL(reportUrlP('0101090517a', 'zh-Hant'));
   assert.deepEqual([...u.searchParams.keys()], ['code'], '網址只有 code 一個參數');
   // 現有資料的每個代碼都能產生回報連結
   const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data/hospitals.json'), 'utf8'));
-  for (const h of data.hospitals) if (h.code) assert.ok(reportUrl(h.code, 'zh-Hant'), h.code);
+  for (const h of data.hospitals) if (h.code) assert.ok(reportUrlP(h.code, 'zh-Hant'), h.code);
 });
 
 /* ---------------- 靜態檢查 ---------------- */

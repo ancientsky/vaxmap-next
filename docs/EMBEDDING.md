@@ -217,7 +217,7 @@ Content-Security-Policy: frame-ancestors 'self' https://www.cdc.gov.tw
 | 清單最後、接種資訊頁頁尾 | 疫苗與預防接種（新官網） | `{NEW_SITE_BASE}{語言}/vaccines/` | 嵌入模式不顯示 |
 | 清單最後、院所詳細資料 | 1922 防疫專線 | `tel:1922` | |
 | 查無結果 | 公費對象與接種時程 | 繁中：`/vaccines/influenza/#funded`、`/vaccines/covid-19/#funded`、`/vaccines/pneumococcal/#funded`（依所選群組）；未選疫苗、只選抗病毒藥劑、或外文介面：`{語言}/vaccines/#vx-funded` | 新官網的疫苗頁屬「一級內容」，外文版要人工審閱後才產生頁面，各疫苗進度不同且會變動；為了不把人帶到 404，外文一律連該語言的疫苗專區 |
-| 院所詳細資料 | 資訊有誤？ | `{NEW_SITE_BASE}{語言}/vaccines/sites/report/?code={醫事機構代碼}` | 只帶院所代碼（10 碼＋可能的分院區字母），不帶任何個資或位置；錯誤類型與說明由民眾在表單填寫，轉給轄區衛生局。**表單頁需由新官網建立**，路徑不同時改 `REPORT_FORM_PATH` |
+| 院所詳細資料 | 資訊有誤？ | `{NEW_SITE_BASE}{語言}/vaccines/sites/report/?code={醫事機構代碼}` | 只帶院所代碼（10 碼＋可能的分院區字母），不帶任何個資或位置；錯誤類型與說明由民眾在表單填寫，轉給轄區衛生局。**表單頁需由新官網建立**；目前 `REPORT_FORM_PATH = null`，連結不顯示（回報去向與處理單位待決定，先放連結會 404），頁面上線後在 `public/js/config.js` 設路徑即顯示 |
 
 ## 9. 測試
 

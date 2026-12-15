@@ -34,8 +34,8 @@ export function fundedInfoLinks(groups, lang) {
 // 醫事機構代碼：10 碼英數，分院區再加 1 個英文字母（例：0101090517a）
 const CODE_RE = /^[0-9A-Za-z]{10}[A-Za-z]?$/;
 
-/** 「資訊有誤？」→ 新官網回報表單，只帶院所代碼；代碼不合格（或沒有）時回傳 null，不顯示連結 */
-export function reportUrl(code, lang) {
-  if (typeof code !== 'string' || !CODE_RE.test(code)) return null;
-  return `${newSiteUrl(REPORT_FORM_PATH, lang)}?code=${encodeURIComponent(code)}`;
+/** 「資訊有誤？」→ 新官網回報表單，只帶院所代碼；代碼不合格（或沒有）、或表單路徑未設定（config.js）時回傳 null，不顯示連結 */
+export function reportUrl(code, lang, formPath = REPORT_FORM_PATH) {
+  if (!formPath || typeof code !== 'string' || !CODE_RE.test(code)) return null;
+  return `${newSiteUrl(formPath, lang)}?code=${encodeURIComponent(code)}`;
 }
