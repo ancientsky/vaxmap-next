@@ -6,6 +6,7 @@
 用來示範一套較現行網站更快、更好用的前端體驗。**這不是官方網站**，未部署在任何政府網域，資料
 **不是即時資料**，而是每天兩次從現站擷取的快照（首次快照 2026-09-21；更新機制見「資料如何更新」與「部署到 GitHub Pages」）。若接手本專案，
 建議先讀 `docs/DATA_SCHEMA.md`（前端資料契約）與 `docs/HARVEST.md`（快照怎麼來的、有什麼限制）。
+要把地圖嵌入其他網站（例如新官網的疫苗頁）請看 `docs/EMBEDDING.md`（嵌入模式 `embed=1`、iframe 寫法、postMessage 協定、正式網域的白名單與標頭）。
 
 ## 這是什麼、不是什麼
 
@@ -26,6 +27,9 @@ public/                 網站本體（唯一需要部署的目錄）
     logic.js            純函式（時間、篩選、排序、URL 狀態）— 無 DOM 相依，可單元測試
     i18n.js             多語系：語系偵測、字串查詢、切換語系（見 docs/I18N.md）
     data-source.js       資料來源 adapter（目前讀本地 JSON；換即時 API 只改這個檔）
+    config.js           站外介接設定：嵌入白名單、新官網網址、錯誤回報表單路徑（正式上線只改這個檔，見 docs/EMBEDDING.md）
+    embed.js            嵌入模式（embed=1）與 postMessage 協定的純函式；embed-boot.js 在 <head> 先標記版面避免跳動
+    links.js            連回新官網的網址（疫苗專區、公費對象與接種時程、資訊有誤回報）
   info.html, js/info*.js, js/nav.js, css/info.css   接種資訊頁（見下方「接種資訊頁」）
   data/hospitals.json   正規化後的院所資料（地圖頁唯一讀取的資料檔）
   data/info/<lang>.json 接種資訊專區（8 種語言各一檔；格式見 docs/INFO_SCHEMA.md）
@@ -59,6 +63,7 @@ docs/
   HARVEST.md            2026-09-21 快照的擷取方式與已知限制
   I18N.md               多語系規則、醫療用語對照、完整 key 清單（給翻譯者）
   BASEMAP.md            底圖地名語言的評估、實測證據與決策
+  EMBEDDING.md          嵌入模式與 iframe 寫法、postMessage 協定、frame-ancestors 標頭、正式網域變更程序
 tests/
   logic.test.mjs        logic.js 單元測試（node:test）
   i18n.test.mjs         語系檔一致性（key、參數、佔位檔）
@@ -70,6 +75,8 @@ tests/
   e2e-info.spec.mjs     接種資訊頁的 Playwright 測試（桌面＋手機、語言切換、深連結、惡意資料）
   info-ui.test.mjs      接種資訊頁純函式（連結白名單、健康幣解析、表格儲存格）單元測試
   info.test.mjs         接種資訊：解析範例頁（fixtures/info-mpage.html）、惡意頁面、以模擬 API（mock-translate.mjs，Gemini 與 Anthropic）測翻譯與快取
+  embed.test.mjs        嵌入模式：embed 參數、origin 白名單、訊息驗證、新官網連結組裝
+  e2e-embed.spec.mjs    嵌入模式的 Playwright 測試（版面、底部列、手勢、375px、白名單內外宿主的 postMessage）
   data-branch.test.mjs  data 分支共用推送程序（本機 bare repo，模擬另一個寫入者插隊）、info-update.sh 全流程、workflow 安全規則
 ```
 
@@ -113,10 +120,10 @@ npm run test:a11y  # 無障礙檢查（僅回報問題，不會修改任何檔�
 - **建議 HTTP 標頭**：
   | 標頭 | 建議值 | 原因 |
   |---|---|---|
-  | `Content-Security-Policy` | 依 `public/index.html` 內既有的 `<meta http-equiv>` 設定同步到伺服器層（`frame-ancestors 'none'` 需在 HTTP 標頭層設定，`<meta>` 標籤無法宣告 `frame-ancestors`） | 防止被嵌入 iframe（clickjacking）、限制指令碼／樣式來源 |
+  | `Content-Security-Policy` | `frame-ancestors 'self' <新官網正式網域>`（只列允許嵌入本站的網站，絕不可用 `*`；細節見 `docs/EMBEDDING.md`）。`<meta>` 標籤無法宣告 `frame-ancestors`，必須由伺服器送出 | 只讓新官網嵌入地圖、其他網站一律不能框住本站（clickjacking） |
   | `X-Content-Type-Options` | `nosniff` | 避免瀏覽器猜測 MIME 類型造成的風險 |
   | `Referrer-Policy` | `strict-origin-when-cross-origin` | 已於 `<meta name="referrer">` 設定，伺服器層可再加一道 |
-  | `X-Frame-Options` | `DENY`（若不使用 CSP `frame-ancestors`） | 同上，較舊瀏覽器的保險做法 |
+  | `X-Frame-Options` | **不要設定**（`DENY` 會連新官網的嵌入一起擋掉；`ALLOW-FROM` 已被瀏覽器淘汰） | 以 CSP `frame-ancestors` 為準 |
 - **快取策略**：
   | 路徑 | 建議快取 | 原因 |
   |---|---|---|
@@ -300,8 +307,9 @@ checkout 不保留憑證。升級 action 版本時請重新查證並更新 SHA�
 「只能推 data」），「只寫 data 分支」是由程序（`scripts/push-data-branch.sh`）保證的；建議為 `main` 設定分支保護（要求 pull request），
 讓這個權杖至少不能直接改 `main`。外部 pull request 觸發不了這個 workflow（只有排程與手動觸發），也就拿不到金鑰。
 
-**GitHub Pages 的限制**：無法設定 HTTP 標頭，因此沒有 `frame-ancestors`／`X-Frame-Options`（防止被別的網站嵌入）。
-本站沒有登入狀態或可被誘導點擊的敏感操作，風險低；若改部署到可設定標頭的主機，請補上。
+**GitHub Pages 的限制**：無法設定 HTTP 標頭，因此沒有 `frame-ancestors`（限制誰能嵌入本站）。
+本站沒有登入狀態或可被誘導點擊的敏感操作，風險低；嵌入時的訊息交換另有 origin 白名單（`public/js/config.js`），
+不明網站框住本站也拿不到狀態、指揮不了本站。改部署到可設定標頭的主機時，請依 `docs/EMBEDDING.md` 補上 `frame-ancestors`。
 
 ## 底圖
 

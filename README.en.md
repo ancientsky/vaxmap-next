@@ -6,6 +6,7 @@ This is a **concept prototype (Proof of Concept)** of the "Vaccine and Influenza
 built to demonstrate a front-end experience that is faster and easier to use than the current site. **This is not an official website**, it is not deployed on any government domain, and its data is
 **not live**: it is a snapshot taken from the current site twice a day (first snapshot 2026-09-21; for the update mechanism see "How data is updated" and "Deploying to GitHub Pages"). If you are taking over this project,
 start with `docs/DATA_SCHEMA.md` (the front-end data contract) and `docs/HARVEST.md` (where the snapshot comes from and its limitations).
+To embed the map in another site (e.g. the new Taiwan CDC site's vaccine pages), see `docs/EMBEDDING.md` (in Traditional Chinese): embed mode `embed=1`, recommended iframe markup, the postMessage protocol, and the `frame-ancestors` header / origin allowlist to change for the production domain.
 
 ## What this is and is not
 
