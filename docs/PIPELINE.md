@@ -219,6 +219,6 @@ TGOS 門牌定位（地址變更時）→ geocode 快取  座標                
 5. **健保署實際欄名與格式**：跑一次 `nhi-check.yml` 確認（見上節）。
 6. **健保署名冊與現站名單的差異比例**：同一次 `nhi-check.yml` 的 `compare.md` 會回答。
 7. **品項目錄**（`vaccines`／`groups`）目前取自 harvest（`normalize.mjs` 的 `VACCINES`）。停用 harvest 前，要把目錄移到設定檔或由合約院所檔提供。
-8. **發布接線**：國內機器的 `publish-data.sh` 目前推送 `normalize.mjs` 的輸出；改推 `data/pipeline/out/hospitals.json`（以及保存 `state/`）是下一步，與部署流程一起調整。
+8. **發布接線**：國內機器的 `publish-data.sh` 已可用 `DATA_SOURCE=pipeline scripts/publish-data.sh` 改走本管線（下載健保署資料 → 合併 → 品質閘門 → `build-summary.mjs` → 推 data 分支）；不設變數則維持舊的擷取流程。建議先跑 `nhi-check.yml` 確認欄位與差異比例，再在國內機器加上這個變數。`data/pipeline/state/` 被 .gitignore 忽略，`--sync` 不會清掉。
 9. **縣市外框**改為國土測繪中心縣市界線的多邊形判斷（見「品質閘門」）。
 10. **民眾「資訊有誤？」回報**（issue #16 第 4 項）屬前端與新官網表單，不在這條管線；回報處理結果寫回 `overrides`。

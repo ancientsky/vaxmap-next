@@ -35,8 +35,16 @@ trap cleanup EXIT
 [[ -d node_modules/pinyin-pro ]] || npm ci --no-audit --no-fund --loglevel=error
 
 echo "== $(date '+%F %T') 院所資料"
-if ! { node scripts/harvest.mjs && node scripts/normalize.mjs && node scripts/build-summary.mjs && node --test tests/data.test.mjs tests/summary.test.mjs >/dev/null; }; then
-  echo "✗ 院所資料擷取或檢查未通過，本次不更新（data 分支維持上一版）"
+# DATA_SOURCE=pipeline：過渡期正式管線（docs/PIPELINE.md）。擷取結果只當「合約／品項／庫存」來源，
+# 名單、地址、電話、看診時段改由健保署開放資料提供，經 scripts/merge.mjs 合併與品質閘門後才發布。
+# 預設（不設）維持原本的「擷取 → 正規化」流程，讓切換可以一台機器、一個環境變數地逐步進行，出問題時拿掉變數即回到舊流程。
+# data/pipeline/state/（id 對照、定位快取）被 .gitignore 忽略，--sync 的 reset --hard 不會清掉，跨次執行保留。
+merge_step() {
+  [[ "${DATA_SOURCE:-}" == "pipeline" ]] || return 0
+  node scripts/sources/nhi-download.mjs && node scripts/merge.mjs && cp data/pipeline/out/hospitals.json public/data/hospitals.json
+}
+if ! { node scripts/harvest.mjs && node scripts/normalize.mjs && merge_step && node scripts/build-summary.mjs && node --test tests/data.test.mjs tests/summary.test.mjs >/dev/null; }; then
+  echo "✗ 院所資料擷取、合併（品質閘門）或檢查未通過，本次不更新（data 分支維持上一版）"
   exit 1
 fi
 cp public/data/hospitals.json "$out/hospitals.json"
