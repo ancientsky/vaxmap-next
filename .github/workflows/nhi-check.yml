@@ -1,0 +1,96 @@
+# 健保署開放資料實檔驗證（手動執行）。
+# 為什麼需要：開發環境連不到 data.gov.tw／info.nhi.gov.tw，健保署 adapter 是依公開欄位說明、以手工小檔寫成的；
+# 實際欄名、編碼、日期格式要用真實檔案確認。GitHub 的執行機器在國外，但健保署開放資料境外可連，所以在這裡驗證。
+# 做的事：下載健保署檔案 → 與 data 分支上目前的 hospitals.json 比對（compare.md，回答 issue #16「差異比例」）
+#        → 以 --dry-run 跑一次合併與品質閘門（不發布任何東西）→ 報告上傳為 artifact、摘要寫在執行頁面。
+# 見 docs/PIPELINE.md「健保署實檔驗證」。
+name: 健保署資料實檔驗證
+
+on:
+  workflow_dispatch:
+
+# 預設不給任何權限（與其他 workflow 相同，tests/data-branch.test.mjs 檢查）；工作只拿唯讀
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      # 第三方 action 一律釘選完整 commit SHA（與 deploy.yml 相同版本）
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+          check-latest: true
+      - name: 安裝相依套件（合併時的英文轉寫需要 pinyin-pro）
+        run: npm ci --ignore-scripts
+
+      - name: 取得目前的院所資料（data 分支，沒有就用 main 的快照）
+        env:
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          if git fetch --depth=1 "$REPO_URL" data 2>/dev/null && git show FETCH_HEAD:hospitals.json > "$RUNNER_TEMP/harvest.json"; then
+            echo "使用 data 分支的 hospitals.json"
+          else
+            cp public/data/hospitals.json "$RUNNER_TEMP/harvest.json"
+            echo "使用 main 的 public/data/hospitals.json"
+          fi
+
+      - name: 下載健保署開放資料
+        run: |
+          mkdir -p "$RUNNER_TEMP/report"
+          node scripts/sources/nhi-download.mjs --out "$RUNNER_TEMP/nhi" || echo "::warning::部分資料集下載失敗，詳見 manifest.json"
+          cp "$RUNNER_TEMP/nhi/manifest.json" "$RUNNER_TEMP/report/manifest.json" 2>/dev/null || true
+          # 每個檔留前 30 行當欄位與格式的證據（完整檔案是公開資料，需要時可自行下載）
+          mkdir -p "$RUNNER_TEMP/report/samples"
+          for f in "$RUNNER_TEMP"/nhi/*.csv "$RUNNER_TEMP"/nhi/*.json; do
+            [ -f "$f" ] || continue
+            case "$f" in */manifest.json) continue;; esac
+            head -n 30 "$f" > "$RUNNER_TEMP/report/samples/$(basename "$f")"
+          done
+
+      - name: 比對健保署名冊與目前資料
+        run: |
+          node scripts/compare-nhi.mjs --nhi-dir "$RUNNER_TEMP/nhi" --harvest "$RUNNER_TEMP/harvest.json" --out "$RUNNER_TEMP/report" \
+            || echo "::warning::比對未完成（多半是名冊沒下載到或欄名與 adapter 不符），詳見記錄"
+
+      - name: 試跑合併與品質閘門（--dry-run，不發布）
+        env:
+          NHI_DIR: ${{ runner.temp }}/nhi
+          HARVEST_FILE: ${{ runner.temp }}/harvest.json
+          PIPELINE_OUT_DIR: ${{ runner.temp }}/report/merge
+          PIPELINE_STATE_DIR: ${{ runner.temp }}/state
+        run: |
+          set +e
+          node scripts/merge.mjs --dry-run | tee "$RUNNER_TEMP/report/merge.log"
+          code=${PIPESTATUS[0]}
+          echo "merge.mjs 結束碼：$code（0＝閘門通過、2＝閘門未通過、1＝來源或程式錯誤）" | tee -a "$RUNNER_TEMP/report/merge.log"
+          [ "$code" = 0 ] || echo "::warning::合併試跑結束碼 $code，請看報告中的 merge.log 與 merge/gates.json"
+
+      - name: 摘要
+        run: |
+          {
+            echo "### 健保署資料實檔驗證"
+            echo
+            echo '下載結果與表頭（對照 adapter 欄位對照表）：'
+            echo
+            echo '```'
+            node -e "const m=require(process.argv[1]);for(const [id,d] of Object.entries(m.datasets)){console.log(id+' '+d.title+'：'+(d.error?'下載失敗':d.bytes+' bytes via '+d.via));if(d.header)console.log('  '+d.header.slice(0,300))}" "$RUNNER_TEMP/report/manifest.json" 2>/dev/null || echo "（沒有 manifest.json）"
+            echo '```'
+            echo
+            [ -f "$RUNNER_TEMP/report/compare.md" ] && head -c 600000 "$RUNNER_TEMP/report/compare.md"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # 上傳報告。用 deploy.yml 已釘選的 upload-pages-artifact（它只是把資料夾打包成 tar 上傳成 artifact，
+      # 不會部署到 Pages）：這樣不必為了這個驗證流程再引進一個新的第三方 action 版本。下載後解開 artifact.tar 即可。
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        if: always()
+        with:
+          name: nhi-report
+          path: ${{ runner.temp }}/report
+          retention-days: 14

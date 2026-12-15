@@ -5,7 +5,7 @@
 這是衛生福利部疾病管制署「疫苗及流感抗病毒藥劑地圖」（vaxmap.cdc.gov.tw）的**概念原型（Proof of Concept）**，
 用來示範一套較現行網站更快、更好用的前端體驗。**這不是官方網站**，未部署在任何政府網域，資料
 **不是即時資料**，而是每天兩次從現站擷取的快照（首次快照 2026-09-21；更新機制見「資料如何更新」與「部署到 GitHub Pages」）。若接手本專案，
-建議先讀 `docs/DATA_SCHEMA.md`（前端資料契約）與 `docs/HARVEST.md`（快照怎麼來的、有什麼限制）。
+建議先讀 `docs/DATA_SCHEMA.md`（前端資料契約）、`docs/HARVEST.md`（快照怎麼來的、有什麼限制）與 `docs/PIPELINE.md`（正式資料管線：健保署開放資料＋署內匯出，資訊室接手用）。
 
 ## 這是什麼、不是什麼
 
@@ -48,15 +48,21 @@ scripts/
   push-data-branch.sh   更新 data 分支的共用程序：只覆蓋指定檔案、維持單一提交、以 --force-with-lease 防止兩個寫入者互相覆蓋
   publish-data.sh       在國內機器執行：擷取院所資料 → 檢查 → 推到 data 分支 → 觸發部署
   install-updater.sh    在國內的 Linux 機器安裝每日排程（systemd 使用者計時器）
+  merge.mjs             資料管線：依醫事機構代碼合併各來源 → hospitals.json＋欄位來源＋異動紀錄＋品質閘門（見 docs/PIPELINE.md）
+  compare-nhi.mjs       比對報告：健保署特約名冊 vs 目前擷取的 hospitals.json
+  sources/              資料管線的來源 adapter（健保署名冊／時段／連假、harvest、署內匯出預留介面、TGOS 座標、衛生局修正）、
+                        欄位優先順序 priority.json、品質閘門 gates.mjs
 .github/workflows/
   deploy.yml            部署到 GitHub Pages（網站取自 main，資料取自 data 分支）
   info-update.yml       每天臺北時間 06:00 更新接種資訊專區（擷取 → Gemini 翻譯 → 檢查 → data 分支 → 觸發部署）
   freshness.yml         每天檢查資料是否超過 36 小時未更新，太舊就寄信通知（接種資訊太久未抓取只發警告）
+  nhi-check.yml         手動執行：下載健保署開放資料實檔，跑比對報告與合併試跑（不發布），報告上傳為 artifact
 docs/
   DATA_SCHEMA.md        public/data/hospitals.json 的格式契約
   INFO_SCHEMA.md        public/data/info/<lang>.json（接種資訊專區）的格式契約
   INFO_PIPELINE.md      接種資訊的擷取、翻譯、費用估算、失敗處理與強制重新翻譯
   HARVEST.md            2026-09-21 快照的擷取方式與已知限制
+  PIPELINE.md           正式資料管線（來源、合併、品質閘門、每步重跑指令、排程、失敗處理、待確認事項），給資訊室接手
   I18N.md               多語系規則、醫療用語對照、完整 key 清單（給翻譯者）
   BASEMAP.md            底圖地名語言的評估、實測證據與決策
 tests/
@@ -138,6 +144,8 @@ npm run test:a11y  # 無障礙檢查（僅回報問題，不會修改任何檔�
 **一天更新 1–2 次就足夠，請勿調高頻率或調低請求間隔**。現站不接受境外連線，擷取必須在國內的機器上執行；搭配 GitHub Pages 的自動更新作法見下一節。
 
 這仍是**過渡作法**；正式作法是由伺服器端直接匯出資料（見「建議的正式資料串接方式」）。
+正式資料管線已經有第一版：名稱、地址、電話、看診時段改取健保署開放資料，合約院所與庫存預留署內匯出的介面（過渡期仍取爬取結果），
+依醫事機構代碼合併、過品質閘門才發布，並記錄每個欄位的來源（`npm run pipeline`；完整說明見 `docs/PIPELINE.md`）。
 
 **接種資訊專區**（`public/data/info/<lang>.json`）另有一條管線：`npm run update-info` 依序執行
 `scripts/harvest-info.mjs`（抓取疾管署「疫苗接種專區」頁面，把每張卡片解析成段落、清單、表格、連結與附件，
