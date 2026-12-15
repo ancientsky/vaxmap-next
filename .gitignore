@@ -7,3 +7,7 @@ tests/screenshots/
 *.pem
 *.key
 npm-debug.log*
+# 資料管線的下載檔、輸出與狀態（docs/PIPELINE.md）；data/pipeline/overrides.json 刻意不忽略——衛生局修正經 PR 審核留下紀錄
+data/pipeline/sources/
+data/pipeline/out/
+data/pipeline/state/
