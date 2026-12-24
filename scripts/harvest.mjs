@@ -18,15 +18,27 @@ const MIN_COUNT = Number(process.env.HARVEST_MIN ?? 4000);
 const UA = process.env.HARVEST_UA || 'vaxmap-next-harvester/1.0 (scheduled snapshot; low rate)';
 const OUT_DIR = 'data/raw';
 const TAIWAN = [21.5, 117.5, 26.5, 122.5]; // [bottom, left, top, right]
-const PAGE = 20;            // 現站每次固定回傳 20 筆
+const PAGE = 20;            // 少於此數視為格子已取完。現站單頁原為 20 筆，2026-12-24 起為 500 筆；沿用較小的值兩者都適用（頂多多一次空請求）
 const SPLIT_AT = 500;       // 一個格子已知院所達此數就四分（ASP.NET 表單欄位數上限約 1000）
 const MAX_REQUESTS = 1500;  // 保險絲
 const MAX_MINUTES = 40;
 // 來源不可信：限制單次回應大小、總傳輸量、單頁筆數與總院所數，避免異常回應吃光記憶體
-const MAX_RESPONSE_BYTES = 5 * 1024 * 1024;   // 正常單次約 390 KB
+const MAX_RESPONSE_BYTES = 20 * 1024 * 1024;  // 舊格式每家約 19.5 KB，單頁 500 家約 10 MB
 const MAX_TOTAL_BYTES = 600 * 1024 * 1024;    // 正常全量約 97 MB
-const MAX_PAGE_ITEMS = 200;                   // 正常固定 20 筆
+const MAX_PAGE_ITEMS = 2000;                  // 目前單頁 500 筆（2026-12-24 以前為 20 筆）
 const MAX_RECORDS = 20000;                    // 正常約 4,700 家（與 sanitize.mjs 的 LIMITS.maxHospitals 一致）
+
+// 必要欄位：正常資料有 99% 以上的院所具備。現站改版若拿掉或改名，normalize.mjs 會把缺值當成「無庫存」「全休診」照常發布，
+// 所以在這裡擋下。庫存 0 是正常值（prune 會保留），與「沒有這個欄位」不同
+const MIN_FIELD_RATIO = 0.9;
+const REQUIRED_FIELDS = {
+  '醫事機構代碼 HospitalId': (x) => !!x.HospitalId,
+  '名稱 HospitalName': (x) => !!x.HospitalName,
+  '地址 Address': (x) => !!x.Address,
+  '電話 Phone': (x) => !!x.Phone,
+  '看診時段 FluOperationTimeData.Day1–7': (x) => [1, 2, 3, 4, 5, 6, 7].some((d) => x.FluOperationTimeData?.['Day' + d]),
+  '庫存 VaccData[].VaccInventory': (x) => Array.isArray(x.VaccData) && x.VaccData.some((v) => typeof v?.VaccInventory === 'number'),
+};
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // 錯誤訊息可能夾帶來源回應片段：去除控制字元，避免偽造 GitHub Actions 的 ::workflow-command::
@@ -128,6 +140,7 @@ async function main() {
   await openSession();
   const recs = new Map();
   let catalog = null;
+  let maxPage = 0; // 這次看到的最大單頁筆數
   const queue = [TAIWAN];
   const inCell = (x, c) => x.Lat >= c[0] && x.Lat <= c[2] && x.Long >= c[1] && x.Long <= c[3];
   const split = ([b, l, t, r]) => {
@@ -140,31 +153,52 @@ async function main() {
     if (ids.length >= SPLIT_AT) { split(cell); continue; }
     for (;;) {
       const page = await post(cell, ids);
+      maxPage = Math.max(maxPage, page.length);
+      const known = new Set(ids);
+      let fresh = 0;
       for (const x of page) {
         // Id 必須是正整數（會被送回來源的 ids[]）、座標必須是數字（用於切分格子）；否則略過
         if (!x || typeof x !== 'object' || !Number.isSafeInteger(x.Id) || x.Id <= 0 ||
             typeof x.Lat !== 'number' || typeof x.Long !== 'number') continue;
         if (!catalog && Array.isArray(x.DefaultVacc)) catalog = x.DefaultVacc.map((c) => prune(c));
-        ids.push(x.Id);
+        if (!known.has(x.Id)) { known.add(x.Id); ids.push(x.Id); fresh++; }
         if (!recs.has(x.Id)) recs.set(x.Id, prune(x));
       }
       if (recs.size > MAX_RECORDS) throw new Error(`院所數 ${recs.size} 超過上限 ${MAX_RECORDS}`);
       if (requests % 25 === 0) console.log(`  ${requests} 次請求，${recs.size} 家，${(bytes / 1e6).toFixed(0)} MB`);
       await sleep(DELAY);
       if (page.length < PAGE) break;
+      // 整頁都是已知院所：來源沒有排除 ids[]，再問也是同一批。頁面未滿代表格子已完整，滿頁則切小再取
+      if (fresh === 0) { if (page.length >= maxPage) split(cell); break; }
       if (ids.length >= SPLIT_AT + 200) { split(cell); break; }
     }
   }
   if (recs.size < MIN_COUNT) throw new Error(`只取得 ${recs.size} 家，低於門檻 ${MIN_COUNT}，視為失敗`);
+  const all = [...recs.values()];
+  for (const [label, has] of Object.entries(REQUIRED_FIELDS)) {
+    const n = all.filter(has).length;
+    if (n < all.length * MIN_FIELD_RATIO) throw new Error(`只有 ${n}／${all.length} 家有「${label}」，現站回應格式可能已改變，視為失敗`);
+  }
+  if (!catalog?.length) {
+    // 來源不再附品項目錄：由各院所的品項彙整，normalize.mjs 才能照常擋下對應不到的新品項
+    const seen = new Map();
+    for (const x of all) for (const v of Array.isArray(x.VaccData) ? x.VaccData : []) {
+      if (!v?.VaccineId || seen.has(v.VaccineId)) continue;
+      const { VaccineId, VaccineName, VaccKindType, AbbrVaccName } = v;
+      seen.set(VaccineId, { VaccineId, VaccineName, VaccKindType, AbbrVaccName });
+    }
+    catalog = [...seen.values()];
+    console.log(`來源未附品項目錄，改由院所資料彙整出 ${catalog.length} 個品項`);
+  }
 
   const now = new Date();
   const stamp = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Taipei', dateStyle: 'short', timeStyle: 'short' })
     .format(now).replace(/[-:]/g, '').replace(' ', '-');
-  const out = { harvestedAt: now.toISOString(), source: BASE, count: recs.size, catalog, hospitals: [...recs.values()] };
+  const out = { harvestedAt: now.toISOString(), source: BASE, count: recs.size, catalog, hospitals: all };
   fs.mkdirSync(OUT_DIR, { recursive: true });
   const file = path.join(OUT_DIR, `vaxmap_raw_${stamp}.json.gz`);
   fs.writeFileSync(file, zlib.gzipSync(JSON.stringify(out)));
-  console.log(`完成：${recs.size} 家，${requests} 次請求，${(bytes / 1e6).toFixed(0)} MB，` +
+  console.log(`完成：${recs.size} 家，${requests} 次請求（單頁最多 ${maxPage} 筆），${(bytes / 1e6).toFixed(0)} MB，` +
     `${((Date.now() - started) / 60000).toFixed(1)} 分鐘 → ${file}`);
 }
 

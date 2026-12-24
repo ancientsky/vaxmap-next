@@ -301,9 +301,9 @@ test('harvest.mjs：過大的回應（串流超過上限）會中止而不是整
   } finally { src.close(); }
 });
 
-test('harvest.mjs：單頁筆數異常（遠超 20 筆）視為失敗', { timeout: 60000 }, async () => {
+test('harvest.mjs：單頁筆數異常（遠超正常的 500 筆）視為失敗', { timeout: 60000 }, async () => {
   const src = await startHostileSource((req, res) => {
-    const page = Array.from({ length: 1000 }, (_, i) => ({ Id: i + 1, Lat: 25, Long: 121.5 }));
+    const page = Array.from({ length: 3000 }, (_, i) => ({ Id: i + 1, Lat: 25, Long: 121.5 }));
     res.end(JSON.stringify(page));
   });
   try {
@@ -318,7 +318,8 @@ test('harvest.mjs：__proto__ 鍵、非整數 Id、錯誤型別座標不會進�
   const src = await startHostileSource((req, res) => {
     if (served) { res.end('[]'); return; }
     served = true;
-    res.end('[{"Id":1,"Lat":25,"Long":121.5,"HospitalName":"ok","__proto__":{"Lat":0,"polluted":1}},' +
+    res.end('[{"Id":1,"Lat":25,"Long":121.5,"HospitalName":"ok","HospitalId":"0102020011","Address":"a","Phone":"1",' +
+      '"FluOperationTimeData":{"Day1":7},"VaccData":[{"VaccineId":"流感疫苗","VaccInventory":0}],"__proto__":{"Lat":0,"polluted":1}},' +
       '{"Id":"2<x>","Lat":25,"Long":121.5},{"Id":3,"Lat":"25","Long":121.5},{"Id":-4,"Lat":25,"Long":121.5}]');
   });
   try {
