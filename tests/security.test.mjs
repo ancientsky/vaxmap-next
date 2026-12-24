@@ -1,6 +1,7 @@
 // 安全性測試：資料清理（scripts/sanitize.mjs）、normalize／harvest／keep-live-data 對惡意來源的處理、
 // 以及本地開發伺服器（scripts/dev-server.mjs）的路徑處理。
 // 執行：node --test tests/security.test.mjs
+import { writeNhiHours } from './mock-source.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -260,7 +261,7 @@ test('normalize.mjs：院所數超過上限時拒絕輸出', () => {
 
 function startHostileSource(handler) {
   const server = http.createServer((req, res) => {
-    if (req.method === 'GET') { res.end('<html>ok</html>'); return; }
+    if (req.method === 'GET') { res.end('<html><div id="VaccData">[{&quot;VaccineId&quot;:&quot;流感疫苗&quot;,&quot;VaccineName&quot;:&quot;流感疫苗&quot;,&quot;VaccKindType&quot;:&quot;Antiflu&quot;}]</div></html>'); return; }
     req.resume();
     req.on('end', () => handler(req, res));
   });
@@ -271,8 +272,9 @@ function startHostileSource(handler) {
 async function runHarvest(url) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'harvest-sec-'));
   try {
+    writeNhiHours(path.join(tmp, 'nhi'), [{ HospitalId: '0102020011', FluOperationTimeData: { Day1: 7 } }]);
     await execFileAsync('node', [path.join(ROOT, 'scripts/harvest.mjs')], {
-      cwd: tmp, env: { ...CHILD_ENV, VAXMAP_BASE: url, HARVEST_DELAY: '0', HARVEST_MIN: '1' }, timeout: 60000,
+      cwd: tmp, env: { ...CHILD_ENV, VAXMAP_BASE: url, HARVEST_DELAY: '0', HARVEST_MIN: '1', HARVEST_NHI_DIR: path.join(tmp, 'nhi') }, timeout: 60000,
     });
     const files = fs.existsSync(path.join(tmp, 'data/raw')) ? fs.readdirSync(path.join(tmp, 'data/raw')) : [];
     return { ok: true, raw: files.length ? JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(tmp, 'data/raw', files[0])))) : null };
@@ -314,12 +316,12 @@ test('harvest.mjs：單頁筆數異常（遠超正常的 500 筆）視為失敗'
 });
 
 test('harvest.mjs：__proto__ 鍵、非整數 Id、錯誤型別座標不會進入原始檔', { timeout: 60000 }, async () => {
-  let served = false;
+  let calls = 0;
   const src = await startHostileSource((req, res) => {
-    if (served) { res.end('[]'); return; }
-    served = true;
+    if (req.url.endsWith('GetHospitalOne')) { res.end('{"Id":1,"VaccData":[{"VaccineId":"流感疫苗","VaccInventory":0}]}'); return; }
+    if (++calls > 1) { res.end('[]'); return; } // 第 1 次是院所清單，之後是庫存篩選
     res.end('[{"Id":1,"Lat":25,"Long":121.5,"HospitalName":"ok","HospitalId":"0102020011","Address":"a","Phone":"1",' +
-      '"FluOperationTimeData":{"Day1":7},"VaccData":[{"VaccineId":"流感疫苗","VaccInventory":0}],"__proto__":{"Lat":0,"polluted":1}},' +
+      '"VaccData":[{"VaccineId":"流感疫苗"}],"__proto__":{"Lat":0,"polluted":1}},' +
       '{"Id":"2<x>","Lat":25,"Long":121.5},{"Id":3,"Lat":"25","Long":121.5},{"Id":-4,"Lat":25,"Long":121.5}]');
   });
   try {

@@ -41,7 +41,7 @@ data/districts-en.json  22 縣市與 369 個行政區的官方英文名稱（rom
 data/info/              接種資訊專區的繁中原文（source.json）與翻譯快取（translations.json）
 scripts/
   dev-server.mjs        本地開發用零相依靜態伺服器
-  harvest.mjs           從現站擷取全國院所資料 → data/raw/*.json.gz（過渡作法，見 docs/HARVEST.md）
+  harvest.mjs           從現站（名單、庫存）與健保署（時段）擷取 → data/raw/*.json.gz（過渡作法，見 docs/HARVEST.md）
   normalize.mjs         data/raw/*.json.gz → public/data/hospitals.json 的轉換腳本
   romanize.mjs          院所名稱／地址／行政區的英文（拉丁字母）轉寫，normalize.mjs 呼叫
   harvest-info.mjs      擷取疾管署「疫苗接種專區」頁面並結構化 → data/info/source.json（見 docs/INFO_PIPELINE.md）
@@ -147,7 +147,7 @@ npm run test:a11y  # 無障礙檢查（僅回報問題，不會修改任何檔�
 `public/data/hospitals.json`（格式契約見 `docs/DATA_SCHEMA.md`）；最後跑資料檢查。任何一步失敗就會中止，
 不會留下半套資料上線。擷取的細節與限制見 `docs/HARVEST.md`。
 
-一次完整擷取約對現站發出 280 次請求、傳輸近 100 MB，需時 10–15 分鐘。來源資料本身是院所每日回報，
+一次完整擷取約對現站發出 90 次請求（2026-12-24 現站改版前約 280 次、近 100 MB）；看診時段另從健保署開放資料下載。來源資料本身是院所每日回報，
 **一天更新 1–2 次就足夠，請勿調高頻率或調低請求間隔**。現站不接受境外連線，擷取必須在國內的機器上執行；搭配 GitHub Pages 的自動更新作法見下一節。
 
 這仍是**過渡作法**；正式作法是由伺服器端直接匯出資料（見「建議的正式資料串接方式」）。
@@ -264,9 +264,9 @@ Pages 對所有檔案固定快取約 10 分鐘，資料更新後最多 10 分鐘
 
 現站的 `POST /Home/GetHospitalData` API 有以下限制，使其不適合前端直接呼叫：
 
-- 每次呼叫只回傳 **20 筆**院所資料（2026-09 實測；2026-12-24 起觀察到單頁 500 筆），要取得全部約 4,660 筆需要約 **280 次**分頁呼叫；
-- 每次回應約 390 KB，且**內含伺服器端算繪好的 HTML**（不是乾淨的資料格式），換算下來抓完全量
-  資料要傳輸接近 **97 MB**；
+- 屬於未公開文件化的內部介面，**隨時會改版**：2026-12-24 起單頁由 20 筆改為 500 筆，回應不再包含看診時段與庫存，
+  `ids` 參數格式也變了（見 `docs/HARVEST.md`）；
+- 取得全部約 5,100 家需要多次分頁，有無庫存還要逐品項再查一輪；
 - 需要帶 `X-Requested-With: XMLHttpRequest` 標頭才會被接受；
 - **沒有開放 CORS**，瀏覽器端無法跨網域直接呼叫。
 
