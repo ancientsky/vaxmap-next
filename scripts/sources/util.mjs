@@ -83,12 +83,14 @@ export function readTable(file) {
 
 /**
  * 找欄位：每個邏輯欄位給幾個候選名稱（健保署不同檔案對同一欄位用字不同，例如「醫事機構代碼」與「醫事機構代號」），
- * 回傳 { 邏輯名: 實際欄名 }。必要欄位找不到 → 丟出例外，訊息列出實際欄名，方便對照官方欄位說明修正。
+ * 回傳 { 邏輯名: 實際欄名 }。比對時忽略全形／半形與空白的差異（39334 的實際欄名用全形「－」，官方說明寫半形「-」）。必要欄位找不到 → 丟出例外，訊息列出實際欄名，方便對照官方欄位說明修正。
  */
+const colKey = (s) => s.normalize('NFKC').replace(/[‐‑–—−]/g, '-').replace(/\s+/g, '');
 export function mapColumns(header, spec, { file = '', required = [] } = {}) {
   const out = {};
+  const actual = new Map(header.map((h) => [colKey(h), h]));
   for (const [key, candidates] of Object.entries(spec)) {
-    out[key] = candidates.find((c) => header.includes(c));
+    out[key] = candidates.map((c) => actual.get(colKey(c))).find((h) => h !== undefined);
   }
   const missing = required.filter((k) => !out[k]);
   if (missing.length) {
