@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 下載健保署開放資料（清單見 scripts/sources/nhi-datasets.json）→ <目錄>/<資料集 id>.csv ＋ manifest.json。
 //
-// 用法：node scripts/sources/nhi-download.mjs [--out 目錄]（預設 data/pipeline/sources/nhi）
+// 用法：node scripts/sources/nhi-download.mjs [--out 目錄] [--only 資料集id]（預設 data/pipeline/sources/nhi、全部資料集）
 //
 // 為什麼下載網址不寫死：政府資料開放平臺的下載網址偶爾會因為資源改版而變（資料集 id 不變）。
 // 所以先問 data.gov.tw 的資料集 API 拿「現在的」CSV 下載網址；拿不到才用環境變數 NHI_URL_<id>，
@@ -65,7 +65,10 @@ async function main() {
   fs.mkdirSync(dir, { recursive: true });
   const manifest = { generatedAt: new Date().toISOString(), datasets: {} };
   let failed = 0;
-  for (const d of DATASETS) {
+  const o = process.argv.indexOf('--only');
+  const datasets = o > 0 ? DATASETS.filter((d) => d.id === process.argv[o + 1]) : DATASETS;
+  if (!datasets.length) throw new Error('--only 指定的資料集不在清單內');
+  for (const d of datasets) {
     const tries = [];
     const candidates = [];
     if (process.env[`NHI_URL_${d.id}`]) candidates.push({ via: `env NHI_URL_${d.id}`, url: process.env[`NHI_URL_${d.id}`] });
