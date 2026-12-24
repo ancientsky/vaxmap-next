@@ -160,6 +160,12 @@ test('nhi-hours：21 碼轉 hours、同院所取較新看診年度、開業狀�
   assert.equal(s.warnings.length, 1);
 });
 
+test('mapColumns：全形／半形連字號與空白視為相同，回傳檔案裡的實際欄名', () => {
+  const spec = { am: ['節日看診時段-上午'] };
+  for (const h of ['節日看診時段-上午', '節日看診時段－上午', '節日看診時段 – 上午']) assert.deepEqual(mapColumns([h], spec), { am: h });
+  assert.deepEqual(mapColumns(['節日看診時段－下午'], spec), { am: undefined });
+});
+
 test('nhi-holiday-hours：起日（民國／西元）＋逐日三時段 → [{ date, hours }]', () => {
   const s = nhiHoliday.load({ dir: NHI });
   assert.equal(s.records.length, 1);
