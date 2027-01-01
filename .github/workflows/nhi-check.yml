@@ -88,7 +88,7 @@ jobs:
 
       # 上傳報告。用 deploy.yml 已釘選的 upload-pages-artifact（它只是把資料夾打包成 tar 上傳成 artifact，
       # 不會部署到 Pages）：這樣不必為了這個驗證流程再引進一個新的第三方 action 版本。下載後解開 artifact.tar 即可。
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         if: always()
         with:
           name: nhi-report
