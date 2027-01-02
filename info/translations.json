@@ -1,0 +1,5232 @@
+{
+ "sha256:19254242118985deabf91e05ff989668a99b4250bb64a2b01b813da15b8d191b": {
+  "en": {
+   "title": "Vaccine Brand Information",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Influenza Vaccine"
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "This year (115 [2026]), trivalent influenza vaccines are being used. There are 5 publicly funded vaccine brands (standard and enhanced), all of which are single-dose formulations (0.5 mL per dose). The vaccine brands and applicable age groups are as follows:"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "For children aged 3 and older and adults (standard type):",
+      "Adimmune Corporation: AdimFlu-S Split Virion Influenza Vaccine.",
+      "Medigen Vaccine Biologics Corporation: MVC Trivalent Influenza Vaccine.",
+      "For infants aged 6 months and older and adults (standard type):",
+      "Sanofi Pasteur: Vaxigrip Tetra Trivalent Influenza Vaccine.",
+      "GlaxoSmithKline Biologicals S.A., Taiwan Branch: Fluarix Tetra.",
+      "TTY Biopharm Company Limited: Flucelvax Quad.",
+      "Prioritized for residents aged 65 and older in nursing homes and long-term care (services) institutions, as well as staff working at these institutions (enhanced type). *Additionally, starting 116/01/05, the eligible group will be expanded to include all individuals aged 65 and older nationwide who have not yet received an influenza vaccine, until supplies are exhausted.",
+      "TTY Biopharm Company Limited: Fluad Quad.",
+      "Sanofi: Fluzone High-Dose Trivalent Influenza Vaccine."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "COVID-19 Vaccine"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The COVID-19 vaccines currently supplied in Taiwan for vaccination are mRNA vaccines and protein subunit vaccines, with the brands being Moderna and Novavax (Nuvaxovid).",
+      "Moderna XFG COVID-19 vaccine formulations are divided into single-dose and multi-dose types:",
+      "Single-dose type: Suitable for publicly funded vaccination target groups aged 12 and older (0.2 mL per dose), this is a next-generation COVID-19 vaccine. The next-generation COVID-19 vaccine contains an antigen dose that is only 1/5 of the previous-generation vaccine. Clinical research results show that it provides better protective efficacy, inducing nearly twice the immune protection compared to the previous-generation vaccine. Furthermore, empirical data show that the occurrence of fever and any local adverse reactions after vaccination is reduced by about half. Therefore, the next-generation COVID-19 vaccine offers better protection and lower side effects.",
+      "Multi-dose type: Suitable for publicly funded vaccination target groups aged 6 months to 11 years (0.25 mL per dose).",
+      "Novavax (Nuvaxovid) XFG COVID-19 vaccine formulation is a single-dose type:",
+      "Single-dose type: Suitable for publicly funded vaccination target groups aged 12 and older (0.5 mL per dose)."
+     ]
+    }
+   ],
+   "links": [],
+   "files": [],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-12-29T04:08:32.025Z"
+  },
+  "ja": {
+   "title": "ワクチンメーカー情報",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "インフルエンザワクチン"
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "今年（115年［2026年］）は3価インフルエンザワクチンを採用しており、公費ワクチンは5つのメーカー（標準型および強化型）があります。すべて単劑型（1回あたり0.5 mL）です。各ワクチンのメーカーおよび対象年齢は以下の通りです。 "
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "3歳以上の幼児および成人に提供（標準型）",
+      "国光生物科技股份有限公司：安定伏スプリット・ビリオインフルエンザワクチン。",
+      "高端疫苗生物製劑股份有限公司：福喜健3価インフルエンザワクチン。",
+      "6か月以上の幼児および成人に提供（標準型）",
+      "賽諾菲股份有限公司（サノフィ）：菲流達3価インフルエンザワクチン。",
+      "荷商葛蘭素史克藥廠股份有限公司台灣分公司（GSK）：伏流感ワクチン。",
+      "台灣東洋藥品工業股份有限公司（東洋薬品）：輔流威護インフルエンザワクチン。",
+      "老人ホームおよび長期療養（サービス）などの施設の65歳以上の被介護者および施設所属のスタッフへの接種を優先提供（強化型）*なお、116/01/05より、まだインフルエンザワクチンを接種していない全国の65歳以上の高齢者に接種対象を拡大し、ワクチンがなくなるまで実施します。",
+      "台灣東洋藥品工業股份有限公司：輔流禦インフルエンザワクチン",
+      "賽諾菲股份有限公司：菲優達高用量3価インフルエンザワクチン"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "COVID-19ワクチン"
+    },
+    {
+     "type": "list",
+     "items": [
+      "現在、国内で供給・接種されているCOVID-19ワクチンはmRNAワクチンおよび組み換えたんぱく質ワクチンであり、メーカーはそれぞれModerna（モデルナ）およびNovavax（Nuvaxovid）です。",
+      "Moderna XFG COVID-19ワクチンの剤型には、単劑型および多劑型があります。",
+      "単劑型：満12歳以上の公費接種対象者に適用（1回あたり0.2 mL）、新世代COVID-19ワクチンです。新世代COVID-19ワクチンの含有抗原量は前世代ワクチンの1/5ですが、臨床研究結果によると保護効果がより高く、前世代ワクチンと比較して約2倍の免疫保護力を誘導でき、さらに実証データによると接種後の発熱やあらゆる局所的副反応が約半数に減少します。したがって、新世代COVID-19ワクチンは、保護効果がより高く副作用がより低いワクチンです。",
+      "多劑型：満6か月〜11歳の公費接種対象者に適用（1回あたり0.25 mL）。",
+      "Novavax（Nuvaxovid）XFG COVID-19ワクチンの剤型は単劑型です。",
+      "単劑型：満12歳以上の公費接種対象者に適用（1回あたり0.5 mL）。"
+     ]
+    }
+   ],
+   "links": [],
+   "files": [],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-12-29T04:08:39.889Z"
+  },
+  "ko": {
+   "title": "백신 브랜드 정보",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "influenza vaccine"
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "올해(115년(2026년))는 삼가 인플루엔자 백신을 채택하며, publicly funded 백신은 총 5개 브랜드(standard 및 enhanced)가 있습니다. 모두 single-dose(0.5 mL per dose)이며, 각 백신 브랜드와 적정 연령은 다음과 같습니다:"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "3세 이상 유아 및 성인용(standard) 제공",
+      "Adimmune Corporation: Vaxigrip split influenza vaccine.",
+      "Medigen Vaccine Biologics Corporation: AdimFlu-S Trivalent Influenza Vaccine.",
+      "6개월 이상 유아 및 성인용(standard) 제공",
+      "Sanofi Pasteur, Ltd.: Fluzone Trivalent Influenza Vaccine.",
+      "GlaxoSmithKline Biologicals S.A., Taiwan Branch: Fluarix.",
+      "TTY Biopharm Company, Ltd.: Flucelvax Quad (note: Trivalent listed as Flucelvax or equivalent).",
+      "요양 및 장기요양(서비스) 등 기관의 65세 이상 피보호자 및 기관 소속 종사자에게 우선 접종 제공(enhanced)* 또한 116/01/05부터 인플루엔자 백신을 아직 접종하지 않은 전국 65세 이상 어르신까지 접종 대상이 백신 소진 시까지 확대됨",
+      "TTY Biopharm Company, Ltd.: Fluad.",
+      "Sanofi Pasteur, Ltd.: Fluzone High-Dose Trivalent Influenza Vaccine."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "COVID-19 vaccine"
+    },
+    {
+     "type": "list",
+     "items": [
+      "현재 국내에서 공급 및 접종 중인 COVID-19 vaccine은 mRNA vaccine과 protein subunit vaccine이며, 브랜드는 각각 Moderna와 Novavax(Nuvaxovid)입니다.",
+      "Moderna XFG COVID-19 vaccine의 제형은 single-dose와 multi-dose로 나뉩니다:",
+      "single-dose: 12세 이상 publicly funded 접종 대상자에게 적용(0.2 mL per dose)되며, next-generation COVID-19 vaccine입니다. next-generation COVID-19 vaccine에 포함된 항원 용량은 이전 세대 백신의 1/5에 불과하지만, 임상 연구 결과에 따르면 보호 효과가 더 뛰어나고 이전 세대 백신에 비해 약 2배 가까운 면역 보호력을 유도할 수 있으며, 실증 데이터에 따르면 접종 후 발열 및 국소 이상반응 발생이 약 절반으로 감소합니다. 따라서 next-generation COVID-19 vaccine은 보호 효과가 더 우수하고 부작용이 적은 백신입니다.",
+      "multi-dose: 6개월 이상 11세 이하 publicly funded 접종 대상자에게 적용(0.25 mL per dose).",
+      "Novavax(Nuvaxovid) XFG COVID-19 vaccine의 제형은 single-dose입니다:",
+      "single-dose: 12세 이상 publicly funded 접종 대상자에게 적용(0.5 mL per dose)."
+     ]
+    }
+   ],
+   "links": [],
+   "files": [],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-12-29T04:10:01.740Z"
+  },
+  "id": {
+   "title": "Informasi Merek Vaksin",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Vaksin Influenza"
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "Tahun (115) ini, vaksin influenza trivalent digunakan. Terdapat 5 merek vaksin yang didanai publik (tipe standar dan ditingkatkan), semuanya dalam bentuk dosis tunggal (0,5 mL per dosis). Merek vaksin dan kelompok usia yang berlaku adalah sebagai berikut:"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "Tersedia untuk anak usia di atas 3 tahun dan orang dewasa (tipe standar)",
+      "國光生物科技股份有限公司：安定伏裂解型流感疫苗。",
+      "高端疫苗生物製劑股份有限公司：福喜健三價流感疫苗。",
+      "提供6個月以上幼兒及成人使用(標準型)",
+      "賽諾菲股份有限公司：菲流達三價流感疫苗。",
+      "荷商葛蘭素史克藥廠股份有限公司台灣分公司：伏流感疫苗。",
+      "台灣東洋藥品工業股份有限公司：輔流威護流感疫苗。",
+      "優先提供安養及長期照顧(服務)等機構65歲以上受照顧者及機構所屬工作人員接種(加強型)*另自116/01/05起擴大接種對象至全國尚未接種流感疫苗之65歲以上長者，直至疫苗用罄止",
+      "台灣東洋藥品工業股份有限公司：輔流禦流感疫苗",
+      "賽諾菲股份有限公司：菲優達高劑量三價流感疫苗"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "新冠疫苗"
+    },
+    {
+     "type": "list",
+     "items": [
+      "目前國內供應接種之新冠疫苗為mRNA疫苗及蛋白質次單元疫苗，廠牌分別為莫德納及Novavax（Nuvaxovid）。",
+      "莫德納XFG新冠疫苗劑型分為單劑型及多劑型：",
+      "單劑型：適用於滿12歲以上公費接種對象（每劑0.2 mL），為新世代新冠疫苗。新世代新冠疫苗所含抗原劑量只有前一代疫苗的1/5，依臨床研究結果顯示保護效果更好，較前一代疫苗可誘導近2倍免疫保護力，且依實證資料顯示接種後發生發燒與任何局部不良反應約減少一半。因此，新世代新冠疫苗為保護效果更好及副作用較低之疫苗。",
+      "多劑型：適用於滿6個月至11歲公費接種對象（每劑0.25 mL）。",
+      "Novavax（Nuvaxovid）XFG新冠疫苗劑型為單劑型：",
+      "單劑型：適用於滿12歲以上公費接種對象（每劑0.5 mL）。"
+     ]
+    }
+   ],
+   "links": [],
+   "files": [],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-12-30T02:27:26.970Z"
+  },
+  "vi": {
+   "title": "疫苗廠牌資訊",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "流感疫苗"
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "本(115)年度採用三價流感疫苗，公費疫苗共有5個廠牌(標準型及加強型)，皆為單劑型(每劑0.5mL)，各疫苗廠牌及適用年齡如下："
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "提供3歲以上幼兒及成人使用(標準型)",
+      "國光生物科技股份有限公司：安定伏裂解型流感疫苗。",
+      "高端疫苗生物製劑股份有限公司：福喜健三價流感疫苗。",
+      "提供6個月以上幼兒及成人使用(標準型)",
+      "賽諾菲股份有限公司：菲流達三價流感疫苗。",
+      "荷商葛蘭素史克藥廠股份有限公司台灣分公司：伏流感疫苗。",
+      "台灣東洋藥品工業股份有限公司：輔流威護流感疫苗。",
+      "優先提供安養及長期照顧(服務)等機構65歲以上受照顧者及機構所屬工作人員接種(加強型)*另自116/01/05起擴大接種對象至全國尚未接種流感疫苗之65歲以上長者，直至疫苗用罄止",
+      "台灣東洋藥品工業股份有限公司：輔流禦流感疫苗",
+      "賽諾菲股份有限公司：菲優達高劑量三價流感疫苗"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "新冠疫苗"
+    },
+    {
+     "type": "list",
+     "items": [
+      "目前國內供應接種之新冠疫苗為mRNA疫苗及蛋白質次單元疫苗，廠牌分別為莫德納及Novavax（Nuvaxovid）。",
+      "莫德納XFG新冠疫苗劑型分為單劑型及多劑型：",
+      "單劑型：適用於滿12歲以上公費接種對象（每劑0.2 mL），為新世代新冠疫苗。新世代新冠疫苗所含抗原劑量只有前一代疫苗的1/5，依臨床研究結果顯示保護效果更好，較前一代疫苗可誘導近2倍免疫保護力，且依實證資料顯示接種後發生發燒與任何局部不良反應約減少一半。因此，新世代新冠疫苗為保護效果更好及副作用較低之疫苗。",
+      "多劑型：適用於滿6個月至11歲公費接種對象（每劑0.25 mL）。",
+      "Novavax（Nuvaxovid）XFG新冠疫苗劑型為單劑型：",
+      "單劑型：適用於滿12歲以上公費接種對象（每劑0.5 mL）。"
+     ]
+    }
+   ],
+   "links": [],
+   "files": [],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-12-29T04:10:25.542Z"
+  },
+  "th": {
+   "title": "ข้อมูลยี่ห้อวัคซีน",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "วัคซีนไข้หวัดใหญ่"
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "ในปีนี้ (115 (2026)) ใช้วัคซีนไข้หวัดใหญ่ 3 สายพันธุ์ โดยวัคซีนที่ได้รับการสนับสนุนจากรัฐบาลมีทั้งหมด 5 ยี่ห้อ (แบบมาตรฐานและแบบเสริมความแรง) ทั้งหมดเป็นชนิดโดสเดียว (โดสละ 0.5 mL) รายละเอียดของแต่ละยี่ห้อและช่วงอายุที่เหมาะสมมีดังนี้:"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "ให้บริการสำหรับเด็กอายุ 3 ปีขึ้นไปและผู้ใหญ่ (แบบมาตรฐาน)",
+      "Adimmune Corporation: Vaxigrip Split Virion Influenza Vaccine",
+      "Medigen Vaccine Biologics Corporation: AdimFlu-S Trivalent Influenza Vaccine",
+      "ให้บริการสำหรับเด็กอายุ 6 เดือนขึ้นไปและผู้ใหญ่ (แบบมาตรฐาน)",
+      "Sanofi-Aventis Taiwan Co., Ltd.: Fluzone Trivalent Influenza Vaccine",
+      "GlaxoSmithKline Biologicals S.A. (Taiwan Branch): Fluarix Tetra (Note: Trivalent listed)",
+      "TTY Biopharm Company Limited: Influvac Tetra (Note: Trivalent listed)",
+      "ให้สิทธิ์ฉีดก่อนสำหรับผู้รับการดูแลอายุ 65 ปีขึ้นไปในสถานดูแลและระยะยาว (บริการ) รวมถึงบุคลากรในสถานประกอบการดังกล่าว (แบบเสริมความแรง)*นอกจากนี้ ตั้งแต่วันที่ 116/01/05 เป็นต้นไป จะขยายกลุ่มเป้าหมายการฉีดไปยังผู้สูงอายุ 65 ปีขึ้นไปทั่วประเทศที่ยังไม่ได้รับวัคซีนไข้หวัดใหญ่ จนกว่าวัคซีนจะหมด",
+      "TTY Biopharm Company Limited: Fluad Tetra (Note: Trivalent listed)",
+      "Sanofi-Aventis Taiwan Co., Ltd.: Fluzone High-Dose Trivalent Influenza Vaccine"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "วัคซีนโควิด-19"
+    },
+    {
+     "type": "list",
+     "items": [
+      "วัคซีนโควิด-19 ที่มีให้บริการและฉีดในประเทศปัจจุบัน ได้แก่ วัคซีนชนิด mRNA และวัคซีนชนิดโปรตีนซับยูนิต โดยมีแบรนด์คือ Moderna และ Novavax (Nuvaxovid)",
+      "รูปแบบของวัคซีนโควิด-19 Moderna XFG แบ่งเป็นชนิดโดสเดียวและหลายโดส:",
+      "ชนิดโดสเดียว: เหมาะสำหรับกลุ่มเป้าหมายที่ได้รับการสนับสนุนจากรัฐบาลที่มีอายุ 12 ปีขึ้นไป (0.2 mL ต่อโดส) ซึ่งเป็นวัคซีนโควิด-19 รุ่นใหม่ วัคซีนโควิด-19 รุ่นใหม่มีปริมาณแอนติเจนเพียง 1/5 ของวัคซีนรุ่นก่อนหน้า จากผลการศึกษาทางคลินิกแสดงให้เห็นว่ามีประสิทธิภาพในการป้องกันที่ดีกว่า สามารถกระตุ้นภูมิคุ้มกันได้มากกว่ารุ่นก่อนหน้าเกือบ 2 เท่า และจากข้อมูลเชิงประจักษ์แสดงให้เห็นว่าอาการไข้และอาการไม่พึงประสงค์เฉพาะที่ลดลงประมาณครึ่งหนึ่งหลังการฉีด ดังนั้น วัคซีนโควิด-19 รุ่นใหม่จึงเป็นวัคซีนที่มีประสิทธิภาพในการป้องกันที่ดีกว่าและมีผลข้างเคียงต่ำกว่า",
+      "ชนิดหลายโดส: เหมาะสำหรับกลุ่มเป้าหมายที่ได้รับการสนับสนุนจากรัฐบาลที่มีอายุตั้งแต่ 6 เดือนถึง 11 ปี (0.25 mL ต่อโดส)",
+      "รูปแบบของวัคซีนโควิด-19 Novavax (Nuvaxovid) XFG คือชนิดโดสเดียว:",
+      "ชนิดโดสเดียว: เหมาะสำหรับกลุ่มเป้าหมายที่ได้รับการสนับสนุนจากรัฐบาลที่มีอายุ 12 ปีขึ้นไป (0.5 mL ต่อโดส)"
+     ]
+    }
+   ],
+   "links": [],
+   "files": [],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-12-29T04:12:04.621Z"
+  },
+  "tl": {
+   "title": "Impormasyon sa Brand ng Bakuna",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Influenza Vaccine"
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "Sa taong ito (115 [2026]), ang trivalent influenza vaccine ang ginagamit. Mayroong 5 brand ng publicly funded na bakuna (uri ng standard at enhanced), na lahat ay single-dose (0.5 mL bawat dosis). Ang bawat brand ng bakuna at naaangkop na edad ay ang mga sumusunod:"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "Magagamit para sa mga batang 3 taong gulang pataas at mga nasa hustong gulang (uri ng standard)",
+      "Adimmune Corporation: AdimFlu-S Trivalent Influenza Vaccine.",
+      "Medigen Vaccine Biologics Corporation: MVC Trivalent Influenza Vaccine.",
+      "Magagamit para sa mga batang 6 na buwang gulang pataas at mga nasa hustong gulang (uri ng standard)",
+      "Sanofi S.A.: VaxigripTetra Trivalent Influenza Vaccine.",
+      "GlaxoSmithKline Biologicals S.A., Taiwan Branch: Fluarix Tetra.",
+      "TTY Biopharm Company Limited: Influvac Tetra.",
+      "Inuuna ang pagbibigay sa mga alagang 65 taong gulang pataas sa mga nursing home at pangmatagalang pangangalaga (serbisyo) at iba pang mga institusyon, pati na rin sa mga kawani na nagtatrabaho sa mga institusyon (uri ng enhanced).*Bukod dito, simula noong 116/01/05 (2027/01/05), ang target ng pagpapabakuna ay palawakin sa lahat ng mga matatandang 65 taong gulang pataas sa buong bansa na hindi pa nababakunahan laban sa trangkaso, hanggang sa maubos ang mga bakuna",
+      "TTY Biopharm Company Limited: Fluzone High-Dose (enhanced influenza vaccine)",
+      "Sanofi S.A.: Efluelda High-Dose Trivalent Influenza Vaccine"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "COVID-19 Vaccine"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Ang mga bakuna sa COVID-19 na kasalukuyang ibinibigay at ipinapabakuna sa loob ng bansa ay mRNA vaccine at protein subunit vaccine, na ang mga brand ay Moderna at Novavax (Nuvaxovid) ayon sa pagkakasunod.",
+      "Ang Moderna XFG COVID-19 vaccine dosage form ay nahahati sa single-dose at multi-dose:",
+      "Single-dose: Naaangkop para sa mga pampublikong target ng pagpapabakuna na 12 taong gulang pataas (0.2 mL bawat dosis), ito ay isang next-generation COVID-19 vaccine. Ang antigen dose na nakapaloob sa next-generation COVID-19 vaccine ay 1/5 lamang ng sa nakaraang henerasyon ng bakuna. Ayon sa mga resulta ng klinikal na pananaliksik, mas mabuti ang epekto ng proteksyon, at maaari itong mag-udyok ng halos 2 beses na proteksyon sa kaligtasan sa sakit kumpara sa nakaraang henerasyon ng bakuna. Bukod pa rito, ayon sa empirical data, ang paglitaw ng lagnat at anumang lokal na masamang reaksyon pagkatapos ng pagpapabakuna ay nababawasan nang humigit-kumulang kalahati. Samakatuwid, ang next-generation COVID-19 vaccine ay isang bakuna na may mas mahusay na epekto sa proteksyon at mas mababang epekto.",
+      "Multi-dose: Naaangkop para sa mga pampublikong target ng pagpapabakuna na mula 6 na buwan hanggang 11 taong gulang (0.25 mL bawat dosis).",
+      "Ang Novavax (Nuvaxovid) XFG COVID-19 vaccine dosage form ay single-dose:",
+      "Single-dose: Naaangkop para sa mga pampublikong target ng pagpapabakuna na 12 taong gulang pataas (0.5 mL bawat dosis)."
+     ]
+    }
+   ],
+   "links": [],
+   "files": [],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-12-29T04:12:05.714Z"
+  }
+ },
+ "sha256:25b32590e074e4c4c4beefcbd7c5d7b03bba7b62a28154127b07cd98473650b2": {
+  "en": {
+   "title": "2026 (ROC year 115) \"Flu Shot in One Arm, COVID-19 in the Other\" Vaccination Page: Protect Your Lungs and Heart",
+   "source": "manual",
+   "at": "2026-09-29T05:42:25.034Z"
+  },
+  "ja": {
+   "title": "115年度（2026年）「左流右新」肺と心臓を守るワクチン接種特設ページ",
+   "source": "manual",
+   "at": "2026-09-29T05:42:25.125Z"
+  },
+  "ko": {
+   "title": "115년(2026) 왼팔엔 독감, 오른팔엔 코로나19 — 폐와 심장을 지키는 백신 접종 안내",
+   "source": "manual",
+   "at": "2026-09-29T05:42:25.218Z"
+  },
+  "id": {
+   "title": "Vaksinasi Tahun 2026 (ROC 115): Flu di Satu Lengan, COVID-19 di Lengan Lain, Lindungi Paru dan Jantung",
+   "source": "manual",
+   "at": "2026-09-29T05:42:25.312Z"
+  },
+  "vi": {
+   "title": "Khu tiêm chủng năm 115 (2026): “Một tay tiêm cúm, một tay tiêm COVID-19” – bảo vệ phổi, chăm sóc tim",
+   "source": "manual",
+   "at": "2026-09-29T05:42:25.414Z"
+  },
+  "th": {
+   "title": "ปี 115 (2026) รณรงค์ “ฉีดไข้หวัดใหญ่แขนหนึ่ง โควิด-19 อีกแขนหนึ่ง” ปกป้องปอดและหัวใจ: ศูนย์ข้อมูลการฉีดวัคซีน",
+   "source": "manual",
+   "at": "2026-09-29T05:42:25.502Z"
+  },
+  "tl": {
+   "title": "Pagbabakuna sa 2026 (ROC 115): “Flu Shot sa Isang Braso, COVID-19 sa Kabila” para Protektahan ang Baga at Puso",
+   "source": "manual",
+   "at": "2026-09-29T05:42:25.595Z"
+  }
+ },
+ "sha256:27bc156e74edb533b1c452182a81b93812c02dd1a87eaf0e20d79d113373345e": {
+  "en": {
+   "title": "Health Education Resources",
+   "blocks": [],
+   "links": [
+    {
+     "text": "Short Film - Enhanced Influenza Vaccine Auntie Shu-Fang Hair Salon Call to Action (Mandarin)"
+    },
+    {
+     "text": "Short Film - Enhanced Influenza Vaccine Auntie Shu-Fang Hair Salon Call to Action (Taiwanese Hokkien)"
+    },
+    {
+     "text": "Short Film - Enhanced Influenza Vaccine Auntie Shu-Fang Hair Salon Call to Action (Hakka)"
+    },
+    {
+     "text": "Short Film - flu shot in the left arm, COVID-19 in the right: Children's Care Edition"
+    },
+    {
+     "text": "Short Film - Two Doses for Ultimate Safety - Morning Greeting Graphic Edition"
+    }
+   ],
+   "files": [
+    {
+     "text": "115 (2026) Influenza and COVID-19 Vaccination Protect Your Lungs and Heart Poster"
+    },
+    {
+     "text": "Infographic - 115 (2026) Publicly Funded Influenza and COVID-19 Vaccines - Older Adults Edition"
+    },
+    {
+     "text": "Infographic - 115 (2026) Publicly Funded Influenza and COVID-19 Vaccines - Protecting Babies Edition (Effective from Nov 5, 115 (2026))"
+    },
+    {
+     "text": "Infographic - 115 (2026) Publicly Funded Influenza and COVID-19 Vaccines - Long-Term Care Facilities Edition"
+    },
+    {
+     "text": "Infographic - 115 (2026) Publicly Funded Influenza Vaccine - Students Edition"
+    },
+    {
+     "text": "Prevent Respiratory Infectious Diseases Starting with Daily Hygiene"
+    },
+    {
+     "text": "Practice Good Hygiene Habits When Traveling or Attending Large Events"
+    },
+    {
+     "text": "Confessions of the COVID-19 Virus"
+    }
+   ],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-12-29T04:08:31.747Z"
+  },
+  "ja": {
+   "title": "健康教育リソース",
+   "blocks": [],
+   "links": [
+    {
+     "text": "ショート動画：強化型インフルエンザワクチン・淑芳おばさんのシャンプー呼びかけ編（国語）"
+    },
+    {
+     "text": "ショート動画：強化型インフルエンザワクチン・淑芳おばさんのシャンプー呼びかけ編（台湾語）"
+    },
+    {
+     "text": "ショート動画：強化型インフルエンザワクチン・淑芳おばさんのシャンプー呼びかけ編（客家語）"
+    },
+    {
+     "text": "ショート動画：flu shot in the left arm, COVID-19 in the right・子供からの愛情編"
+    },
+    {
+     "text": "ショート動画：両方打てばもっと安心・おはよう画像編"
+    }
+   ],
+   "files": [
+    {
+     "text": "115年（2026年）インフルエンザ・COVID-19ワクチン接種で肺と心臓を守ろうポスター"
+    },
+    {
+     "text": "早わかりガイド：115年度（2026年度）公費インフルエンザ・COVID-19ワクチン：高齢者編"
+    },
+    {
+     "text": "早わかりガイド：115年度（2026年度）公費インフルエンザ・COVID-19ワクチン：赤ちゃんの守り方編（115年（2026年）11月5日より適用）"
+    },
+    {
+     "text": "早わかりガイド：115年度（2026年度）公費インフルエンザ・COVID-19ワクチン：長期ケア施設編"
+    },
+    {
+     "text": "早わかりガイド：115年度（2026年度）公費インフルエンザワクチン：学生編"
+    },
+    {
+     "text": "呼吸器感染症の予防は日々の衛生管理から"
+    },
+    {
+     "text": "旅行や大規模イベントへの参加時も良い衛生習慣の励行を忘れずに"
+    },
+    {
+     "text": "新型コロナウイルスの告白"
+    }
+   ],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-12-29T04:08:39.124Z"
+  },
+  "ko": {
+   "title": "교육 및 홍보 자료",
+   "blocks": [],
+   "links": [
+    {
+     "text": "동영상 - 강화형 인플루엔자 백신 슈팡 이모의 미용실 머리 감기 캠페인 편 (중국어)"
+    },
+    {
+     "text": "동영상 - 강화형 인플루엔자 백신 슈팡 이모의 미용실 머리 감기 캠페인 편 (대만어)"
+    },
+    {
+     "text": "동영상 - 강화형 인플루엔자 백신 슈팡 이모의 미용실 머리 감기 캠페인 편 (하카어)"
+    },
+    {
+     "text": "동영상 - flu shot in the left arm, COVID-19 in the right, 자녀 사랑 편"
+    },
+    {
+     "text": "동영상 - 두 백신 모두 접종해야 가장 안전합니다 - 굿모닝 이미지 편"
+    }
+   ],
+   "files": [
+    {
+     "text": "115년(2026년) 인플루엔자 및 COVID-19 백신 접종 폐 및 심장 건강 보호 포스터"
+    },
+    {
+     "text": "요약본 - 115년(2026년)도 공공 재원 인플루엔자 및 COVID-19 백신 - 어르신 편"
+    },
+    {
+     "text": "요약본 - 115년(2026년)도 공공 재원 인플루엔자 및 COVID-19 백신 - 아기 보호 편 (115년(2026년) 11월 5일부터 적용)"
+    },
+    {
+     "text": "요약본 - 115년(2026년)도 공공 재원 인플루엔자 및 COVID-19 백신 - 장기요양시설 편"
+    },
+    {
+     "text": "요약본 - 115년(2026년)도 공공 재원 인플루엔자 백신 - 학생 편"
+    },
+    {
+     "text": "호흡기 감염병 예방, 일상 속 위생 수칙 준수부터"
+    },
+    {
+     "text": "여행이나 대규모 행사 참석 시 올바른 위생 습관을 잊지 마세요"
+    },
+    {
+     "text": "코로나바이러스의 고백"
+    }
+   ],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-12-29T04:10:03.356Z"
+  },
+  "id": {
+   "title": "Sumber Edukasi Kesehatan",
+   "blocks": [],
+   "links": [
+    {
+     "text": "Video Pendek - Imbauan Bibiku Shu-fang Keramas tentang Enhanced Influenza Vaccine (Bahasa Mandarin)"
+    },
+    {
+     "text": "Video Pendek - Imbauan Bibiku Shu-fang Keramas tentang Enhanced Influenza Vaccine (Bahasa Hokkien)"
+    },
+    {
+     "text": "Video Pendek - Imbauan Bibiku Shu-fang Keramas tentang Enhanced Influenza Vaccine (Bahasa Hakka)"
+    },
+    {
+     "text": "Video Pendek - Flu shot in the left arm, COVID-19 in the right, Peduli Anak"
+    },
+    {
+     "text": "Video Pendek - Menerima Kedua Dosis Adalah yang Paling Aman - Edisi Gambar Selamat Pagi"
+    }
+   ],
+   "files": [
+    {
+     "text": "Poster Vaksinasi Influenza dan COVID-19 115 (2026) untuk Melindungi Paru-Paru dan Jantung"
+    },
+    {
+     "text": "Panduan Praktis - Vaksin Publik Influenza dan COVID-19 Tahun 115 (2026) - Edisi Lansia"
+    },
+    {
+     "text": "Panduan Praktis - Vaksin Publik Influenza dan COVID-19 Tahun 115 (2026) - Edisi Melindungi Bayi (Berlaku mulai 5 November 115 (2026))"
+    },
+    {
+     "text": "Panduan Praktis - Vaksin Publik Influenza dan COVID-19 Tahun 115 (2026) - Edisi Lembaga Perawatan Jangka Panjang"
+    },
+    {
+     "text": "Panduan Praktis - Vaksin Publik Influenza Tahun 115 (2026) - Edisi Pelajar"
+    },
+    {
+     "text": "Mencegah Penyakit Menular Saluran Pernapasan Mulai dari Kebersihan Sehari-hari"
+    },
+    {
+     "text": "Jangan Lupa Menerapkan Kebiasaan Kebersihan yang Baik Saat Bepergian atau Menghadiri Acara Besar"
+    },
+    {
+     "text": "Pengakuan Virus Corona"
+    }
+   ],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-12-29T04:10:14.732Z"
+  },
+  "vi": {
+   "title": "Tài liệu giáo dục sức khỏe",
+   "blocks": [],
+   "links": [
+    {
+     "text": "Video ngắn - Kêu gọi tiêm vắc-xin cúm tăng cường với dì Shu-fang gội đầu (Tiếng Quan Thoại)"
+    },
+    {
+     "text": "Video ngắn - Kêu gọi tiêm vắc-xin cúm tăng cường với dì Shu-fang gội đầu (Tiếng Đài Loan)"
+    },
+    {
+     "text": "Video ngắn - Kêu gọi tiêm vắc-xin cúm tăng cường với dì Shu-fang gội đầu (Tiếng Khách Gia)"
+    },
+    {
+     "text": "Video ngắn - Flu shot in the left arm, COVID-19 in the right, câu chuyện quan tâm đến cha mẹ"
+    },
+    {
+     "text": "Video ngắn - Tiêm cả 2 liều an toàn nhất - Mẫu hình ảnh buổi sáng"
+    }
+   ],
+   "files": [
+    {
+     "text": "Áp phích bảo vệ phổi và tim khi tiêm vắc-xin cúm và COVID-19 115 (2026)"
+    },
+    {
+     "text": "Bộ tài liệu hướng dẫn - Vắc-xin cúm và COVID-19 công lập năm 115 (2026) - Dành cho người cao tuổi"
+    },
+    {
+     "text": "Bộ tài liệu hướng dẫn - Vắc-xin cúm và COVID-19 công lập năm 115 (2026) - Bảo vệ trẻ nhỏ (Áp dụng từ ngày 05/11/115 (2026))"
+    },
+    {
+     "text": "Bộ tài liệu hướng dẫn - Vắc-xin cúm và COVID-19 công lập năm 115 (2026) - Dành cho cơ sở chăm sóc dài hạn"
+    },
+    {
+     "text": "Bộ tài liệu hướng dẫn - Vắc-xin cúm công lập năm 115 (2026) - Dành cho học sinh"
+    },
+    {
+     "text": "Phòng ngừa bệnh truyền nhiễm đường hô hấp - Bắt đầu từ thói quen vệ sinh hàng ngày"
+    },
+    {
+     "text": "Đừng quên thực hiện tốt các thói quen vệ sinh khi đi du lịch hoặc tham gia các sự kiện lớn"
+    },
+    {
+     "text": "Lời tâm sự của vi-rút COVID-19"
+    }
+   ],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-12-29T04:10:25.072Z"
+  },
+  "th": {
+   "title": "สื่อความรู้ด้านสุขภาพ",
+   "blocks": [],
+   "links": [
+    {
+     "text": "คลิปสั้น - วัคซีนไข้หวัดใหญ่ชนิดเสริมฤทธิ์ คุณป้าชูฟางสระผมรณรงค์ (ภาษากลาง)"
+    },
+    {
+     "text": "คลิปสั้น - วัคซีนไข้หวัดใหญ่ชนิดเสริมฤทธิ์ คุณป้าชูฟางสระผมรณรงค์ (ภาษาถิ่นไต้หวัน)"
+    },
+    {
+     "text": "คลิปสั้น - วัคซีนไข้หวัดใหญ่ชนิดเสริมฤทธิ์ คุณป้าชูฟางสระผมรณรงค์ (ภาษาฮากกา)"
+    },
+    {
+     "text": "คลิปสั้น - ฉีดวัคซีนไข้หวัดใหญ่ในแขนซ้ายและ COVID-19 ในแขนขวา ตอน ความห่วงใยจากลูกหลาน"
+    },
+    {
+     "text": "คลิปสั้น - ฉีดทั้งสองเข็มปลอดภัยที่สุด ตอน ภาพอรุณสวัสดิ์"
+    }
+   ],
+   "files": [
+    {
+     "text": "โปสเตอร์ฉีดวัคซีนไข้หวัดใหญ่และ COVID-19 ปี 115 (2026) เพื่อปกป้องปอดและหัวใจ"
+    },
+    {
+     "text": "ชุดข้อมูลเข้าใจง่าย - วัคซีนไข้หวัดใหญ่และ COVID-19 ที่รัฐสนับสนุนค่าใช้จ่าย ประจำปี 115 (2026) - ฉบับผู้สูงอายุ"
+    },
+    {
+     "text": "ชุดข้อมูลเข้าใจง่าย - วัคซีนไข้หวัดใหญ่และ COVID-19 ที่รัฐสนับสนุนค่าใช้จ่าย ประจำปี 115 (2026) - ฉบับปกป้องทารก (ใช้ตั้งแต่ 5 พฤศจิกายน ปี 115 (2026) เป็นต้นไป)"
+    },
+    {
+     "text": "ชุดข้อมูลเข้าใจง่าย - วัคซีนไข้หวัดใหญ่และ COVID-19 ที่รัฐสนับสนุนค่าใช้จ่าย ประจำปี 115 (2026) - ฉบับสถานดูแลระยะยาว"
+    },
+    {
+     "text": "ชุดข้อมูลเข้าใจง่าย - วัคซีนไข้หวัดใหญ่ที่รัฐสนับสนุนค่าใช้จ่าย ประจำปี 115 (2026) - ฉบับนักเรียน"
+    },
+    {
+     "text": "ป้องกันโรคติดเชื้อทางเดินหายใจ เริ่มต้นจากสุขอนามัยในชีวิตประจำวัน"
+    },
+    {
+     "text": "ท่องเที่ยวหรือเข้าร่วมกิจกรรมขนาดใหญ่ อย่าลืมปฏิบัติตามสุขצัอนามัยที่ดีอย่างเคร่งครัด"
+    },
+    {
+     "text": "คำสารภาพของไวรัส COVID-19"
+    }
+   ],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-12-29T04:10:46.357Z"
+  },
+  "tl": {
+   "title": "Mga Pinagkukuhanan para sa Edukasyong Pangkalusugan",
+   "blocks": [],
+   "links": [
+    {
+     "text": "Maikling Pelikula - Panawagan ni Auntie Shu-Fang tungkol sa Pinalakas na Influenza Vaccine - Pagpapatuyo ng Buhok (Mandarin)"
+    },
+    {
+     "text": "Maikling Pelikula - Panawagan ni Auntie Shu-Fang tungkol sa Pinalakas na Influenza Vaccine - Pagpapatuyo ng Buhok (Taiwanese)"
+    },
+    {
+     "text": "Maikling Pelikula - Panawagan ni Auntie Shu-Fang tungkol sa Pinalakas na Influenza Vaccine - Pagpapatuyo ng Buhok (Hakka)"
+    },
+    {
+     "text": "Maikling Pelikula - Flu shot in the left arm, COVID-19 in the right, Pagkalinga ng mga Anak"
+    },
+    {
+     "text": "Maikling Pelikula - Mas Ligtas ang Pagpapabakuna ng Dalawang Dosis - Gabay sa Magandang Umaga"
+    }
+   ],
+   "files": [
+    {
+     "text": "Poster para sa Pagbabakuna ng 115 (2026) Influenza at COVID-19 Vaccines upang Protektahan ang mga Baga at Puso"
+    },
+    {
+     "text": "Gabay - 115 (2026) Pampublikong Pondo para sa Influenza at COVID-19 Vaccines - Gabay para sa mga Matatanda"
+    },
+    {
+     "text": "Gabay - 115 (2026) Pampublikong Pondo para sa Influenza at COVID-19 Vaccines - Gabay para sa Pagprotekta sa mga Sanggol (Naaangkop simula Nobyembre 5, 115 (2026))"
+    },
+    {
+     "text": "Gabay - 115 (2026) Pampublikong Pondo para sa Influenza at COVID-19 Vaccines - Gabay para sa mga Institusyon ng Long-Term Care"
+    },
+    {
+     "text": "Gabay - 115 (2026) Pampublikong Pondo para sa Influenza Vaccine - Gabay para sa mga Estudyante"
+    },
+    {
+     "text": "Pag-iwas sa mga Nakakahawang Sakit sa Palmatoryo, Magsimula sa Pang-araw-araw na Kalinisan"
+    },
+    {
+     "text": "Huwag Kalimutang Isabuhay ang Mabuting Kalinisan Kapag Naglalakbay o Dumadalo sa mga Malalaking Kaganapan"
+    },
+    {
+     "text": "Ang Pagkukumpisal ng COVID-19 Virus"
+    }
+   ],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-12-29T04:12:08.100Z"
+  }
+ },
+ "sha256:3cd17174c6bf057f8e14c5addaa775e1728e27b1c77b9f0b6382b4e9e2acc4ac": {
+  "en": {
+   "title": "Publicly Funded Vaccine Eligible Groups (Newly Added Enhanced Influenza Vaccine)",
+   "blocks": [
+    {
+     "type": "table",
+     "caption": "Phase 1 Eligible Groups Starting 2026/10/01",
+     "head": [
+      "Publicly Funded Vaccination Eligible Group",
+      "Influenza Vaccine",
+      "COVID-19 Vaccine"
+     ],
+     "rows": [
+      [
+       "Medical and health disease control personnel",
+       "✓",
+       "✓"
+      ],
+      [
+       "Individuals aged 65 and older",
+       "✓",
+       "✓"
+      ],
+      [
+       "Indigenous people aged 55-64",
+       "✓",
+       "✓"
+      ],
+      [
+       "Residents and staff of nursing/long-term care (services) and other institutions",
+       "✓",
+       "✓"
+      ],
+      [
+       "Children aged 6 months and older up to preschool entry",
+       "✓",
+       "✓ (Under 6 years old and never vaccinated against COVID-19*)"
+      ],
+      [
+       "Pregnant women",
+       "✓",
+       "✓"
+      ],
+      [
+       "Individuals aged 6 months and older with underlying conditions/high-risk groups (including high-risk chronic patients, BMI ≧ 30, patients with rare diseases and catastrophic illnesses)",
+       "✓",
+       "✓ Also includes patients with tuberculosis, disability, psychiatric disorders, and dementia"
+      ],
+      [
+       "Parents or primary caregivers of infants under 6 months old",
+       "✓",
+       "✓"
+      ],
+      [
+       "Kindergarten and childcare institution staff, in-home childcare providers (babysitters)",
+       "✓",
+       "✓"
+      ],
+      [
+       "Students in elementary, junior high, senior high, vocational schools, and grades 1-3 of five-year junior colleges",
+       "✓",
+       "✗"
+      ],
+      [
+       "Livestock, poultry, and animal disease control personnel",
+       "✓",
+       "✗"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "*Starting from 2026/11/5, the publicly funded COVID-19 vaccine target group for toddlers is adjusted to \"children aged 6 months to under 6 years who have never received a COVID-19 vaccine (including children aged 6 months to 4 years who have previously received 1 dose of COVID-19 vaccine)\". The aforementioned \"children aged 6 months to 4 years who have previously received 1 dose of COVID-19 vaccine\" refers to children aged 6 months to 4 years who had only received 1 dose of COVID-19 vaccine before 2026/10/01 (115/10/01)."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "Phase 2 Eligible Groups Starting 2026/11/02",
+     "head": [
+      "Publicly Funded Vaccination Eligible Group",
+      "Influenza Vaccine",
+      "COVID-19 Vaccine"
+     ],
+     "rows": [
+      [
+       "Adults aged 50-64 without high-risk chronic diseases",
+       "✓",
+       "✓"
+      ]
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Starting from 2027/01/05, Enhanced Influenza Vaccine Expanded Eligible Group: Individuals aged 65 and older"
+    }
+   ],
+   "links": [],
+   "files": [
+    {
+     "text": "2026 Publicly Funded Influenza and COVID-19 Vaccine Eligible Groups Poster"
+    }
+   ],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-12-29T04:08:28.571Z"
+  },
+  "ja": {
+   "title": "公費ワクチン接種対象者（新しく増えた高用量インフルエンザワクチンを含む）",
+   "blocks": [
+    {
+     "type": "table",
+     "caption": "2026/10/01より開始の第1段階対象者",
+     "head": [
+      "公費接種対象者のカテゴリー",
+      "インフルエンザワクチン",
+      "COVID-19ワクチン"
+     ],
+     "rows": [
+      [
+       "医療・衛生防疫関係従事者",
+       "✓",
+       "✓"
+      ],
+      [
+       "65歳以上の高齢者",
+       "✓",
+       "✓"
+      ],
+      [
+       "55〜64歳以上の先住民族",
+       "✓",
+       "✓"
+      ],
+      [
+       "養護・長期ケア（サービス）施設等の入所者およびその所属スタッフ",
+       "✓",
+       "✓"
+      ],
+      [
+       "生後6か月以上から小学校入学前の幼児",
+       "✓",
+       "✓ (6歳未満で、かつこれまでにCOVID-19ワクチンを一度も接種していない方*)"
+      ],
+      [
+       "妊婦",
+       "✓",
+       "✓"
+      ],
+      [
+       "生後6か月以上で潜在的な疾患・ハイリスク要因を有する方（ハイリスク慢性疾患患者、BMI≧30の方、難病・重大傷病患者を含む）",
+       "✓",
+       "✓ さらに結核、障害、精神疾患、認知症の患者も対象に含まれます"
+      ],
+      [
+       "生後6か月以内の乳児の両親または実際に養育している方",
+       "✓",
+       "✓"
+      ],
+      [
+       "幼稚園および保育施設のスタッフ、家庭内保育従事者（ベビーシッター）",
+       "✓",
+       "✓"
+      ],
+      [
+       "小学生、中学生、高校生、高専の1〜3年生の生徒",
+       "✓",
+       "✗"
+      ],
+      [
+       "家畜・家禽および動物防疫関係従事者",
+       "✓",
+       "✗"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "*2026/11/5より、COVID-19ワクチンの幼児の公費接種対象者は「これまでにCOVID-19ワクチンを一度も接種したことのない生後6か月から6歳未満の幼児（COVID-19ワクチンを1回のみ接種したことのある生後6か月から4歳までの幼児を含む）」に調整されます。前述の「COVID-19ワクチンを1回のみ接種したことのある生後6か月から4歳までの幼児」とは、115年（2026年）10月1日以前にCOVID-19ワクチンを1回のみ接種した生後6か月から4歳までの幼児を指します。"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "2026/11/02より開始の第2段階対象者",
+     "head": [
+      "公費接種対象者のカテゴリー",
+      "インフルエンザワクチン",
+      "COVID-19ワクチン"
+     ],
+     "rows": [
+      [
+       "ハイリスク慢性疾患のない50〜64歳の成人",
+       "✓",
+       "✓"
+      ]
+     ]
+    },
+    {
+     "type": "h",
+     "text": "2027/01/05より開始の高用量インフルエンザワクチンの対象拡大：65歳以上の高齢者"
+    }
+   ],
+   "links": [],
+   "files": [
+    {
+     "text": "2026年公費インフルエンザ・COVID-19ワクチン接種対象者ポスター"
+    }
+   ],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-12-29T04:08:37.719Z"
+  },
+  "ko": {
+   "title": "공費 백신 접종 대상(강화형 인플루엔자 백신 추가)",
+   "blocks": [
+    {
+     "type": "table",
+     "caption": "2026/10/01부터 1단계 대상",
+     "head": [
+      "공費 접종 대상 카테고리",
+      "인플루엔자 백신",
+      "COVID-19 백신"
+     ],
+     "rows": [
+      [
+       "의료 및 보건 방역 관련 종사자",
+       "✓",
+       "✓"
+      ],
+      [
+       "65세 이상 어르신",
+       "✓",
+       "✓"
+      ],
+      [
+       "55-64세 이상 원주민",
+       "✓",
+       "✓"
+      ],
+      [
+       "요양/장기요양(서비스) 등 시설 입소자 및 종사자",
+       "✓",
+       "✓"
+      ],
+      [
+       "생후 6개월 이상 초등학교 입학 전 유아",
+       "✓",
+       "✓ (만 6세 미만 및 COVID-19 백신 미접종자*)"
+      ],
+      [
+       "임산부",
+       "✓",
+       "✓"
+      ],
+      [
+       "생후 6개월 이상 잠재적 질환자/고위험군 (고위험 만성질환자, BMI≧30, 희귀질환 및 중증환자 포함)",
+       "✓",
+       "✓ 결핵, 장애, 정신질환 및 치매 환자 추가 포함"
+      ],
+      [
+       "생후 6개월 이하 영아의 부모 또는 실제 양육자",
+       "✓",
+       "✓"
+      ],
+      [
+       "유치원 및 보육시설 종사자, 가정보육교사(베이비시터)",
+       "✓",
+       "✓"
+      ],
+      [
+       "초·중·고등학교 및 5년제 전문대학 1~3학년 학생",
+       "✓",
+       "✗"
+      ],
+      [
+       "가축 및 동물 방역 종사자",
+       "✓",
+       "✗"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "*2026/11/5부터 COVID-19 백신 유아 공費 접종 대상이 「COVID-19 백신을 접종한 적이 없는 생후 6개월~만 6세 미만 유아(COVID-19 백신을 1회 접종한 적이 있는 생후 6개월~4세 유아 포함)」로 조정되며, 앞서 언급된 「COVID-19 백신을 1회 접종한 적이 있는 생후 6개월~4세 유아」는 115년(2026년) 10월 1일 이전 생후 6개월~4세에 COVID-19 백신을 1회만 접종한 유아를 의미합니다."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "2026/11/02부터 2단계 대상",
+     "head": [
+      "공費 접종 대상 카테고리",
+      "인플루엔자 백신",
+      "COVID-19 백신"
+     ],
+     "rows": [
+      [
+       "50-64세 고위험 만성질환이 없는 성인",
+       "✓",
+       "✓"
+      ]
+     ]
+    },
+    {
+     "type": "h",
+     "text": "2027/01/05부터 강화형 인플루엔자 백신 확대 대상: 65세 이상 어르신"
+    }
+   ],
+   "links": [],
+   "files": [
+    {
+     "text": "2026 공費 인플루엔자·COVID-19 백신 접종 대상 포스터"
+    }
+   ],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-12-29T04:10:21.162Z"
+  },
+  "id": {
+   "title": "Kelompok Sasaran Vaksinasi yang Didanai Pemerintah (Termasuk Vaksin Influenza yang Ditingkatkan yang Baru Ditambahkan)",
+   "blocks": [
+    {
+     "type": "table",
+     "caption": "Kelompok Tahap 1 Mulai 2026/10/01",
+     "head": [
+      "Kategori Sasaran Vaksinasi yang Didanai Pemerintah",
+      "Vaksin Influenza",
+      "Vaksin COVID-19"
+     ],
+     "rows": [
+      [
+       "Tenaga medis dan terkait pencegahan epidemi kesehatan",
+       "✓",
+       "✓"
+      ],
+      [
+       "Lansia berusia 65 tahun ke atas",
+       "✓",
+       "✓"
+      ],
+      [
+       "Penduduk asli berusia 55-64 tahun ke atas",
+       "✓",
+       "✓"
+      ],
+      [
+       "Penghuni dan staf institusi perawatan/perawatan jangka panjang (layanan)",
+       "✓",
+       "✓"
+      ],
+      [
+       "Anak-anak berusia 6 bulan hingga sebelum masuk sekolah dasar",
+       "✓",
+       "✓ (usia di bawah 6 tahun dan belum pernah divaksinasi COVID-19*)"
+      ],
+      [
+       "Ibu hamil",
+       "✓",
+       "✓"
+      ],
+      [
+       "Individu berusia 6 bulan ke atas dengan penyakit mendasari/kelompok risiko tinggi (termasuk pasien penyakit kronis risiko tinggi, BMI≧30, pasien penyakit langka, dan penyakit parah mayor)",
+       "✓",
+       "✓ Termasuk juga pasien tuberkulosis, disabilitas, penyakit mental, dan demensia"
+      ],
+      [
+       "Orang tua atau pengasuh aktual dari bayi berusia di bawah 6 bulan",
+       "✓",
+       "✓"
+      ],
+      [
+       "Staf taman kanak-kanak dan lembaga penitipan anak, serta pengasuh anak di rumah (pengasuh/babysitter)",
+       "✓",
+       "✓"
+      ],
+      [
+       "Siswa sekolah dasar, sekolah menengah pertama, sekolah menengah atas, sekolah kejuruan, dan tahun 1-3 sekolah junior college 5 tahun",
+       "✓",
+       "✗"
+      ],
+      [
+       "Petugas pencegahan epidemi ternak dan hewan",
+       "✓",
+       "✗"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "*Mulai 2026/11/5, kelompok sasaran publik untuk vaksin COVID-19 anak disesuaikan menjadi \"anak berusia 6 bulan hingga di bawah 6 tahun yang belum pernah divaksinasi COVID-19 (termasuk anak berusia 6 bulan hingga 4 tahun yang sebelumnya telah menerima 1 dosis vaksin COVID-19)\". \"Anak berusia 6 bulan hingga 4 tahun yang sebelumnya telah menerima 1 dosis vaksin COVID-19\" yang disebutkan di atas merujuk pada anak berusia 6 bulan hingga 4 tahun yang hanya menerima 1 dosis vaksin COVID-19 sebelum tanggal 115/10/01 (2026/10/01)."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "Kelompok Tahap 2 Mulai 2026/11/02",
+     "head": [
+      "Kategori Sasaran Vaksinasi yang Didanai Pemerintah",
+      "Vaksin Influenza",
+      "Vaksin COVID-19"
+     ],
+     "rows": [
+      [
+       "Orang dewasa berusia 50-64 tahun tanpa penyakit kronis risiko tinggi",
+       "✓",
+       "✓"
+      ]
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Perluasan Kelompok Vaksin Influenza yang Ditingkatkan Mulai 2027/01/05: Lansia Berusia 65 Tahun ke Atas"
+    }
+   ],
+   "links": [],
+   "files": [
+    {
+     "text": "Poster Kelompok Sasaran Vaksinasi Influenza dan COVID-19 yang Didanai Pemerintah 2026"
+    }
+   ],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-12-29T04:10:09.142Z"
+  },
+  "vi": {
+   "title": "Đối tượng tiêm chủng vaccine công quỹ (bổ sung vaccine cúm tăng cường)",
+   "blocks": [
+    {
+     "type": "table",
+     "caption": "Đối tượng giai đoạn 1 từ 2026/10/01",
+     "head": [
+      "Nhóm đối tượng tiêm chủng công quỹ",
+      "Vaccine cúm",
+      "Vaccine COVID-19"
+     ],
+     "rows": [
+      [
+       "Nhân viên y tế và phòng chống dịch bệnh liên quan",
+       "✓",
+       "✓"
+      ],
+      [
+       "Người cao tuổi từ 65 tuổi trở lên",
+       "✓",
+       "✓"
+      ],
+      [
+       "Người dân tộc thiểu số từ 55-64 tuổi trở lên",
+       "✓",
+       "✓"
+      ],
+      [
+       "Người được chăm sóc và nhân viên thuộc các cơ sở dưỡng lão/chăm sóc dài hạn (dịch vụ)",
+       "✓",
+       "✓"
+      ],
+      [
+       "Trẻ em từ đủ 6 tháng tuổi đến trước khi vào tiểu học",
+       "✓",
+       "✓ (Dưới 6 tuổi và chưa từng tiêm vaccine COVID-19*)"
+      ],
+      [
+       "Phụ nữ mang thai",
+       "✓",
+       "✓"
+      ],
+      [
+       "Người từ đủ 6 tháng tuổi trở lên có bệnh lý tiềm ẩn/nhóm nguy cơ cao (bao gồm bệnh nhân mãn tính nguy cơ cao, người có chỉ số BMI≧30, bệnh nhân mắc bệnh hiếm gặp và bệnh trọng)",
+       "✓",
+       "✓ Bổ sung thêm bệnh nhân lao, khuyết tật, bệnh tâm thần và sa sút trí tuệ"
+      ],
+      [
+       "Cha mẹ hoặc người trực tiếp nuôi dưỡng trẻ dưới 6 tháng tuổi",
+       "✓",
+       "✓"
+      ],
+      [
+       "Nhân viên trường mầm non và cơ sở chăm sóc trẻ, nhân viên chăm sóc tại nhà (bảo mẫu)",
+       "✓",
+       "✓"
+      ],
+      [
+       "Học sinh tiểu học, trung học cơ sở, trung học phổ thông, dạy nghề, và từ năm 1 đến năm 3 hệ 5 năm",
+       "✓",
+       "✗"
+      ],
+      [
+       "Nhân viên phòng chống dịch bệnh động vật và gia súc",
+       "✓",
+       "✗"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "*Từ ngày 2026/11/5, đối tượng tiêm chủng vaccine COVID-19 công quỹ cho trẻ nhỏ được điều chỉnh thành \"trẻ từ đủ 6 tháng đến dưới 6 tuổi chưa từng tiêm vaccine COVID-19 (bao gồm trẻ từ đủ 6 tháng đến 4 tuổi đã từng tiêm 1 liều vaccine COVID-19)\". \"Trẻ từ đủ 6 tháng đến 4 tuổi đã từng tiêm 1 liều vaccine COVID-19\" nói trên có nghĩa là trẻ từ đủ 6 tháng đến 4 tuổi trước ngày 115 (2026)/10/01 chỉ tiêm duy nhất 1 liều vaccine COVID-19."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "Đối tượng giai đoạn 2 từ 2026/11/02",
+     "head": [
+      "Nhóm đối tượng tiêm chủng công quỹ",
+      "Vaccine cúm",
+      "Vaccine COVID-19"
+     ],
+     "rows": [
+      [
+       "Người lớn từ 50-64 tuổi không có bệnh mãn tính nguy cơ cao",
+       "✓",
+       "✓"
+      ]
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Mở rộng đối tượng vaccine cúm tăng cường từ ngày 2027/01/05: Người cao tuổi từ 65 tuổi trở lên"
+    }
+   ],
+   "links": [],
+   "files": [
+    {
+     "text": "Áp phích đối tượng tiêm chủng vaccine cúm và COVID-19 công quỹ năm 2026"
+    }
+   ],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-12-29T04:10:22.853Z"
+  },
+  "th": {
+   "title": "公費疫苗接種對象(新增加強型流感疫苗)",
+   "blocks": [
+    {
+     "type": "table",
+     "caption": "2026/10/01起 第一階段對象",
+     "head": [
+      "公費接種對象類別",
+      "流感疫苗",
+      "新冠疫苗"
+     ],
+     "rows": [
+      [
+       "醫事及衛生防疫相關人員",
+       "✓",
+       "✓"
+      ],
+      [
+       "65歲以上長者",
+       "✓",
+       "✓"
+      ],
+      [
+       "55-64歲以上原住民",
+       "✓",
+       "✓"
+      ],
+      [
+       "安養/長期照顧（服務）等機構之受照顧者及其所屬工作人員",
+       "✓",
+       "✓"
+      ],
+      [
+       "滿6個月以上至國小入學前幼兒",
+       "✓",
+       "✓ (未滿6歲且從未接種新冠疫苗*)"
+      ],
+      [
+       "孕婦",
+       "✓",
+       "✓"
+      ],
+      [
+       "滿6個月以上具有潛在疾病者/高風險對象 （含高風險慢性病人、BMI≧30者、罕病及重大傷病患者）",
+       "✓",
+       "✓ 另納入結核病、失能、精神疾病及失智症患者"
+      ],
+      [
+       "6個月內嬰兒之雙親或實際撫養者",
+       "✓",
+       "✓"
+      ],
+      [
+       "幼兒園及托育機構工作人員、居家托育人員(保母)",
+       "✓",
+       "✓"
+      ],
+      [
+       "國小、國中、高中、高職、五專一至三年級學生",
+       "✓",
+       "✗"
+      ],
+      [
+       "禽畜及動物防疫人員",
+       "✓",
+       "✗"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "*自2026/11/5起，新冠疫苗幼兒公費接種對象調整為「從未接種新冠疫苗之滿6個月至未滿6歲幼兒(包含曾接種1劑新冠疫苗之滿6個月至4歲幼兒)」，前述「曾接種1劑新冠疫苗之滿6個月至4歲幼兒」，係指滿6個月至4歲幼兒於115年10月1日前僅接種過1劑新冠疫苗。"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "2026/11/02起 第二階段對象",
+     "head": [
+      "公費接種對象類別",
+      "流感疫苗",
+      "新冠疫苗"
+     ],
+     "rows": [
+      [
+       "50-64歲無高風險慢性病成人",
+       "✓",
+       "✓"
+      ]
+     ]
+    },
+    {
+     "type": "h",
+     "text": "2027/01/05起 加強型流感疫苗擴大對象：65歲以上長者"
+    }
+   ],
+   "links": [],
+   "files": [
+    {
+     "text": "2026公費流感新冠疫苗接種對象海報"
+    }
+   ],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-12-29T04:10:41.648Z"
+  },
+  "tl": {
+   "title": "Mga Kwalipikadong Grupo para sa Pampublikong Bakuna (Idinagdag ang Pinahusay na Bakuna sa Flu)",
+   "blocks": [
+    {
+     "type": "table",
+     "caption": "Mga Unang Yugto ng Grupo Simula 2026/10/01",
+     "head": [
+      "Kategorya ng Pampublikong Bakuna",
+      "Flu Vaccine",
+      "COVID-19 Vaccine"
+     ],
+     "rows": [
+      [
+       "Mga tauhan na may kaugnayan sa medikal at pampublikong kalusugan",
+       "✓",
+       "✓"
+      ],
+      [
+       "Mga nakatatandang 65 taong gulang pataas",
+       "✓",
+       "✓"
+      ],
+      [
+       "Mga katutubo na may edad 55-64",
+       "✓",
+       "✓"
+      ],
+      [
+       "Mga inaalagaan at kaugnay na manggagawa sa mga institusyon ng pangangalaga/matagalang pangangalaga (serbisyo)",
+       "✓",
+       "✓"
+      ],
+      [
+       "Mga bata mula 6 na buwang gulang hanggang bago pumasok sa elementarya",
+       "✓",
+       "✓ (Wala pang 6 na taong gulang at hindi pa kailanman nabakunahan ng COVID-19 vaccine*)"
+      ],
+      [
+       "Mga buntis",
+       "✓",
+       "✓"
+      ],
+      [
+       "Mga indibidwal na may edad 6 na buwang gulang pataas na may mga potensyal na sakit / high-risk na grupo (kabilang ang mga may high-risk na talamak na sakit, BMI≧30, bihirang sakit, at malubhang karamdaman)",
+       "✓",
+       "✓ Kasama na rin ang mga pasyente na may tuberculosis, kapansanan, sakit sa pag-iisip, at dementia"
+      ],
+      [
+       "Mga magulang o aktwal na tagapag-alaga ng mga sanggol na wala pang 6 na buwang gulang",
+       "✓",
+       "✓"
+      ],
+      [
+       "Mga tauhan sa kindergarten at childcare institution, pati na rin ang mga home-based childcare worker (mga babysitter)",
+       "✓",
+       "✓"
+      ],
+      [
+       "Mga mag-aaral sa elementarya, junior high school, senior high school, vocational school, at unang hanggang ikatlong taon ng limang taong junior college",
+       "✓",
+       "✗"
+      ],
+      [
+       "Mga tauhan sa pag-aalaga ng hayop at ibon at pag-iwas sa sakit ng hayop",
+       "✓",
+       "✗"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "*Simula 2026/11/5, ang pampublikong bakuna sa COVID-19 para sa mga paslit ay iaangkop sa \"mga batang may edad 6 na buwang gulang hanggang wala pang 6 na taong gulang na hindi pa kailanman nabakunahan ng COVID-19 vaccine (kabilang ang mga batang may edad 6 na buwang gulang hanggang 4 na taong gulang na nakatanggap ng 1 dosis ng COVID-19 vaccine)\". Ang nabanggit na \"mga batang may edad 6 na buwang gulang hanggang 4 na taong gulang na nakatanggap ng 1 dosis ng COVID-19 vaccine\" ay tumutukoy sa mga batang may edad 6 na buwang gulang hanggang 4 na taong gulang na nakatanggap lamang ng 1 dosis ng COVID-19 vaccine bago ang 2026/10/01 (115)."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "Mga Pangalawang Yugto ng Grupo Simula 2026/11/02",
+     "head": [
+      "Kategorya ng Pampublikong Bakuna",
+      "Flu Vaccine",
+      "COVID-19 Vaccine"
+     ],
+     "rows": [
+      [
+       "Mga nasa hustong gulang na may edad 50-64 na walang high-risk na talamak na sakit",
+       "✓",
+       "✓"
+      ]
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Simula 2027/01/05 Pinalawak na Grupo para sa Pinahusay na Bakuna sa Flu: Mga nakatatandang 65 taong gulang pataas"
+    }
+   ],
+   "links": [],
+   "files": [
+    {
+     "text": "Poster para sa 2026 Pampublikong Bakuna sa Flu at COVID-19"
+    }
+   ],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-12-29T04:12:02.897Z"
+  }
+ },
+ "sha256:45037d4f9686f8b77107cda85bb3d717578a13edb776f38d8b203d603db16061": {
+  "en": {
+   "title": "Other health education resources",
+   "blocks": [],
+   "links": [
+    {
+     "text": "Video: Taiwan Academy of Family Physicians, with Director-General Lo Yi-chun: getting flu and COVID-19 vaccines together can effectively lower the risk of severe lung complications, heart attack and stroke"
+    },
+    {
+     "text": "Video: Taiwan Academy of Family Physicians, experts on COVID-19 vaccination myths"
+    }
+   ],
+   "files": [],
+   "source": "manual",
+   "at": "2026-09-29T05:42:25.034Z"
+  },
+  "ja": {
+   "title": "その他の健康教育・啓発資料",
+   "blocks": [],
+   "links": [
+    {
+     "text": "動画：台湾家庭医学医学会：羅一鈞署長「インフルエンザと新型コロナのワクチンを同時に接種すると、肺の重症化、心筋梗塞、脳卒中のリスクを効果的に下げられます」"
+    },
+    {
+     "text": "動画：台湾家庭医学医学会：新型コロナワクチン接種の誤解 専門家編"
+    }
+   ],
+   "files": [],
+   "source": "manual",
+   "at": "2026-09-29T05:42:25.125Z"
+  },
+  "ko": {
+   "title": "기타 보건 교육 홍보 자료",
+   "blocks": [],
+   "links": [
+    {
+     "text": "동영상: 대만가정의학회 — 뤄이쥔(羅一鈞) 서장: 독감과 COVID-19 백신을 함께 맞으면 폐 합병증 중증, 심근경색, 뇌졸중 위험을 효과적으로 낮출 수 있습니다"
+    },
+    {
+     "text": "동영상: 대만가정의학회 — COVID-19 백신 접종 오해 바로잡기 전문가 편"
+    }
+   ],
+   "files": [],
+   "source": "manual",
+   "at": "2026-09-29T05:42:25.218Z"
+  },
+  "id": {
+   "title": "Sumber edukasi kesehatan lainnya",
+   "blocks": [],
+   "links": [
+    {
+     "text": "Video: Taiwan Academy of Family Medicine, Dirjen Lo Yi-chun: Vaksin flu dan COVID-19 sekaligus dapat menurunkan risiko komplikasi berat paru, serangan jantung, dan stroke"
+    },
+    {
+     "text": "Video: Taiwan Academy of Family Medicine, pakar meluruskan mitos vaksin COVID-19"
+    }
+   ],
+   "files": [],
+   "source": "manual",
+   "at": "2026-09-29T05:42:25.312Z"
+  },
+  "vi": {
+   "title": "Các tài liệu giáo dục sức khỏe khác",
+   "blocks": [],
+   "links": [
+    {
+     "text": "Video: Hội Y học Gia đình Đài Loan – Cục trưởng La Nhất Quân (羅一鈞): tiêm đồng thời vắc-xin cúm và COVID-19 giúp giảm hiệu quả nguy cơ biến chứng nặng ở phổi, nhồi máu cơ tim và đột quỵ"
+    },
+    {
+     "text": "Video: Hội Y học Gia đình Đài Loan – Chuyên gia giải đáp các lầm tưởng về tiêm vắc-xin COVID-19"
+    }
+   ],
+   "files": [],
+   "source": "manual",
+   "at": "2026-09-29T05:42:25.414Z"
+  },
+  "th": {
+   "title": "สื่อให้ความรู้และส่งเสริมสุขภาพอื่น ๆ",
+   "blocks": [],
+   "links": [
+    {
+     "text": "วิดีโอสั้น: สมาคมเวชศาสตร์ครอบครัวแห่งไต้หวัน — ผู้อำนวยการใหญ่ 羅一鈞: ฉีดวัคซีนไข้หวัดใหญ่และโควิด-19 พร้อมกัน ช่วยลดความเสี่ยงปอดอักเสบรุนแรง กล้ามเนื้อหัวใจตาย และโรคหลอดเลือดสมองได้อย่างมีประสิทธิภาพ"
+    },
+    {
+     "text": "วิดีโอสั้น: สมาคมเวชศาสตร์ครอบครัวแห่งไต้หวัน — ผู้เชี่ยวชาญไขความเชื่อผิด ๆ เรื่องการฉีดวัคซีนโควิด-19"
+    }
+   ],
+   "files": [],
+   "source": "manual",
+   "at": "2026-09-29T05:42:25.502Z"
+  },
+  "tl": {
+   "title": "Iba pang materyales sa edukasyong pangkalusugan",
+   "blocks": [],
+   "links": [
+    {
+     "text": "Video: Taiwan Academy of Family Physicians – Director-General Lo I-Chun: Ang sabay na pagbabakuna laban sa trangkaso at COVID-19 ay epektibong nagpapababa ng panganib ng malubhang komplikasyon sa baga, atake sa puso at stroke"
+    },
+    {
+     "text": "Video: Taiwan Academy of Family Physicians – Mga eksperto: Mga maling paniniwala tungkol sa bakuna sa COVID-19"
+    }
+   ],
+   "files": [],
+   "source": "manual",
+   "at": "2026-09-29T05:42:25.595Z"
+  }
+ },
+ "sha256:4832685928d78d99402d6c05cd20d8085aa1efbbd6511ab2a511d0ed7de08821": {
+  "en": {
+   "title": "Want to know more about severe complications of flu and COVID-19?",
+   "blocks": [],
+   "links": [
+    {
+     "text": "COVID-19 severe complications page"
+    },
+    {
+     "text": "Influenza severe complications page"
+    }
+   ],
+   "files": [],
+   "source": "manual",
+   "at": "2026-09-29T05:42:25.034Z"
+  },
+  "ja": {
+   "title": "インフルエンザと新型コロナの重症化・防疫情報をもっと知る",
+   "blocks": [],
+   "links": [
+    {
+     "text": "新型コロナ重症化特設ページ"
+    },
+    {
+     "text": "インフルエンザ重症化特設ページ"
+    }
+   ],
+   "files": [],
+   "source": "manual",
+   "at": "2026-09-29T05:42:25.125Z"
+  },
+  "ko": {
+   "title": "독감·COVID-19 합병증 중증 방역 정보 더 알아보기",
+   "blocks": [],
+   "links": [
+    {
+     "text": "COVID-19 합병증 중증 안내"
+    },
+    {
+     "text": "독감 합병증 중증 안내"
+    }
+   ],
+   "files": [],
+   "source": "manual",
+   "at": "2026-09-29T05:42:25.218Z"
+  },
+  "id": {
+   "title": "Ingin tahu lebih banyak tentang pencegahan komplikasi berat flu dan COVID-19",
+   "blocks": [],
+   "links": [
+    {
+     "text": "Halaman khusus komplikasi berat COVID-19"
+    },
+    {
+     "text": "Halaman khusus komplikasi berat influenza"
+    }
+   ],
+   "files": [],
+   "source": "manual",
+   "at": "2026-09-29T05:42:25.312Z"
+  },
+  "vi": {
+   "title": "Tìm hiểu thêm về thông tin phòng chống biến chứng nặng của cúm và COVID-19",
+   "blocks": [],
+   "links": [
+    {
+     "text": "Chuyên trang về COVID-19 biến chứng nặng"
+    },
+    {
+     "text": "Chuyên trang về cúm biến chứng nặng"
+    }
+   ],
+   "files": [],
+   "source": "manual",
+   "at": "2026-09-29T05:42:25.414Z"
+  },
+  "th": {
+   "title": "ต้องการทราบข้อมูลการป้องกันภาวะแทรกซ้อนรุนแรงจากไข้หวัดใหญ่และโควิด-19 เพิ่มเติม",
+   "blocks": [],
+   "links": [
+    {
+     "text": "ศูนย์ข้อมูลภาวะแทรกซ้อนรุนแรงจากโควิด-19"
+    },
+    {
+     "text": "ศูนย์ข้อมูลภาวะแทรกซ้อนรุนแรงจากไข้หวัดใหญ่"
+    }
+   ],
+   "files": [],
+   "source": "manual",
+   "at": "2026-09-29T05:42:25.502Z"
+  },
+  "tl": {
+   "title": "Alamin ang higit pa tungkol sa pag-iwas sa malubhang komplikasyon ng trangkaso at COVID-19",
+   "blocks": [],
+   "links": [
+    {
+     "text": "Pahina tungkol sa malubhang komplikasyon ng COVID-19"
+    },
+    {
+     "text": "Pahina tungkol sa malubhang komplikasyon ng trangkaso"
+    }
+   ],
+   "files": [],
+   "source": "manual",
+   "at": "2026-09-29T05:42:25.595Z"
+  }
+ },
+ "sha256:5954a22d10f4cb1b31f178cd222d154693909193084d154c76c5140b96a58b1e": {
+  "en": {
+   "title": "Where to get publicly funded influenza (including enhanced influenza vaccine) / COVID-19 vaccines?",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "(Information is subject to announcements by local health bureaus, contracted clinics, and hypermarkets, and is updated continuously)"
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "▲"
+      },
+      {
+       "text": "Influenza, COVID-19, Pneumococcal Vaccines and Antivirals Map"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "1. Citizens are advised to make an appointment with a nearby contracted clinic or call ahead to confirm vaccine availability before visiting to avoid long waits or wasted trips."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "2. Clinic operation hours are sourced from the National Health Insurance Administration and are for reference only. Clinic hours may change unexpectedly, so it is recommended to call the clinic to confirm before getting vaccinated."
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "text": "[Publicly Funded Influenza Vaccine] Contracted clinics and clinic hours by county and city"
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "Taipei City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "New Taipei City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Keelung City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Yilan County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Taoyuan City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Hsinchu City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Hsinchu County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Miaoli County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Taichung City"
+      },
+      {
+       "text": "、Changhua County、"
+      },
+      {
+       "text": "Nantou County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Yunlin County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Chiayi City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Chiayi County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Tainan City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Hualien County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Taitung County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Kaohsiung City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Pingtung County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Penghu County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Lienchiang County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Kinmen County"
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "text": "[Publicly Funded Enhanced Influenza Vaccine] Contracted clinics and clinic hours by county and city"
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "Taipei City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "New Taipei City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Keelung City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Yilan County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Taoyuan City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Hsinchu City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Hsinchu County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Miaoli County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Taichung City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Changhua County"
+      },
+      {
+       "text": "、Nantou County、"
+      },
+      {
+       "text": "Yunlin County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Chiayi City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Chiayi County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Tainan City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Hualien County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Taitung County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Kaohsiung City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Pingtung County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Penghu County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Lienchiang County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Kinmen County"
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "text": "[Publicly Funded COVID-19 Vaccine] Contracted clinics and clinic hours by county and city"
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "Taipei City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "New Taipei City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Keelung City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Yilan County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Lienchiang County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Kinmen County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Taoyuan City"
+      },
+      {
+       "text": "、Hsinchu City、"
+      },
+      {
+       "text": "Hsinchu County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Miaoli County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Taichung City (Adults"
+      },
+      {
+       "text": ")"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Taichung City (Toddlers)"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Changhua County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Nantou County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Yunlin County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Chiayi City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Chiayi County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Tainan City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Kaohsiung City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Pingtung County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Penghu County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Hualien County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Taitung County"
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "text": "[From 2026/11/02 Phase 2 Target Groups Hypermarket Vaccination Stations] (This service has ended)"
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "▲PX Mart, Mega PX Mart Vaccination Stations Search"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "▲Wan Chia Fu, Le Jia Kang Vaccination Stations Search"
+      }
+     ]
+    }
+   ],
+   "links": [],
+   "files": [],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2027-01-01T02:28:59.071Z"
+  },
+  "ja": {
+   "title": "哪裡可以接種公費流感(含加強型流感疫苗) / 新冠疫苗?",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "【資訊依各縣市衛生局、合約院所、量販店公告為準，持續更新】"
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "▲"
+      },
+      {
+       "text": "流感新冠肺鏈疫苗及流感藥劑地圖"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "1.建議民眾在接種公費流感或新冠疫苗前，可先向鄰近合約院所預約，或先電話詢問，並確認有無疫苗後再前往，以免久候或白跑一趟。"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "2.醫療院所開診資訊來源為中央健康保險署，僅供參考，看診時段可能臨時異動，建議接種前電洽院所確認。"
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "text": "【公費流感疫苗】各縣市合約院所及看診時間查詢"
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "臺北市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "新北市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "基隆市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "宜蘭縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "桃園市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "新竹市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "新竹縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "苗栗縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "臺中市"
+      },
+      {
+       "text": "、彰化縣、"
+      },
+      {
+       "text": "南投縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "雲林縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "嘉義市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "嘉義縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "臺南市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "花蓮縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "臺東縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "高雄市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "屏東縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "澎湖縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "連江縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "金門縣"
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "text": "【公費加強型流感疫苗】各縣市合約院所及看診時間查詢"
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "臺北市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "新北市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "基隆市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "宜蘭縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "桃園市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "新竹市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "新竹縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "苗栗縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "臺中市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "彰化縣"
+      },
+      {
+       "text": "、南投縣、"
+      },
+      {
+       "text": "雲林縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "嘉義市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "嘉義縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "臺南市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "花蓮縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "臺東縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "高雄市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "屏東縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "澎湖縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "連江縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "金門縣"
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "text": "【公費新冠疫苗】各縣市合約院所及看診時間查詢"
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "臺北市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "新北市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "基隆市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "宜蘭縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "連江縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "金門縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "桃園市"
+      },
+      {
+       "text": "、新竹市、"
+      },
+      {
+       "text": "新竹縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "苗栗縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "臺中市(成人"
+      },
+      {
+       "text": ")"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "臺中市(幼兒)"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "彰化縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "南投縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "雲林縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "嘉義市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "嘉義縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "台南市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "高雄市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "屏東縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "澎湖縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "花蓮縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "台東縣"
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "text": "【2026/11/02起 第二階段對象量販店接種站】(該服務已截止)"
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "▲全聯、大全聯接種站查詢"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "▲萬家福、樂家康接種站查詢"
+      }
+     ]
+    }
+   ],
+   "links": [],
+   "files": [],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-12-31T02:11:51.763Z"
+  },
+  "id": {
+   "title": "哪裡可以接種公費流感(含加強型流感疫苗) / 新冠疫苗?",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "【資訊依各縣市衛生局、合約院所、量販店公告為準，持續更新】"
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "▲"
+      },
+      {
+       "text": "流感新冠肺鏈疫苗及流感藥劑地圖"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "1.建議民眾在接種公費流感或新冠疫苗前，可先向鄰近合約院所預約，或先電話詢問，並確認有無疫苗後再前往，以免久候或白跑一趟。"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "2.醫療院所開診資訊來源為中央健康保險署，僅供參考，看診時段可能臨時異動，建議接種前電洽院所確認。"
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "text": "【公費流感疫苗】各縣市合約院所及看診時間查詢"
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "臺北市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "新北市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "基隆市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "宜蘭縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "桃園市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "新竹市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "新竹縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "苗栗縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "臺中市"
+      },
+      {
+       "text": "、彰化縣、"
+      },
+      {
+       "text": "南投縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "雲林縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "嘉義市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "嘉義縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "臺南市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "花蓮縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "臺東縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "高雄市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "屏東縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "澎湖縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "連江縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "金門縣"
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "text": "【公費加強型流感疫苗】各縣市合約院所及看診時間查詢"
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "臺北市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "新北市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "基隆市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "宜蘭縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "桃園市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "新竹市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "新竹縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "苗栗縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "臺中市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "彰化縣"
+      },
+      {
+       "text": "、南投縣、"
+      },
+      {
+       "text": "雲林縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "嘉義市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "嘉義縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "臺南市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "花蓮縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "臺東縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "高雄市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "屏東縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "澎湖縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "連江縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "金門縣"
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "text": "【公費新冠疫苗】各縣市合約院所及看診時間查詢"
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "臺北市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "新北市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "基隆市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "宜蘭縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "連江縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "金門縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "桃園市"
+      },
+      {
+       "text": "、新竹市、"
+      },
+      {
+       "text": "新竹縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "苗栗縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "臺中市(成人"
+      },
+      {
+       "text": ")"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "臺中市(幼兒)"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "彰化縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "南投縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "雲林縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "嘉義市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "嘉義縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "台南市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "高雄市"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "屏東縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "澎湖縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "花蓮縣"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "台東縣"
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "text": "【2026/11/02起 第二階段對象量販店接種站】(該服務已截止)"
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "▲全聯、大全聯接種站查詢"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "▲萬家福、樂家康接種站查詢"
+      }
+     ]
+    }
+   ],
+   "links": [],
+   "files": [],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-12-31T02:11:55.803Z"
+  },
+  "tl": {
+   "title": "Saan maaaring magbakuna para sa publicly funded na influenza (kabilang ang enhanced influenza vaccine) / COVID-19 vaccine?",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "【Ang impormasyon ay batay sa mga anunsyo ng mga local health bureau ng bawat lungsod at county, mga contracted clinic, at mga hypermarket, at patuloy na ina-update】"
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "▲"
+      },
+      {
+       "text": "Mapa ng influenza, COVID-19, pneumococcal vaccines at mga flu antiviral"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "1. Iminumungkahi na bago magbakuna ng publicly funded na influenza o COVID-19 vaccine, maaaring munang mag-appointment sa malapit na contracted clinic o tumawag muna upang mag-inquire, at kumpirmahin kung mayroon pang bakuna bago pumunta, upang maiwasan ang matagal na paghintay o ang pagpunta nang walang mapala."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "2. Ang pinagmulan ng impormasyon sa oras ng open clinic ng mga medikal na institusyon ay mula sa National Health Insurance Administration at para sa sanggunian lamang. Ang mga oras ng consultation ay maaaring magbago nang biglaan, kaya iminumungkahi na tawagan muna ang clinic upang kumpirmahin bago magbakuna."
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "text": "【Publicly Funded Influenza Vaccine】Paghanap sa mga contracted clinic at oras ng consultation ng bawat lungsod at county"
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "Taipei City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "New Taipei City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Keelung City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Yilan County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Taoyuan City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Hsinchu City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Hsinchu County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Miaoli County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Taichung City"
+      },
+      {
+       "text": "、彰化縣、"
+      },
+      {
+       "text": "Nantou County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Yunlin County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Chiayi City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Chiayi County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Tainan City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Hualien County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Taitung County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Kaohsiung City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Pingtung County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Penghu County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Lienchiang County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Kinmen County"
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "text": "【Publicly Funded Enhanced Influenza Vaccine】Paghanap sa mga contracted clinic at oras ng consultation ng bawat lungsod at county"
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "Taipei City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "New Taipei City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Keelung City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Yilan County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Taoyuan City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Hsinchu City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Hsinchu County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Miaoli County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Taichung City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Changhua County"
+      },
+      {
+       "text": "、Nantou County、"
+      },
+      {
+       "text": "Yunlin County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Chiayi City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Chiayi County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Tainan City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Hualien County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Taitung County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Kaohsiung City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Pingtung County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Penghu County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Lienchiang County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Kinmen County"
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "text": "【Publicly Funded COVID-19 Vaccine】Paghanap sa mga contracted clinic at oras ng consultation ng bawat lungsod at county"
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "Taipei City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "New Taipei City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Keelung City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Yilan County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Lienchiang County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Kinmen County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Taoyuan City"
+      },
+      {
+       "text": "、Hsinchu City、"
+      },
+      {
+       "text": "Hsinchu County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Miaoli County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Taichung City (mga adult"
+      },
+      {
+       "text": ")"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Taichung City (mga bata)"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Changhua County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Nantou County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Yunlin County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Chiayi City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Chiayi County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Tainan City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Kaohsiung City"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Pingtung County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Penghu County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Hualien County"
+      },
+      {
+       "text": "、"
+      },
+      {
+       "text": "Taitung County"
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "text": "【Mula 2026/11/02 Mga Istasyon ng Pagbabakuna sa Hypermarket para sa Ikalawang Yugto ng mga Target na Grupo】(Ang serbisyong ito ay sarado na)"
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "▲Paghanap sa mga istasyon ng pagbabakuna ng PX Mart, Da-PX Mart"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "▲Paghanap sa mga istasyon ng pagbabakuna ng Wansefu, Lejiakang"
+      }
+     ]
+    }
+   ],
+   "links": [],
+   "files": [],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-12-31T02:12:14.137Z"
+  }
+ },
+ "sha256:599e0cb7ed5c361d32a4dc4ae845d76bed63c026a5b437ea048e3cbca4ffd550": {
+  "en": {
+   "title": "Frequently asked questions",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "Seasonal flu vaccine Q&A"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "COVID-19 vaccine Q&A"
+      }
+     ]
+    }
+   ],
+   "links": [],
+   "files": [],
+   "source": "manual",
+   "at": "2026-09-29T05:42:25.034Z"
+  },
+  "ja": {
+   "title": "よくある質問",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "季節性インフルエンザワクチンQ&A"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "新型コロナワクチンQ&A"
+      }
+     ]
+    }
+   ],
+   "links": [],
+   "files": [],
+   "source": "manual",
+   "at": "2026-09-29T05:42:25.125Z"
+  },
+  "ko": {
+   "title": "자주 묻는 질문",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "계절 독감 백신 Q&A"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "COVID-19 백신 Q&A"
+      }
+     ]
+    }
+   ],
+   "links": [],
+   "files": [],
+   "source": "manual",
+   "at": "2026-09-29T05:42:25.218Z"
+  },
+  "id": {
+   "title": "Pertanyaan yang sering diajukan",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "Tanya jawab vaksin flu musiman"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "Tanya jawab vaksin COVID-19"
+      }
+     ]
+    }
+   ],
+   "links": [],
+   "files": [],
+   "source": "manual",
+   "at": "2026-09-29T05:42:25.312Z"
+  },
+  "vi": {
+   "title": "Câu hỏi thường gặp",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "Hỏi đáp về vắc-xin cúm mùa"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "Hỏi đáp về vắc-xin COVID-19"
+      }
+     ]
+    }
+   ],
+   "links": [],
+   "files": [],
+   "source": "manual",
+   "at": "2026-09-29T05:42:25.414Z"
+  },
+  "th": {
+   "title": "คำถามที่พบบ่อย",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "ถาม-ตอบเรื่องวัคซีนไข้หวัดใหญ่ตามฤดูกาล"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "ถาม-ตอบเรื่องวัคซีนโควิด-19"
+      }
+     ]
+    }
+   ],
+   "links": [],
+   "files": [],
+   "source": "manual",
+   "at": "2026-09-29T05:42:25.502Z"
+  },
+  "tl": {
+   "title": "Mga madalas itanong ng publiko",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "Q&A tungkol sa seasonal flu vaccine"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "Q&A tungkol sa bakuna sa COVID-19"
+      }
+     ]
+    }
+   ],
+   "links": [],
+   "files": [],
+   "source": "manual",
+   "at": "2026-09-29T05:42:25.595Z"
+  }
+ },
+ "sha256:6e4637228d3b6d6a83da56fa18f1e8d3dafe8321b5051cd7b625cea9af46f5aa": {
+  "en": {
+   "title": "Precautions for Vaccination",
+   "blocks": [],
+   "links": [],
+   "files": [
+    {
+     "text": "Publicly Funded Influenza Vaccine Vaccination Notice (Community Edition)"
+    },
+    {
+     "text": "Moderna XFG COVID-19 Vaccine Vaccination Notice, Assessment and Consent Form_Chinese_1150707"
+    },
+    {
+     "text": "Moderna XFG COVID-19 Vaccine Vaccination Notice, Assessment and Consent Form_English_1150707"
+    },
+    {
+     "text": "Novavax (Nuvaxovid) XFG COVID-19 Vaccine Vaccination Notice, Assessment and Consent Form_Chinese_1150707"
+    },
+    {
+     "text": "Novavax (Nuvaxovid) XFG COVID-19 Vaccine Vaccination Notice, Assessment and Consent Form_English_1150707"
+    }
+   ],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-10-15T00:18:14.734Z"
+  },
+  "ja": {
+   "title": "ワクチン接種時の注意事項",
+   "blocks": [],
+   "links": [],
+   "files": [
+    {
+     "text": "公費インフルエンザワクチン接種の手引き（地域版）"
+    },
+    {
+     "text": "モデルナ XFG COVID-19ワクチン接種の手引きおよび接種評価・同意書_中国語版_1150707"
+    },
+    {
+     "text": "モデルナ XFG COVID-19ワクチン接種の手引きおよび接種評価・同意書_英語版_1150707"
+    },
+    {
+     "text": "Novavax(Nuvaxovid) XFG COVID-19ワクチン接種の手引きおよび接種評価・同意書_中国語版_1150707"
+    },
+    {
+     "text": "Novavax(Nuvaxovid) XFG COVID-19ワクチン接種の手引きおよび接種評価・同意書_英語版_1150707"
+    }
+   ],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-10-15T00:18:14.547Z"
+  },
+  "ko": {
+   "title": "백신 접종 주의사항",
+   "blocks": [],
+   "links": [],
+   "files": [
+    {
+     "text": "공공 지원 인플루엔자 백신 접종 안내(지역사회용)"
+    },
+    {
+     "text": "모더나 XFG COVID-19 백신 접종 안내 및 접종 평가·동의서_중문판_1150707"
+    },
+    {
+     "text": "모더나 XFG COVID-19 백신 접종 안내 및 접종 평가·동의서_영문판_1150707"
+    },
+    {
+     "text": "Novavax(Nuvaxovid) XFG COVID-19 백신 접종 안내 및 접종 평가·동의서_중문판_1150707"
+    },
+    {
+     "text": "Novavax(Nuvaxovid) XFG COVID-19 백신 접종 안내 및 접종 평가·동의서_영문판_1150707"
+    }
+   ],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-10-15T00:18:14.476Z"
+  },
+  "id": {
+   "title": "Catatan Pengingat Vaksinasi",
+   "blocks": [],
+   "links": [],
+   "files": [
+    {
+     "text": "Panduan Vaksinasi Influenza yang Didanai Pemerintah (Versi Komunitas)"
+    },
+    {
+     "text": "Panduan Vaksinasi, Lembar Penilaian, dan Persetujuan Vaksin COVID-19 Moderna XFG_Bahasa Mandarin_1150707"
+    },
+    {
+     "text": "Panduan Vaksinasi, Lembar Penilaian, dan Persetujuan Vaksin COVID-19 Moderna XFG_Bahasa Inggris_1150707"
+    },
+    {
+     "text": "Panduan Vaksinasi, Lembar Penilaian, dan Persetujuan Vaksin COVID-19 Novavax (Nuvaxovid) XFG_Bahasa Mandarin_1150707"
+    },
+    {
+     "text": "Panduan Vaksinasi, Lembar Penilaian, dan Persetujuan Vaksin COVID-19 Novavax (Nuvaxovid) XFG_Bahasa Inggris_1150707"
+    }
+   ],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-10-15T00:18:15.467Z"
+  },
+  "vi": {
+   "title": "Lưu ý khi tiêm chủng vaccine",
+   "blocks": [],
+   "links": [],
+   "files": [
+    {
+     "text": "Hướng dẫn tiêm chủng vaccine cúm công công (Bản cộng đồng)"
+    },
+    {
+     "text": "Hướng dẫn tiêm chủng, đánh giá tiêm chủng và biểu mẫu đồng ý tiêm vaccine COVID-19 Moderna XFG_Bản tiếng Trung_1150707"
+    },
+    {
+     "text": "Hướng dẫn tiêm chủng, đánh giá tiêm chủng và biểu mẫu đồng ý tiêm vaccine COVID-19 Moderna XFG_Bản tiếng Anh_1150707"
+    },
+    {
+     "text": "Hướng dẫn tiêm chủng, đánh giá tiêm chủng và biểu mẫu đồng ý tiêm vaccine COVID-19 Novavax (Nuvaxovid) XFG_Bản tiếng Trung_1150707"
+    },
+    {
+     "text": "Hướng dẫn tiêm chủng, đánh giá tiêm chủng và biểu mẫu đồng ý tiêm vaccine COVID-19 Novavax (Nuvaxovid) XFG_Bản tiếng Anh_1150707"
+    }
+   ],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-10-15T00:18:25.614Z"
+  },
+  "th": {
+   "title": "ข้อควรระวังในการฉีดวัคซีน",
+   "blocks": [],
+   "links": [],
+   "files": [
+    {
+     "text": "ข้อควรระวังในการฉีดวัคซีนไข้หวัดใหญ่ที่ได้รับทุนสนับสนุนจากรัฐบาล (ฉบับชุมชน)"
+    },
+    {
+     "text": "คู่มือการฉีดวัคซีน COVID-19 ของ Moderna XFG การประเมินการฉีด และใบแสดงความจำนง_ฉบับภาษาจีน_1150707"
+    },
+    {
+     "text": "คู่มือการฉีดวัคซีน COVID-19 ของ Moderna XFG การประเมินการฉีด และใบแสดงความจำนง_ฉบับภาษาอังกฤษ_1150707"
+    },
+    {
+     "text": "คู่มือการฉีดวัคซีน COVID-19 ของ Novavax (Nuvaxovid) XFG การประเมินการฉีด และใบแสดงความจำนง_ฉบับภาษาจีน_1150707"
+    },
+    {
+     "text": "คู่มือการฉีดวัคซีน COVID-19 ของ Novavax (Nuvaxovid) XFG การประเมินการฉีด และใบแสดงความจำนง_ฉบับภาษาอังกฤษ_1150707"
+    }
+   ],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-10-15T00:18:16.235Z"
+  },
+  "tl": {
+   "title": "Mga Pag-iingat sa Pagpapabakuna",
+   "blocks": [],
+   "links": [],
+   "files": [
+    {
+     "text": "Gabay sa Pagpapabakuna ng Pampublikong Bakuna sa Influenza (Bersyon sa Komunidad)"
+    },
+    {
+     "text": "Gabay sa Pagpapabakuna ng Moderna XFG COVID-19 Vaccine at Pormularyo ng Pagtatasa at Pahintulot sa Pagpapabakuna_Bersyon sa Wikang Tsino_1150707 (2026/07/07)"
+    },
+    {
+     "text": "Gabay sa Pagpapabakuna ng Moderna XFG COVID-19 Vaccine at Pormularyo ng Pagtatasa at Pahintulot sa Pagpapabakuna_Bersyon sa Wikang Ingles_1150707 (2026/07/07)"
+    },
+    {
+     "text": "Gabay sa Pagpapabakuna ng Novavax (Nuvaxovid) XFG COVID-19 Vaccine at Pormularyo ng Pagtatasa at Pahintulot sa Pagpapabakuna_Bersyon sa Wikang Tsino_1150707 (2026/07/07)"
+    },
+    {
+     "text": "Gabay sa Pagpapabakuna ng Novavax (Nuvaxovid) XFG COVID-19 Vaccine at Pormularyo ng Pagtatasa at Pahintulot sa Pagpapabakuna_Bersyon sa Wikang Ingles_1150707 (2026/07/07)"
+    }
+   ],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-10-15T00:18:16.886Z"
+  }
+ },
+ "sha256:9bf7ef3fffbb4da62d1e5982f4e2af0a5542286267cf012561cf0ce1b9a8eaf1": {
+  "en": {
+   "title": "最新新聞稿資訊",
+   "blocks": [],
+   "links": [
+    {
+     "text": "年末社交聚會活動多 呼籲民眾及早完成流感及新冠疫苗接種 提升保護力"
+    },
+    {
+     "text": "連假將至 籲請符合流感及新冠疫苗公費接種資格民眾儘早接種 增加保護力 還可獲得健康幣"
+    },
+    {
+     "text": "因應流感疫情仍處流行期，公費流感抗病毒藥劑擴大用藥條件將延長至2026年11月15日止"
+    },
+    {
+     "text": "健康幣帶動公、自費流感、新冠、肺炎鏈球菌疫苗打氣 實施後接種數全面成長 呼籲符合接種資格民眾儘速打疫苗 一起「顧健康」又「賺飽幣」"
+    },
+    {
+     "text": "疾管署全聯「聯守」防疫10周年，「左流右新 護肺顧心」公費流感、新冠疫苗第二階段接種開跑"
+    },
+    {
+     "text": "流感及新冠疫苗第二階段開打 疾管署攜手萬家福、樂家康推動一站式防疫 接種疫苗再賺健康幣 健康投資一次到位"
+    },
+    {
+     "text": "公費流感及新冠疫苗接種踴躍 11月2日起公費對象將開放至50歲以上成人 呼籲符合資格民眾儘速接種"
+    },
+    {
+     "text": "幼兒為流感重症高風險群 學齡前「首打族」和未滿3歲「再打族」幼兒，建議間隔28天以上才完整"
+    },
+    {
+     "text": "2026年度公費流感及新冠疫苗第一階段將於10月1日開打 接種左流右新疫苗還可獲得1350健康幣"
+    },
+    {
+     "text": "「左流右新 護肺顧心」10月1日公費流感及新冠疫苗同步開打"
+    },
+    {
+     "text": "公費流感及新冠疫苗接種踴躍 請符合資格民眾儘速接種 及早獲得保護力"
+    },
+    {
+     "text": "115年度公費流感及新冠疫苗接種踴躍 提醒符合資格民眾儘早接種 還可獲得健康幣 另10月19日起新增提供不同製程之Novavax公費新冠疫苗"
+    },
+    {
+     "text": "2026年度公費流感及新冠疫苗第一階段將於10月1日開打 接種左流右新疫苗還可獲得1350健康幣"
+    },
+    {
+     "text": "目前流感疫情持續上升 公費流感抗病毒藥劑擴大用藥條件將延長至今(115)年10月31日止"
+    },
+    {
+     "text": "流感及新冠於仍處流行期且流感疫情持續上升 呼籲民眾連假期間加強自主防疫 出現重症危險徵兆儘速就醫"
+    },
+    {
+     "text": "流感及新冠疫情持續 呼籲民眾留意個人衛生習慣 出現重症危險徵兆應儘速就醫治療"
+    },
+    {
+     "text": "流感及新冠仍有傳播風險 呼籲民眾出現症狀戴口罩就醫並在家休息 且留意重症危險徵兆"
+    },
+    {
+     "text": "流感及新冠疫情均處流行期且流感疫情持續上升 呼籲民眾落實勤洗手 戴口罩等自我防護措施 並留意重症危險徵兆"
+    },
+    {
+     "text": "115年秋冬公費首度導入加強型流感及新世代新冠疫苗 疫苗株全更新精準防護 疾管署呼籲流感新冠同時打「左流右新 護肺顧心」"
+    }
+   ],
+   "files": [],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-12-02T17:15:42.602Z"
+  },
+  "ja": {
+   "title": "最新プレスリリース情報",
+   "blocks": [],
+   "links": [
+    {
+     "text": "年末の社交やイベントの機会が増加、インフルエンザおよびCOVID-19ワクチンの早期接種を呼びかけ、免疫力を高めましょう"
+    },
+    {
+     "text": "連休が近づいています。インフルエンザおよびCOVID-19の公費ワクチン接種対象者の方には、免疫力を高め、健康コインを獲得するために、お早めの接種をお勧めします"
+    },
+    {
+     "text": "インフルエンザの流行期が続いていることに対応し、公費インフルエンザ抗ウイルス薬の適用条件の拡大期間を2026年11月15日まで延長します"
+    },
+    {
+     "text": "健康コインが公費・自費のインフルエンザ、COVID-19、肺炎球菌ワクチンの接種意欲を促進、実施後の接種数が全面的に増加。対象者に対し、速やかにワクチンを接種し、「健康を守り」ながら「コインをたくさん稼ぐ」よう呼びかけます"
+    },
+    {
+     "text": "台湾CDCと全聯（PXマート）の防疫における提携10周年、「flu shot in the left arm, COVID-19 in the right, protect your lungs and heart」をスローガンに、公費インフルエンザ・COVID-19ワクチンの第2段階接種がスタート"
+    },
+    {
+     "text": "インフルエンザおよびCOVID-19ワクチンの第2段階接種が開始、台湾CDCは万家福や楽家康と手を組み、ワンストップ型の防疫を推進、ワクチン接種でさらに健康コインを獲得し、健康への投資を一度に実現"
+    },
+    {
+     "text": "公費インフルエンザおよびCOVID-19ワクチンの接種が盛況、11月2日より公費対象者を50歳以上の成人に拡大、対象者へ速やかな接種を呼びかけ"
+    },
+    {
+     "text": "幼児はインフルエンザ重症化の高リスク群です。学齢前の「初回接種者」および満3歳未満の「追加接種者」の幼児には、28日以上の間隔を空けて完了することを推奨します"
+    },
+    {
+     "text": "2026年度公費インフルエンザおよびCOVID-19ワクチンの第1段階は10月1日に開始されます。左流右新ワクチン（flu shot in the left arm, COVID-19 in the right）を接種すると、1350健康コイン（Health Coins）を獲得できます"
+    },
+    {
+     "text": "「flu shot in the left arm, COVID-19 in the right, protect your lungs and heart」、10月1日より公費インフルエンザおよびCOVID-19ワクチンを同時に接種開始"
+    },
+    {
+     "text": "公費インフルエンザおよびCOVID-19ワクチンの接種が盛況です。対象者の方は速やかに接種を受け、早期に免疫力を獲得してください"
+    },
+    {
+     "text": "115（2026）年度公費インフルエンザおよびCOVID-19ワクチンの接種が盛況です。対象者におかれましては、お早めに接種されますようお知らせいたします。健康コインも獲得できます。また、10月19日より異なる製造プロセスのNovavax製公費COVID-19ワクチンを追加提供いたします"
+    },
+    {
+     "text": "2026年度公費インフルエンザおよびCOVID-19ワクチンの第1段階は10月1日に開始されます。左流右新ワクチンを接種すると、1350健康コインを獲得できます"
+    },
+    {
+     "text": "現在インフルエンザの流行が持続的に拡大しており、公費インフルエンザ抗ウイルス薬の適用条件の拡大を本（115）年10月31日まで延長します"
+    },
+    {
+     "text": "インフルエンザとCOVID-19が依然として流行期にあり、インフルエンザの流行が継続して拡大しています。市民の皆様には、連休期間中の自主的な防疫強化、重症化の危険兆候が現れた場合の速やかな受診を呼びかけます"
+    },
+    {
+     "text": "インフルエンザとCOVID-19の流行が続いています。個人衛生習慣に留意し、重症化の危険兆候が現れた場合は速やかに受診して治療を受けるよう呼びかけます"
+    },
+    {
+     "text": "インフルエンザとCOVID-19には依然として感染リスクがあります。症状が現れた場合はマスクを着用して受診し、自宅で休息するとともに、重症化の危険兆候に留意するよう呼びかけます"
+    },
+    {
+     "text": "インフルエンザとCOVID-19の流行がいずれも流行期にあり、インフルエンザの流行が持続的に拡大しています。手洗いの徹底、マスクの着用などの自己防衛措置を実践し、重症化の危険兆候に留意するよう呼びかけます"
+    },
+    {
+     "text": "115年秋冬の公費として初となる、増強型インフルエンザワクチンと新世代COVID-19ワクチンを導入。ワクチン株を全面的に更新して精密に防御します。台湾CDCはインフルエンザとCOVID-19の同時接種「flu shot in the left arm, COVID-19 in the right, protect your lungs and heart」を呼びかけています"
+    }
+   ],
+   "files": [],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-12-02T17:15:40.654Z"
+  },
+  "ko": {
+   "title": "최신 보도자료 정보",
+   "blocks": [],
+   "links": [
+    {
+     "text": "연말 사교 모임과 활동 많아, 인플루엔자 및 코로나19 백신을 조기에 접종하여 보호력을 높일 것을 권고함"
+    },
+    {
+     "text": "연휴를 앞두고 인플루엔자 및 코로나19 백신 공공 접종 자격을 갖춘 주민들께 조속히 접종하여 보호력을 높이고 건강幣 (Health Coins)도 획득하실 것을 당부함"
+    },
+    {
+     "text": "인플루엔자 유행이 여전히 유행 시기에 있는 것에 대응하여, 공공 인플루엔자 항바이러스제 투여 조건 확대가 2026년 11월 15일까지 연장됨"
+    },
+    {
+     "text": "건강幣가 공공 및 자비 인플루엔자, 코로나19, 폐렴구균 백신 접종 열기를 이끌어내며, 시행 후 접종 건수가 전반적으로 증가함. 자격을 갖춘 주민들께서는 신속히 백신을 접종하여 함께 '건강을 챙기고' '코인도 두둑이 챙길' 것을 당부함"
+    },
+    {
+     "text": "Taiwan CDC와 PX Mart의 방역 '연합 수호' 10주년, 'flu shot in the left arm, COVID-19 in the right' 공공 인플루엔자 및 코로나19 백신 2단계 접종 시작"
+    },
+    {
+     "text": "인플루엔자 및 코로나19 백신 2단계 접종 시작, Taiwan CDC가 PX Mart, Carrefour와 손잡고 원스톱 방역 추진, 백신 접종 시 건강幣 추가 획득으로 건강 투자를 한 번에 완성"
+    },
+    {
+     "text": "공공 인플루엔자 및 코로나19 백신 접종 활발, 11월 2일부터 공공 접종 대상이 50세 이상 성인까지 확대되오니 자격을 갖춘 주민들께서는 신속히 접종하시기 바람"
+    },
+    {
+     "text": "유아는 인플루엔자 중증 고위험군이며, 학령전기 '첫 접종자'와 만 3세 미만 '재접종자' 유아는 28일 이상 간격을 두고 완료할 것을 권장함"
+    },
+    {
+     "text": "2026년도 공공 인플루엔자 및 코로나19 백신 1단계는 10월 1일에 시작되며, flu shot in the left arm, COVID-19 in the right 백신 접종 시 1350 건강幣를 획득할 수 있음"
+    },
+    {
+     "text": "'flu shot in the left arm, COVID-19 in the right' 10월 1일 공공 인플루엔자 및 코로나19 백신 동시 접종 시작"
+    },
+    {
+     "text": "공공 인플루엔자 및 코로나19 백신 접종 활발, 자격을 갖춘 주민들께서는 신속히 접종하여 조기에 보호력을 획득하시기 바람"
+    },
+    {
+     "text": "115년도(2026년도) 공공 인플루엔자 및 코로나19 백신 접종 활발, 자격을 갖춘 주민들께서는 조기에 접종하시고 건강幣도 획득하시기 바람. 또한 10월 19일부터 제조 공정이 다른 Novavax 공공 코로나19 백신이 추가로 제공됨"
+    },
+    {
+     "text": "2026년도 공공 인플루엔자 및 코로나19 백신 1단계는 10월 1일에 시작되며, flu shot in the left arm, COVID-19 in the right 백신 접종 시 1350 건강幣를 획득할 수 있음"
+    },
+    {
+     "text": "현재 인플루엔자 유행이 지속적으로 상승하고 있어, 공공 인플루엔자 항바이러스제 투여 조건 확대가 올해(115년) 10월 31일까지 연장됨"
+    },
+    {
+     "text": "인플루엔자와 코로나19가 여전히 유행 시기에 있고 인플루엔자 유행이 지속적으로 상승하고 있으니, 연휴 기간 동안 자율 방역을 강화하고 중증 위험 징후 발생 시 신속히 진료를 받을 것을 당부함"
+    },
+    {
+     "text": "인플루엔자 및 코로나19 유행이 지속되고 있으니, 개인위생 수칙에 유의하고 중증 위험 징후 발생 시 신속히 진료 및 치료를 받을 것을 당부함"
+    },
+    {
+     "text": "인플루엔자 및 코로나19가 여전히 전파 위험이 있으니, 증상 발생 시 마스크를 착용하고 진료를 받으며 집에서 휴식하고 중증 위험 징후에 유의할 것을 당부함"
+    },
+    {
+     "text": "인플루엔자 및 코로나19 유행이 모두 유행 시기에 있고 인플루엔자 유행이 지속적으로 상승하고 있으니, 손 씻기 생활화, 마스크 착용 등 개인 방호 조치를 실천하고 중증 위험 징후에 유의할 것을 당부함"
+    },
+    {
+     "text": "115년(2026년) 가을·겨울철 공공 최초로 강화형 인플루엔자 및 차세대 코로나19 백신 도입, 백신주 전면 업데이트로 정밀 방어, Taiwan CDC는 인플루엔자와 코로나19 동시 접종 'flu shot in the left arm, COVID-19 in the right'를 당부함"
+    }
+   ],
+   "files": [],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-12-02T17:15:40.716Z"
+  },
+  "id": {
+   "title": "Informasi Siaran Pers Terbaru",
+   "blocks": [],
+   "links": [
+    {
+     "text": "Banyak acara dan pertemuan sosial menjelang akhir tahun, mengimbau masyarakat untuk segera melengkapi vaksinasi influenza dan COVID-19 guna meningkatkan daya perlindungan."
+    },
+    {
+     "text": "Menjelang hari libur panjang, mengimbau masyarakat yang memenuhi syarat untuk vaksinasi publicly funded influenza dan COVID-19 agar segera mendapatkan vaksin guna meningkatkan perlindungan serta mendapatkan Health Coins."
+    },
+    {
+     "text": "Menanggapi epidemi influenza yang masih berada dalam periode puncak, kriteria penggunaan yang diperluas untuk antiviral medications (flu antivirals) publicly funded akan diperpanjang hingga 15 November 2026."
+    },
+    {
+     "text": "Health Coins mendorong antusiasme masyarakat terhadap vaksin influenza, COVID-19, dan pneumococcal baik yang publicly funded maupun mandiri. Jumlah vaksinasi tumbuh secara menyeluruh setelah program diterapkan. Mengimbau masyarakat yang memenuhi syarat untuk segera mendapatkan vaksin demi \"menjaga kesehatan\" sekaligus \"mendapatkan banyak koin\" bersama-sama."
+    },
+    {
+     "text": "Peringatan 10 tahun kerja sama pencegahan epidemi antara Taiwan CDC dan PX Mart, tahap kedua vaksinasi publicly funded influenza dan COVID-19 dengan kampanye \"flu shot in the left arm, COVID-19 in the right, protect your lungs and heart\" telah dimulai."
+    },
+    {
+     "text": "Tahap kedua vaksinasi influenza dan COVID-19 telah dimulai. Taiwan CDC bekerja sama dengan RT-Mart dan Wellcome untuk mempromosikan pencegahan epidemi satu atap, dapatkan Health Coins saat vaksinasi, investasi kesehatan tercapai sekaligus."
+    },
+    {
+     "text": "Vaksinasi publicly funded influenza dan COVID-19 disambut antusias. Mulai 2 November, kelompok yang memenuhi syarat publicly funded akan diperluas mencakup orang dewasa berusia 50 tahun ke atas. Mengimbau masyarakat yang memenuhi syarat untuk segera mendapatkan vaksin."
+    },
+    {
+     "text": "Balita merupakan kelompok risiko tinggi untuk kasus parah influenza. Untuk balita prasekolah \"pertama kali divaksinasi\" dan balita \"vaksinasi ulang\" yang berusia di bawah 3 tahun, disarankan untuk memberikan jarak minimal 28 hari agar perlindungan lengkap."
+    },
+    {
+     "text": "Tahap pertama vaksinasi publicly funded influenza dan COVID-19 tahun 2026 akan dimulai pada 1 Oktober. Vaksinasi dengan vaksin \"flu shot in the left arm, COVID-19 in the right\" juga akan memberikan 1350 Health Coins."
+    },
+    {
+     "text": "Vaksinasi publicly funded influenza dan COVID-19 \"flu shot in the left arm, COVID-19 in the right, protect your lungs and heart\" dimulai secara serentak pada 1 Oktober."
+    },
+    {
+     "text": "Vaksinasi publicly funded influenza dan COVID-19 sangat diminati. Mohon masyarakat yang memenuhi syarat untuk segera mendapatkan vaksin agar memperoleh perlindungan lebih awal."
+    },
+    {
+     "text": "Vaksinasi publicly funded influenza dan COVID-19 tahun 115 (2026) sangat diminati. Mengingatkan masyarakat yang memenuhi syarat untuk segera mendapatkan vaksin dan juga bisa mendapatkan Health Coins. Selain itu, mulai 19 Oktober, akan disediakan vaksin COVID-19 publicly funded Novavax dengan proses pembuatan yang berbeda."
+    },
+    {
+     "text": "Tahap pertama vaksinasi publicly funded influenza dan COVID-19 tahun 2026 akan dimulai pada 1 Oktober. Vaksinasi dengan vaksin \"flu shot in the left arm, COVID-19 in the right\" juga akan memberikan 1350 Health Coins."
+    },
+    {
+     "text": "Epidemi influenza saat ini terus meningkat. Kriteria penggunaan yang diperluas untuk antiviral medications (flu antivirals) publicly funded akan diperpanjang hingga 31 Oktober tahun (115) ini."
+    },
+    {
+     "text": "Influenza dan COVID-19 masih berada dalam periode puncak dan epidemi influenza terus meningkat. Mengimbau masyarakat untuk memperkuat pencegahan epidemi mandiri selama libur panjang dan segera berobat jika muncul tanda-tanda bahaya keparahan."
+    },
+    {
+     "text": "Epidemi influenza dan COVID-19 terus berlanjut. Mengimbau masyarakat untuk memperhatikan kebersihan pribadi dan segera mencari pengobatan medis jika muncul tanda-tanda bahaya keparahan."
+    },
+    {
+     "text": "Influenza dan COVID-19 masih memiliki risiko penularan. Mengimbau masyarakat untuk mengenakan masker saat berobat jika mengalami gejala serta beristirahat di rumah, dan memperhatikan tanda-tanda bahaya keparahan."
+    },
+    {
+     "text": "Epidemi influenza dan COVID-19 sama-sama berada dalam periode puncak dan epidemi influenza terus meningkat. Mengimbau masyarakat untuk menerapkan tindakan perlindungan mandiri seperti rajin mencuci tangan dan memakai masker, serta memperhatikan tanda-tanda bahaya keparahan."
+    },
+    {
+     "text": "Musim gugur dan dingin tahun 115 (2026) untuk pertama kalinya memperkenalkan enhanced influenza vaccine dan next-generation COVID-19 vaccine publicly funded. Seluruh strain vaksin diperbarui untuk perlindungan presisi. Taiwan CDC mengimbau agar vaksin influenza dan COVID-19 disuntikkan secara bersamaan dengan kampanye \"flu shot in the left arm, COVID-19 in the right, protect your lungs and heart\"."
+    }
+   ],
+   "files": [],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-12-02T17:15:44.104Z"
+  },
+  "vi": {
+   "title": "Thông tin thông cáo báo chí mới nhất",
+   "blocks": [],
+   "links": [
+    {
+     "text": "Nhiều hoạt động tụ họp xã hội dịp cuối năm, kêu gọi người dân tiêm vaccine cúm và COVID-19 sớm để nâng cao khả năng bảo vệ"
+    },
+    {
+     "text": "Kỳ nghỉ lễ sắp đến, kêu gọi người dân đủ điều kiện tiêm chủng vaccine cúm và COVID-19 công quỹ hãy tiêm sớm để tăng cường bảo vệ, đồng thời có thể nhận được Health Coins"
+    },
+    {
+     "text": "Để ứng phó dịch cúm vẫn đang trong mùa dịch, điều kiện sử dụng mở rộng thuốc kháng virus cúm công quỹ sẽ được kéo dài đến ngày 15/11/2026"
+    },
+    {
+     "text": "Health Coins thúc đẩy số lượng tiêm vaccine cúm, COVID-19 và phế cầu cả công lẫn tự phí, số lượng tiêm tăng trưởng toàn diện sau khi thực hiện, kêu gọi người dân đủ điều kiện nhanh chóng đi tiêm vaccine để vừa \"chăm sóc sức khỏe\" vừa \"kiếm đầy tiền xu\""
+    },
+    {
+     "text": "Taiwan CDC và PX Mart \"chung tay\" phòng chống dịch bệnh tròn 10 năm, đợt 2 tiêm chủng vaccine cúm và COVID-19 công quỹ với khẩu hiệu \"flu shot in the left arm, COVID-19 in the right, protect your lungs and heart\" đã bắt đầu"
+    },
+    {
+     "text": "Đợt 2 tiêm vaccine cúm và COVID-19 đã bắt đầu, Taiwan CDC phối hợp với FamilyMart và các đối tượng khác thúc đẩy phòng dịch một cửa, tiêm vaccine lại kiếm thêm Health Coins, đầu tư sức khỏe hoàn thành một bước"
+    },
+    {
+     "text": "Số lượng tiêm vaccine cúm và COVID-19 công quỹ rất sôi nổi, từ ngày 02/11 đối tượng công quỹ sẽ mở rộng cho người lớn từ 50 tuổi trở lên, kêu gọi người dân đủ điều kiện nhanh chóng tiêm chủng"
+    },
+    {
+     "text": "Trẻ nhỏ là nhóm nguy cơ cao biến chứng nặng do cúm, trẻ em mầm non lần đầu tiêm (\"first-timers\") và trẻ dưới 3 tuổi tiêm mũi tiếp theo (\"repeat-timers\"), được khuyến nghị cách nhau từ 28 ngày trở lên mới hoàn thành"
+    },
+    {
+     "text": "Giai đoạn 1 vaccine cúm và COVID-19 công quỹ năm 2026 sẽ bắt đầu tiêm từ ngày 01/10, tiêm vaccine theo chiến dịch \"flu shot in the left arm, COVID-19 in the right\" còn có thể nhận được 1350 Health Coins"
+    },
+    {
+     "text": "Khẩu hiệu \"flu shot in the left arm, COVID-19 in the right, protect your lungs and heart\", vaccine cúm và COVID-19 công quỹ đồng loạt bắt đầu tiêm vào ngày 01/10"
+    },
+    {
+     "text": "Số lượng tiêm vaccine cúm và COVID-19 công quỹ rất sôi nổi, xin mời người dân đủ điều kiện nhanh chóng đi tiêm chủng để sớm nhận được khả năng bảo vệ"
+    },
+    {
+     "text": "Số lượng tiêm vaccine cúm và COVID-19 công quỹ năm 115 (2026) rất sôi nổi, nhắc nhở người dân đủ điều kiện hãy tiêm sớm còn có thể nhận được Health Coins, ngoài ra từ ngày 19/10 bổ sung cung cấp vaccine COVID-19 công quỹ Novavax với quy trình sản xuất khác nhau"
+    },
+    {
+     "text": "Giai đoạn 1 vaccine cúm và COVID-19 công quỹ năm 2026 sẽ bắt đầu tiêm từ ngày 01/10, tiêm vaccine theo chiến dịch \"flu shot in the left arm, COVID-19 in the right\" còn có thể nhận được 1350 Health Coins"
+    },
+    {
+     "text": "Hiện dịch cúm tiếp tục gia tăng, điều kiện sử dụng mở rộng thuốc kháng virus cúm công quỹ sẽ được kéo dài đến hết ngày 31/10 năm nay (115)"
+    },
+    {
+     "text": "Cúm và COVID-19 vẫn đang trong mùa dịch và dịch cúm tiếp tục gia tăng, kêu gọi người dân trong kỳ nghỉ lễ tăng cường tự phòng dịch, xuất hiện dấu hiệu nguy hiểm biến chứng nặng hãy đi khám bác sĩ ngay"
+    },
+    {
+     "text": "Dịch cúm và COVID-19 tiếp tục diễn biến, kêu gọi người dân chú ý thói quen vệ sinh cá nhân, xuất hiện dấu hiệu nguy hiểm biến chứng nặng nên nhanh chóng đi khám và điều trị"
+    },
+    {
+     "text": "Cúm và COVID-19 vẫn có nguy cơ lây truyền, kêu gọi người dân khi xuất hiện triệu chứng hãy đeo khẩu trang đi khám bệnh và nghỉ ngơi tại nhà, đồng thời chú ý các dấu hiệu nguy hiểm biến chứng nặng"
+    },
+    {
+     "text": "Dịch cúm và dịch COVID-19 đều đang trong mùa dịch và dịch cúm tiếp tục gia tăng, kêu gọi người dân thực hiện các biện pháp tự bảo vệ như rửa tay thường xuyên, đeo khẩu trang, đồng thời chú ý các dấu hiệu nguy hiểm biến chứng nặng"
+    },
+    {
+     "text": "Mùa thu đông năm 115 lần đầu tiên đưa vào sử dụng vaccine cúm tăng cường và vaccine COVID-19 thế hệ mới, chủng vaccine được cập nhật hoàn toàn giúp phòng ngừa chính xác, Taiwan CDC kêu gọi tiêm đồng thời cúm và COVID-19 với khẩu hiệu \"flu shot in the left arm, COVID-19 in the right, protect your lungs and heart\""
+    }
+   ],
+   "files": [],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-12-02T17:15:43.860Z"
+  },
+  "th": {
+   "title": "ข้อมูลข่าวประชาสัมพันธ์ล่าสุด",
+   "blocks": [],
+   "links": [
+    {
+     "text": "มีกิจกรรมสังสรรค์ทางสังคมช่วงปลายปีจำนวนมาก ขอแนะนำให้ประชาชนฉีดวัคซีนไข้หวัดใหญ่และ COVID-19 ให้เสร็จสิ้นโดยเร็วเพื่อเพิ่มภูมิคุ้มกัน"
+    },
+    {
+     "text": "วันหยุดยาวกำลังจะมาถึง ขอเชิญชวนประชาชนที่มีคุณสมบัติรับวัคซีนไข้หวัดใหญ่และ COVID-19 ภาครัฐเข้ารับการฉีดโดยเร็วเพื่อเพิ่มภูมิคุ้มกันและยังสามารถรับ Health Coins ได้อีกด้วย"
+    },
+    {
+     "text": "เพื่อตอบสนองต่อการแพร่ระบาดของไข้หวัดใหญ่ที่ยังอยู่ในช่วงระบาด เงื่อนไขการขยายการใช้ยาต้านไวรัสไข้หวัดใหญ่ภาครัฐจะถูกขยายออกไปจนถึงวันที่ 15 พฤศจิกายน 2026"
+    },
+    {
+     "text": "Health Coins กระตุ้นยอดฉีดวัคซีนไข้หวัดใหญ่ COVID-19 และ肺炎鏈球菌ทั้งภาครัฐและภาคเอกชน ยอดฉีดเติบโตอย่างครอบคลุมหลังเริ่มดำเนินการ ขอเชิญชวนประชาชนที่มีคุณสมบัติรีบฉีดวัคซีนเพื่อ \"ดูแลสุขภาพ\" และ \"รับเหรียญรางวัลเต็มๆ\" ไปพร้อมกัน"
+    },
+    {
+     "text": "Taiwan CDC และ PX Mart \"ร่วมมือกัน\" ป้องกันโรคระบาดครบรอบ 10 ปี เริ่มฉีดวัคซีนไข้หวัดใหญ่และ COVID-19 ภาครัฐระยะที่ 2 ภายใต้แคมเปญ \"flu shot in the left arm, COVID-19 in the right, protect your lungs and heart\""
+    },
+    {
+     "text": "วัคซีนไข้หวัดใหญ่และ COVID-19 ระยะที่ 2 เริ่มฉีดแล้ว Taiwan CDC ร่วมมือกับ Watsons และ Carrefour ผลักดันการป้องกันโรคระบาดแบบเบ็ดเสร็จในจุดเดียว ฉีดวัคซีนแล้วรับ Health Coins เพิ่ม การลงทุนด้านสุขภาพสำเร็จในครั้งเดียว"
+    },
+    {
+     "text": "การฉีดวัคซีนไข้หวัดใหญ่และ COVID-19 ภาครัฐเป็นไปอย่างคึกคัก ตั้งแต่วันที่ 2 พฤศจิกายน กลุ่มเป้าหมายภาครัฐจะเปิดให้ผู้ที่มีอายุ 50 ปีขึ้นไป ขอเชิญชวนผู้ที่มีคุณสมบัติเข้ารับการฉีดโดยเร็ว"
+    },
+    {
+     "text": "เด็กเล็กเป็นกลุ่มเสี่ยงสูงต่ออาการรุนแรงจากไข้หวัดใหญ่ สำหรับเด็กก่อนวัยเรียนที่เป็น \"กลุ่มฉีดครั้งแรก\" และเด็กอายุต่ำกว่า 3 ปีที่เป็น \"กลุ่มฉีดซ้ำ\" แนะนำให้เว้นระยะห่างตั้งแต่ 28 วันขึ้นไปจึงจะครบถ้วน"
+    },
+    {
+     "text": "วัคซีนไข้หวัดใหญ่และ COVID-19 ภาครัฐประจำปี 2026 ระยะที่ 1 จะเริ่มฉีดในวันที่ 1 ตุลาคม การฉีดวัคซีน flu shot in the left arm, COVID-19 in the right จะได้รับ 1350 Health Coins"
+    },
+    {
+     "text": "\"flu shot in the left arm, COVID-19 in the right, protect your lungs and heart\" วัคซีนไข้หวัดใหญ่และ COVID-19 ภาครัฐเริ่มฉีดพร้อมกันในวันที่ 1 ตุลาคม"
+    },
+    {
+     "text": "การฉีดวัคซีนไข้หวัดใหญ่และ COVID-19 ภาครัฐเป็นไปด้วยความคึกคัก ขอให้ผู้มีคุณสมบัติรีบเข้ารับการฉีดเพื่อรับภูมิคุ้มกันโดยเร็ว"
+    },
+    {
+     "text": "การฉีดวัคซีนไข้หวัดใหญ่และ COVID-19 ภาครัฐปี 115 (2026) เป็นไปด้วยความคึกคัก เตือนผู้มีคุณสมบัติรีบเข้ารับการฉีดโดยเร็วและยังสามารถรับ Health Coins ได้ นอกจากนี้ ตั้งแต่วันที่ 19 ตุลาคมเป็นต้นไป จะมีการจัดหา Novavax COVID-19 vaccine ภาครัฐที่มีกระบวนการผลิตที่แตกต่างกันเพิ่มเติม"
+    },
+    {
+     "text": "วัคซีนไข้หวัดใหญ่และ COVID-19 ภาครัฐประจำปี 2026 ระยะที่ 1 จะเริ่มฉีดในวันที่ 1 ตุลาคม การฉีดวัคซีน flu shot in the left arm, COVID-19 in the right จะได้รับ 1350 Health Coins"
+    },
+    {
+     "text": "ปัจจุบันการแพร่ระบาดของไข้หวัดใหญ่ยังคงเพิ่มขึ้นอย่างต่อเนื่อง เงื่อนไขการขยายการใช้ยาต้านไวรัสไข้หวัดใหญ่ภาครัฐจะถูกขยายออกไปจนถึงวันที่ 31 ตุลาคม ปี 115 (2026) นี้"
+    },
+    {
+     "text": "ไข้หวัดใหญ่และ COVID-19 ยังคงอยู่ในช่วงระบาดและโรคไข้หวัดใหญ่ยังคงเพิ่มขึ้นอย่างต่อเนื่อง ขอแนะนำให้ประชาชนเพิ่มการป้องกันโรคด้วยตนเองในช่วงวันหยุดยาว และไปพบแพทย์โดยเร็วหากมีอาการเตือนของภาวะรุนแรง"
+    },
+    {
+     "text": "การแพร่ระบาดของไข้หวัดใหญ่และ COVID-19 ยังคงดำเนินอยู่ ขอแนะนำให้ประชาชนใส่ใจสุขอนามัยส่วนบุคคล และควรไปพบแพทย์เพื่อรับการรักษาโดยเร็วหากมีอาการเตือนของภาวะรุนแรง"
+    },
+    {
+     "text": "ไข้หวัดใหญ่และ COVID-19 ยังคงมีความเสี่ยงในการแพร่กระจาย ขอแนะนำให้ประชาชนสวมหน้ากากอนามัยไปพบแพทย์เมื่อมีอาการและพักผ่อนอยู่ที่บ้าน พร้อมทั้งสังเกตอาการเตือนของภาวะรุนแรง"
+    },
+    {
+     "text": "การแพร่ระบาดของไข้หวัดใหญ่และ COVID-19 อยู่ในช่วงระบาดและไข้หวัดใหญ่ยังคงเพิ่มขึ้น ขอแนะนำให้ประชาชนปฏิบัติตามมาตรการป้องกันตนเอง เช่น หมั่นล้างมือ สวมหน้ากากอนามัย และสังเกตอาการเตือนของภาวะรุนแรง"
+    },
+    {
+     "text": "ฤดูใบไม้ร่วงและฤดูหนาวปี 115 (2026) ภาครัฐได้นำเข้า enhanced influenza vaccine และ next-generation COVID-19 vaccine เป็นครั้งแรก สายพันธุ์วัคซีนได้รับการปรับปรุงใหม่ทั้งหมดเพื่อการป้องกันที่แม่นยำ Taiwan CDC แนะนำให้ฉีดวัคซีนไข้หวัดใหญ่และ COVID-19 พร้อมกันภายใต้แนวคิด \"flu shot in the left arm, COVID-19 in the right, protect your lungs and heart\""
+    }
+   ],
+   "files": [],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-12-02T17:15:51.576Z"
+  },
+  "tl": {
+   "title": "Pinakabagong Impormasyon sa Press Release",
+   "blocks": [],
+   "links": [
+    {
+     "text": "Maraming panlipunang pagtitipon at aktibidad sa pagtatapos ng taon; hinihimok ang publiko na kumpletuhin ang pagpapabakuna sa influenza at COVID-19 sa lalong madaling panahon upang mapataas ang proteksyon"
+    },
+    {
+     "text": "Malapit na ang mahabang bakasyon; hinihimok ang mga mamamayang kwalipikado para sa publicly funded na influenza at COVID-19 vaccine na magbakuna sa lalong madaling panahon upang madagdagan ang proteksyon at makakuha rin ng Health Coins"
+    },
+    {
+     "text": "Bilang pagtugon sa patuloy na pagkalat ng influenza, ang pinalawak na pamantayan sa paggamit ng publicly funded na flu antivirals ay palawigin hanggang Nobyembre 15, 2026"
+    },
+    {
+     "text": "Ang Health Coins ay nagpapalakas ng interes sa publicly funded at out-of-pocket na influenza, COVID-19, at pneumococcal vaccine; tumaas ang kabuuang bilang ng pagpapabakuna pagkatapos ng pagpapatupad nito. Hinihimok ang mga kwalipikadong mamamayan na magbakuna sa lalong madaling panahon upang \"pangalagaan ang kalusugan\" at \"kumita ng mga barya\" nang sabay"
+    },
+    {
+     "text": "Ika-10 anibersaryo ng sama-samang paglaban sa epidemya ng Taiwan CDC at PX Mart; nagsimula na ang ikalawang yugto ng pagpapabakuna para sa publicly funded na flu shot in the left arm, COVID-19 in the right"
+    },
+    {
+     "text": "Nagsimula na ang ikalawang yugto ng pagpapabakuna sa influenza at COVID-19 vaccine; nakipagtulungan ang Taiwan CDC sa Simple Mart at iba pa upang isulong ang one-stop na pag-iwas sa epidemya. Kumita ng Health Coins muli sa pagpapabakuna para sa kumpletong pamumuhunan sa kalusugan"
+    },
+    {
+     "text": "Masigla ang pagpapabakuna para sa publicly funded na influenza at COVID-19 vaccine; simula Nobyembre 2, ang publicly funded na mga indibidwal ay bubuksan sa mga nasa hustong gulang na 50 taong gulang pataas. Hinihimok ang mga kwalipikadong mamamayan na magbakuna sa lalong madaling panahon"
+    },
+    {
+     "text": "Ang mga maliliit na bata ay nasa mataas na panganib para sa malubhang influenza. Inirerekomenda para sa mga batang preschool na \"unang nagpapabakuna\" at mga batang wala pang 3 taong gulang na \"nagpapabakuna muli\" na magkaroon ng pagitan na 28 araw o higit pa para sa kumpletong proteksyon"
+    },
+    {
+     "text": "Ang unang yugto ng 2026 publicly funded na influenza at COVID-19 vaccine ay magsisimula sa Oktubre 1. Ang pagpapabakuna ng flu shot in the left arm, COVID-19 in the right ay maaaring makakuha ng 1350 Health Coins"
+    },
+    {
+     "text": "\"Flu shot in the left arm, COVID-19 in the right, protect your lungs and heart\" sabay-sabay na magsisimula ang publicly funded na influenza at COVID-19 vaccine sa Oktubre 1"
+    },
+    {
+     "text": "Masigla ang pagpapabakuna para sa publicly funded na influenza at COVID-19 vaccine. Mangyaring magbakuna sa lalong madaling panahon ang mga kwalipikadong mamamayan upang maagang makuha ang proteksyon"
+    },
+    {
+     "text": "Masigla ang pagpapabakuna para sa publicly funded na influenza at COVID-19 vaccine sa taong 115 (2026); pinaalalahanan ang mga kwalipikadong mamamayan na magbakuna nang maaga at maaari ring makakuha ng Health Coins. Bukod pa rito, simula Oktubre 19, magbibigay ng iba't ibang proseso ng paggawa ng Novavax publicly funded na COVID-19 vaccine"
+    },
+    {
+     "text": "Ang unang yugto ng 2026 publicly funded na influenza at COVID-19 vaccine ay magsisimula sa Oktubre 1. Ang pagpapabakuna ng flu shot in the left arm, COVID-19 in the right ay maaaring makakuha ng 1350 Health Coins"
+    },
+    {
+     "text": "Patuloy na tumataas ang kasalukuyang epidemya ng influenza; ang pinalawak na pamantayan sa paggamit ng publicly funded na flu antivirals ay palawigin hanggang Oktubre 31 ngayong taon (115)"
+    },
+    {
+     "text": "Ang influenza at COVID-19 ay nasa panahon pa rin ng pagkalat at patuloy na tumataas ang epidemya ng influenza. Hinihimok ang publiko na palakasin ang sariling pag-iwas sa epidemya sa panahon ng mahabang bakasyon at magpatingin kaagad sa doktor kapag lumitaw ang mga mapanganib na palatandaan ng malubhang karamdaman"
+    },
+    {
+     "text": "Patuloy ang mga epidemya ng influenza at COVID-19; hinihimok ang publiko na bigyang-pansin ang mga personal na gawi sa kalinisan at magpatingin kaagad sa doktor para sa paggamot kapag lumitaw ang mga mapanganib na palatandaan ng malubhang karamdaman"
+    },
+    {
+     "text": "Mayroon pa ring panganib ng pagkalat ng influenza at COVID-19; hinihimok ang publiko na magsuot ng maskara kapag nagpapatignan sa doktor at magpahinga sa bahay kapag may mga sintomas, at bigyang-pansin ang mga mapanganib na palatandaan ng malubhang karamdaman"
+    },
+    {
+     "text": "Ang parehong mga epidemya ng influenza at COVID-19 ay nasa panahon ng pagkalat at patuloy na tumataas ang epidemya ng influenza. Hinihimok ang publiko na isagawa ang madalas na paghuhugas ng kamay, pagsuot ng maskara at iba pang mga hakbang sa pansariling proteksyon, at bigyang-pansin ang mga mapanganib na palatandaan ng malubhang karamdaman"
+    },
+    {
+     "text": "Sa taglagas at taglamig ng taong 115 (2026), ang pinahusay na influenza vaccine at susunod na henerasyon ng COVID-19 vaccine ay ipinakilala sa unang pagkakataon. Ang mga strain ng bakuna ay ganap na na-update para sa tumpak na proteksyon. Hinihimok ng Taiwan CDC na sabay-sabay na iturok ang influenza at COVID-19 vaccines: \"flu shot in the left arm, COVID-19 in the right, protect your lungs and heart\""
+    }
+   ],
+   "files": [],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-12-02T17:15:48.255Z"
+  }
+ },
+ "sha256:a376c1102021faa8cdc32c0a3de34036445c5d70c7e476369469cf830e2fc72f": {
+  "en": {
+   "title": "116/1/5起加強型流感疫苗擴大接種",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "▲116/1/5起擴大對象：65歲以上長者【民國51年12月31日（含）以前出生者】"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "65歲以上長者因身體機能衰退與免疫老化，罹患流感後引發肺炎、重症的風險較高。專為免疫力較弱的高齡族群設計之「加強型流感疫苗」具備以下5大優勢："
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "(1)免疫反應更好：透過增加抗原含量或添加佐劑，使體內產生更多抗體對抗病毒。"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "(2)保護力更佳：對重症保護力較標準型流感疫苗提升24.2%。"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "(3)效期更長：抗體更持久，確保整個流感季的保護效果。"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "(4)就醫率更低：實證研究顯示能顯著降低因流感併發肺炎或重症而住院的比例。"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "(5) 接軌國際：美國、英國、澳洲及歐洲多國均已導入加強型流感疫苗以強化65歲以上族群保護力。"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "另加強型疫苗已在國際間使用多年，經臨床試驗與大規模監測證實，其引發嚴重不良反應的機率與標準型疫苗並無明顯差異。接種後雖可能出現局部紅腫疼痛、肌肉痠痛或疲倦等反應，但多屬輕微且暫時性，通常1-2天內自然恢復。"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "▲有關各縣市提供加強型流感疫苗之合約院所名單，請見下方【哪裡可以接種公費流感/新冠疫苗? (含指定量販店設置社區接種站)】"
+      }
+     ]
+    }
+   ],
+   "links": [],
+   "files": [],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-12-29T04:08:31.903Z"
+  },
+  "ja": {
+   "title": "116/1/5起加強型流感疫苗擴大接種",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "▲116/1/5起擴大對象：65歲以上長者【民國51年12月31日（含）以前出生者】"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "65歲以上長者因身體機能衰退與免疫老化，罹患流感後引發肺炎、重症的風險較高。專為免疫力較弱的高齡族群設計之「加強型流感疫苗」具備以下5大優勢："
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "(1)免疫反應更好：透過增加抗原含量或添加佐劑，使體內產生更多抗體對抗病毒。"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "(2)保護力更佳：對重症保護力較標準型流感疫苗提升24.2%。"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "(3)效期更長：抗體更持久，確保整個流感季的保護效果。"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "(4)就醫率更低：實證研究顯示能顯著降低因流感併發肺炎或重症而住院的比例。"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "(5) 接軌國際：美國、英國、澳洲及歐洲多國均已導入加強型流感疫苗以強化65歲以上族群保護力。"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "另加強型疫苗已在國際間使用多年，經臨床試驗與大規模監測證實，其引發嚴重不良反應的機率與標準型疫苗並無明顯差異。接種後雖可能出現局部紅腫疼痛、肌肉痠痛或疲倦等反應，但多屬輕微且暫時性，通常1-2天內自然恢復。"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "▲有關各縣市提供加強型流感疫苗之合約院所名單，請見下方【哪裡可以接種公費流感/新冠疫苗? (含指定量販店設置社區接種站)】"
+      }
+     ]
+    }
+   ],
+   "links": [],
+   "files": [],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-12-29T04:08:36.378Z"
+  },
+  "ko": {
+   "title": "116 (2026)/1/5일부터 강화형 인플루엔자 백신 확대 접종",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "▲116 (2026)/1/5일부터 확대 대상: 65세 이상 어르신 [민국 51년 12월 31일(포함) 이전 출생자]"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "65세 이상 어르신은 신체 기능 저하와 면역 노화로 인해 인플루엔자 감염 시 폐렴 및 중증으로 악화될 위험이 높습니다. 면역력이 약한 고령층을 위해 특별히 설계된 '강화형 인플루엔자 백신'은 다음과 같은 5가지 이점을 제공합니다."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "(1) 더 우수한 면역 반응: 항원 함량을 늘리거나 면역증강제를 첨가하여 체내에서 바이러스에 대응하는 항체를 더 많이 생성합니다."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "(2) 더 나은 보호 효과: 중증에 대한 보호 효과가 표준형 인플루엔자 백신보다 24.2% 향상되었습니다."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "(3) 더 긴 지속 기간: 항체가 더 오래 지속되어 독감 시즌 내내 보호 효과를 보장합니다."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "(4) 더 낮은 병원 방문율: 실증 연구에 따르면 인플루엔자로 인한 폐렴 또는 중증 합병증으로 인한 입원 비율을 현저히 낮추는 것으로 나타났습니다."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "(5) 국제 기준 부합: 미국, 영국, 호주 및 여러 유럽 국가에서는 이미 65세 이상 고위험군의 보호력을 강화하기 위해 강화형 인플루엔자 백신을 도입했습니다."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "또한 강화형 백신은 국제적으로 수년간 사용되어 왔으며, 임상시험과 대규모 모니터링을 통해 심각한 이상반응 발생 확률이 표준형 백신과 유의미한 차이가 없음이 입증되었습니다. 접종 후 국소 홍종 및 통증, 근육통 또는 피로감 등의 반응이 나타날 수 있으나 대부분 경미하고 일시적이며, 통상 1-2일 내에 자연 회복됩니다."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "▲각 현·시에서 강화형 인플루엔자 백신을 제공하는 계약 의료기관 명단은 아래 [어디서 공인된 무료/공급형 인플루엔자/코로나19 백신을 접종할 수 있나요? (지정 양판점 설치 지역 접종소 포함)]를 참고해 주시기 바랍니다."
+      }
+     ]
+    }
+   ],
+   "links": [],
+   "files": [],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-12-29T04:10:04.319Z"
+  },
+  "id": {
+   "title": "116/1/5起加強型流感疫苗擴大接種",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "▲116/1/5起擴大對象：65歲以上長者【民國51年12月31日（含）以前出生者】"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "65歲以上長者因身體機能衰退與免疫老化，罹患流感後引發肺炎、重症的風險較高。專為免疫力較弱的高齡族群設計之「加強型流感疫苗」具備以下5大優勢："
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "(1)免疫反應更好：透過增加抗原含量或添加佐劑，使體內產生更多抗體對抗病毒。"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "(2)保護力更佳：對重症保護力較標準型流感疫苗提升24.2%。"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "(3)效期更長：抗體更持久，確保整個流感季的保護效果。"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "(4)就醫率更低：實證研究顯示能顯著降低因流感併發肺炎或重症而住院的比例。"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "(5) 接軌國際：美國、英國、澳洲及歐洲多國均已導入加強型流感疫苗以強化65歲以上族群保護力。"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "另加強型疫苗已在國際間使用多年，經臨床試驗與大規模監測證實，其引發嚴重不良反應的機率與標準型疫苗並無明顯差異。接種後雖可能出現局部紅腫疼痛、肌肉痠痛或疲倦等反應，但多屬輕微且暫時性，通常1-2天內自然恢復。"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "▲有關各縣市提供加強型流感疫苗之合約院所名單，請見下方【哪裡可以接種公費流感/新冠疫苗? (含指定量販店設置社區接種站)】"
+      }
+     ]
+    }
+   ],
+   "links": [],
+   "files": [],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-12-29T04:10:06.801Z"
+  },
+  "vi": {
+   "title": "Mở rộng tiêm chủng vắc-xin cúm tăng cường kể từ ngày 05/01/116 (2026)",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "▲ Đối tượng mở rộng kể từ ngày 05/01/116 (2026): Người từ 65 tuổi trở lên [sinh ngày 31 tháng 12 năm 51 (1962) (bao gồm) trở về trước]"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "Do sự suy giảm chức năng cơ thể và lão hóa hệ miễn dịch, người cao tuổi từ 65 tuổi trở lên có nguy cơ mắc bệnh viêm phổi và các biến chứng nặng cao hơn sau khi nhiễm cúm. \"Vắc-xin cúm tăng cường\" được thiết kế riêng cho nhóm người cao tuổi có hệ miễn dịch yếu hơn sở hữu 5 ưu điểm lớn sau đây:"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "(1) Phản ứng miễn dịch tốt hơn: Thông qua việc tăng hàm lượng kháng nguyên hoặc bổ sung chất tá trợ, giúp cơ thể sản sinh nhiều kháng thể hơn để chống lại vi-rút."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "(2) Khả năng bảo vệ tốt hơn: Khả năng bảo vệ khỏi bệnh nặng được nâng cao 24,2% so với vắc-xin cúm tiêu chuẩn."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "(3) Thời gian hiệu lực dài hơn: Kháng thể duy trì lâu hơn, đảm bảo hiệu quả bảo vệ trong suốt mùa cúm."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "(4) Tỷ lệ đi khám bệnh thấp hơn: Các nghiên cứu thực tế cho thấy có thể giảm đáng kể tỷ lệ nhập viện do cúm biến chứng viêm phổi hoặc bệnh nặng."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "(5) Hòa nhập với quốc tế: Hoa Kỳ, Vương quốc Anh, Úc và nhiều quốc gia châu Âu đã áp dụng vắc-xin cúm tăng cường để tăng cường bảo vệ cho nhóm đối tượng từ 65 tuổi trở lên."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "Ngoài ra, vắc-xin tăng cường đã được sử dụng nhiều năm trên trường quốc tế, được các thử nghiệm lâm sàng và giám sát quy mô lớn chứng minh rằng xác suất gây ra các tác dụng phụ nghiêm trọng không có sự khác biệt đáng kể so với vắc-xin tiêu chuẩn. Mặc dù sau khi tiêm có thể xuất hiện các phản ứng như sưng đỏ và đau tại chỗ tiêm, đau cơ hoặc mệt mỏi, nhưng phần lớn đều nhẹ và có tính chất tạm thời, thường sẽ tự hồi phục trong vòng 1-2 ngày."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "▲ Để biết danh sách các phòng khám hợp đồng cung cấp vắc-xin cúm tăng cường tại các huyện thị, vui lòng xem phần [Tiêm vắc-xin cúm/COVID-19 công lập ở đâu? (bao gồm các trạm tiêm chủng cộng đồng được thiết lập tại các đại siêu thị chỉ định)] ở bên dưới"
+      }
+     ]
+    }
+   ],
+   "links": [],
+   "files": [],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-12-29T04:11:01.616Z"
+  },
+  "th": {
+   "title": "116/1/5起加強型流感疫苗擴大接種",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "▲116/1/5起擴大對象：65歲以上長者【民國51年12月31日（含）以前出生者】"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "65歲以上長者因身體機能衰退與免疫老化，罹患流感後引發肺炎、重症的風險較高。專為免疫力較弱的高齡族群設計之「加強型流感疫苗」具備以下5大優勢："
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "(1)免疫反應更好：透過增加抗原含量或添加佐劑，使體內產生更多抗體對抗病毒。"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "(2)保護力更佳：對重症保護力較標準型流感疫苗提升24.2%。"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "(3)效期更長：抗體更持久，確保整個流感季的保護效果。"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "(4)就醫率更低：實證研究顯示能顯著降低因流感併發肺炎或重症而住院的比例。"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "(5) 接軌國際：美國、英國、澳洲及歐洲多國均已導入加強型流感疫苗以強化65歲以上族群保護力。"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "另加強型疫苗已在國際間使用多年，經臨床試驗與大規模監測證實，其引發嚴重不良反應的機率與標準型疫苗並無明顯差異。接種後雖可能出現局部紅腫疼痛、肌肉痠痛或疲倦等反應，但多屬輕微且暫時性，通常1-2天內自然恢復。"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "▲有關各縣市提供加強型流感疫苗之合約院所名單，請見下方【哪裡可以接種公費流感/新冠疫苗? (含指定量販店設置社區接種站)】"
+      }
+     ]
+    }
+   ],
+   "links": [],
+   "files": [],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-12-29T04:10:33.652Z"
+  },
+  "tl": {
+   "title": "Pinalawak ang pagbakuna para sa enhanced influenza vaccine simula 116/1/5 (2026/1/5)",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "▲Pinalawak na grupo simula 116/1/5 (2026/1/5): Mga indibidwal na 65 taong gulang pataas [Ipinanganak noong o bago ang Disyembre 31, 1962 (Minguo 51)]"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "Dahil sa paghina ng pisikal na paggana at pagtanda ng immune system, ang mga nakatatandang 65 taong gulang pataas ay mas mataas ang panganib na magka-pulmonya at malubhang karamdaman pagkatapos magka-trangkaso. Ang \"enhanced influenza vaccine\" na partikular na idinisenyo para sa mga matatandang may mahinang resistensya ay may sumusunod na 5 pangunahing kalamangan:"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "(1) Mas mahusay na tugon ng immune: Sa pamamagitan ng pagtaas ng nilalaman ng antigen o pagdaragdag ng adjuvant, nakakalikha ang katawan ng mas maraming antibodies upang labanan ang virus."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "(2) Mas mahusay na proteksyon: Ang proteksyon laban sa malubhang karamdaman ay tumaas ng 24.2% kumpara sa karaniwang influenza vaccine."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "(3) Mas mahabang bisa: Mas nagtatagal ang mga antibodies, na tinitiyak ang epekto ng proteksyon sa buong panahon ng flu season."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "(4) Mas mababang antas ng pagpapakonsulta sa doktor: Ipinapakita ng mga pag-aaral na malaki ang ibinababa nito sa porsyento ng pagka-ospital dahil sa pneumonia o malubhang komplikasyon ng trangkaso."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "(5) Pagsunod sa internasyonal na pamantayan: Ang Estados Unidos, United Kingdom, Australia, at maraming bansa sa Europa ay gumagamit na ng enhanced influenza vaccine upang palakasin ang proteksyon ng grupong 65 taong gulang pataas."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "Bukod pa rito, ang enhanced vaccine ay ginagamit na sa buong mundo sa loob ng maraming taon, at napatunayan sa mga klinikal na pagsubok at malakihang pagsubaybay na ang tyansa nitong magdulot ng malubhang masamang epekto ay walang makabuluhang pagkakaiba sa karaniwang bakuna. Bagaman maaaring magkaroon ng lokal na pamumula at pananakit, pananakit ng kalamnan, o pagkapagod pagkatapos ng pagbakuna, karamihan sa mga ito ay banayad at panandalian, at karaniwang kusang nawawala sa loob ng 1-2 araw."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "▲Para sa listahan ng mga kontraktwal na klinika sa bawat county at lungsod na nagbibigay ng enhanced influenza vaccine, mangyaring tingnan sa ibaba [Saan maaaring magbakuna para sa publicly funded flu/COVID-19 vaccine? (kabilang ang mga itinalagang community vaccination station sa mga hypermarket)]"
+      }
+     ]
+    }
+   ],
+   "links": [],
+   "files": [],
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-12-29T04:10:49.189Z"
+  }
+ },
+ "sha256:b62c80491ff3ae2219861c065c8e403e7b162df0dea1d1310313eae301d9be1e": {
+  "en": {
+   "title": "Get vaccinated and earn Health Coins",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "From October 1, 2026, people aged 18 and over can earn Health Coins by completing designated health tasks such as health checkups, cancer screenings and vaccinations. From December 1, the coins can be exchanged for health products, to encourage everyone to take an active role in managing their health."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "A flu vaccine earns 450 coins, a COVID-19 vaccine 900 coins and a pneumococcal vaccine 600 coins. Getting vaccinated protects your health, and you earn Health Coins as a reward too!"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "For more details, see the "
+      },
+      {
+       "text": "[Health Coins website of the Health Promotion Administration, Ministry of Health and Welfare]"
+      }
+     ]
+    }
+   ],
+   "links": [
+    {
+     "text": "\"Take care of your health, earn coins\": launching in October! Earn Health Coins for health checkups, cancer screening and vaccination, with exchange of rewards from December"
+    }
+   ],
+   "files": [],
+   "source": "manual",
+   "at": "2026-09-29T05:42:25.034Z"
+  },
+  "ja": {
+   "title": "ワクチンを接種して健康コインを貯めよう",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "2026年10月1日から、18歳以上の方が健康診断、がん検診、ワクチン接種などの指定された健康タスクを完了すると「健康コイン（Health Coins）」が貯まります。12月1日からは、貯めた健康コインを健康グッズと交換できるようになり、みなさんの主体的な健康管理を後押しします。"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "なかでも、インフルエンザワクチンの接種で450コイン、新型コロナワクチンで900コイン、肺炎球菌ワクチンで600コインがもらえます。ワクチンで健康を守りながら、健康コインも貯めてお得に過ごしましょう。"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "詳しくは次のサイトをご覧ください："
+      },
+      {
+       "text": "【衛生福利部国民健康署 健康コインのウェブサイト】"
+      }
+     ]
+    }
+   ],
+   "links": [
+    {
+     "text": "「健康を守って、コインをゲット」10月に正式スタート。健診・がん検診・ワクチン接種で健康コインが貯まり、12月から交換開始"
+    }
+   ],
+   "files": [],
+   "source": "manual",
+   "at": "2026-09-29T05:42:25.125Z"
+  },
+  "ko": {
+   "title": "백신 맞고 건강 코인(Health Coins) 모으기",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "2026년 10월 1일부터 만 18세 이상 국민이 건강검진, 암 검진, 백신 접종 등 지정된 건강 미션을 완료하면 \"건강 코인(Health Coins)\"을 모을 수 있습니다. 12월 1일부터는 건강 코인으로 건강 상품을 교환할 수 있어, 스스로 건강을 챙기는 분들께 도움이 됩니다."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "독감 백신을 맞으면 450코인, 코로나19 백신은 900코인, 폐렴구균 백신은 600코인을 받습니다. 백신으로 건강을 지키고 코인 혜택도 받으세요!"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "자세한 내용은 다음 웹사이트를 확인해 주세요. "
+      },
+      {
+       "text": "【보건복지부 국민건강서비스 건강 코인 웹사이트】"
+      }
+     ]
+    }
+   ],
+   "links": [
+    {
+     "text": "\"건강 챙기고 코인 벌자\" 10월 정식 시작! 건강검진·암 검진·백신 접종으로 건강 코인 적립, 12월부터 교환 혜택"
+    }
+   ],
+   "files": [],
+   "source": "manual",
+   "at": "2026-09-29T05:42:25.218Z"
+  },
+  "id": {
+   "title": "Vaksinasi untuk mengumpulkan Koin Kesehatan",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "Mulai 1 Oktober 2026, warga berusia 18 tahun ke atas yang menyelesaikan tugas kesehatan tertentu, seperti pemeriksaan kesehatan, skrining kanker, dan vaksinasi, dapat mengumpulkan Koin Kesehatan (Health Coins). Mulai 1 Desember, koin dapat ditukar dengan produk kesehatan, untuk mendorong semua orang menjaga kesehatannya secara aktif."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "Vaksin influenza memberi 450 koin, vaksin COVID-19 memberi 900 koin, dan vaksin pneumokokus memberi 600 koin. Vaksinasi menjaga kesehatan Anda, dan Anda juga mendapat hadiah dari koin yang terkumpul!"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "Info lebih lanjut: "
+      },
+      {
+       "text": "[Situs Koin Kesehatan, Health Promotion Administration, Kementerian Kesehatan dan Kesejahteraan]"
+      }
+     ]
+    }
+   ],
+   "links": [
+    {
+     "text": "Program \"Jaga Kesehatan, Raih Koin\" dimulai Oktober! Kumpulkan Koin Kesehatan lewat pemeriksaan kesehatan, skrining kanker, dan vaksinasi; penukaran hadiah dibuka mulai Desember"
+    }
+   ],
+   "files": [],
+   "source": "manual",
+   "at": "2026-09-29T05:42:25.312Z"
+  },
+  "vi": {
+   "title": "Tiêm vắc-xin, tích lũy Xu Sức khỏe (Health Coins)",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "Từ ngày 01/10/2026, người từ đủ 18 tuổi hoàn thành các nhiệm vụ sức khỏe được chỉ định như khám sức khỏe, tầm soát ung thư, tiêm vắc-xin sẽ tích lũy được “Xu Sức khỏe”; từ ngày 1 tháng 12, có thể dùng Xu Sức khỏe để đổi lấy sản phẩm chăm sóc sức khỏe, nhằm khuyến khích mọi người chủ động chăm sóc sức khỏe."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "Trong đó, tiêm vắc-xin cúm nhận được 450 xu, vắc-xin COVID-19 900 xu, vắc-xin phế cầu 600 xu. Tiêm vắc-xin để bảo vệ sức khỏe, bạn còn tích lũy được Xu Sức khỏe để nhận quà!"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "Để biết thêm chi tiết, vui lòng xem "
+      },
+      {
+       "text": "Trang web Xu Sức khỏe của Cơ quan Y tế Quốc dân, Bộ Y tế và Phúc lợi"
+      }
+     ]
+    }
+   ],
+   "links": [
+    {
+     "text": "Chương trình “Chăm sóc sức khỏe, kiếm xu” chính thức bắt đầu từ tháng 10: khám sức khỏe, tầm soát ung thư, tiêm vắc-xin để kiếm Xu Sức khỏe, từ tháng 12 có thể đổi quà hấp dẫn"
+    }
+   ],
+   "files": [],
+   "source": "manual",
+   "at": "2026-09-29T05:42:25.414Z"
+  },
+  "th": {
+   "title": "ฉีดวัคซีน สะสมเหรียญสุขภาพ (Health Coins) ของคุณ",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "ตั้งแต่วันที่ 1 ตุลาคม 2026 ประชาชนอายุ 18 ปีขึ้นไปที่ทำภารกิจสุขภาพตามที่กำหนด เช่น ตรวจสุขภาพ ตรวจคัดกรองมะเร็ง และฉีดวัคซีน จะได้สะสม “เหรียญสุขภาพ (Health Coins)” และตั้งแต่วันที่ 1 ธันวาคม สามารถนำเหรียญสุขภาพไปแลกสินค้าเพื่อสุขภาพได้ เพื่อส่งเสริมให้ทุกคนดูแลสุขภาพของตนเองอย่างจริงจัง"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "โดยการฉีดวัคซีนไข้หวัดใหญ่จะได้รับ 450 เหรียญ วัคซีนโควิด-19 ได้ 900 เหรียญ และวัคซีนนิวโมคอคคัส ได้ 600 เหรียญ ฉีดวัคซีนเพื่อดูแลสุขภาพ พร้อมสะสมเหรียญสุขภาพรับของรางวัล!"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "ดูรายละเอียดเพิ่มเติมได้ที่ "
+      },
+      {
+       "text": "【เว็บไซต์เหรียญสุขภาพของสำนักส่งเสริมสุขภาพ กระทรวงสาธารณสุขและสวัสดิการ】"
+      }
+     ]
+    }
+   ],
+   "links": [
+    {
+     "text": "“ดูแลสุขภาพ สะสมเหรียญเพียบ” เริ่มอย่างเป็นทางการเดือนตุลาคม! ตรวจสุขภาพ ตรวจคัดกรองมะเร็ง ฉีดวัคซีน รับเหรียญสุขภาพ แลกของดีได้ตั้งแต่เดือนธันวาคม"
+    }
+   ],
+   "files": [],
+   "source": "manual",
+   "at": "2026-09-29T05:42:25.502Z"
+  },
+  "tl": {
+   "title": "Magpabakuna at mag-ipon ng iyong Health Coins",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "Simula Oktubre 1, 2026, ang mga may edad 18 pataas na makakakumpleto ng mga itinakdang gawain sa kalusugan, tulad ng health checkup, cancer screening at pagbabakuna, ay makaka-ipon ng “Health Coins”. Simula Disyembre 1, puwede nang ipalit ang Health Coins sa mga produktong pangkalusugan, para hikayatin ang bawat isa na alagaan ang sariling kalusugan."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "Makakakuha ng 450 coins sa bakuna sa trangkaso, 900 coins sa bakuna sa COVID-19, at 600 coins sa bakuna sa pneumococcal. Magpabakuna para sa kalusugan, at may gantimpala pa sa Health Coins!"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "runs": [
+      {
+       "text": "Para sa higit pang detalye, bisitahin ang "
+      },
+      {
+       "text": "[Website ng Health Coins ng Health Promotion Administration, Ministry of Health and Welfare]"
+      }
+     ]
+    }
+   ],
+   "links": [
+    {
+     "text": "Magsisimula na ang “Alagaan ang Kalusugan, Mag-ipon ng Coins” ngayong Oktubre! Mag-ipon ng Health Coins sa health checkup, cancer screening at pagbabakuna; puwede nang ipapalit simula Disyembre"
+    }
+   ],
+   "files": [],
+   "source": "manual",
+   "at": "2026-09-29T05:42:25.595Z"
+  }
+ }
+}
